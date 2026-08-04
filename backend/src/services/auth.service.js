@@ -38,6 +38,38 @@ class AuthService {
 
     return user;
   }
+
+  async login(email, password) {
+    // Find User with password
+    const user = await UserRepository.findByEmailWithPassword(email);
+
+    if (!user) {
+      throw new ApiError(401, "Invalid email or password.");
+    }
+
+    // Compare Password
+    const isPasswordCorrect = await user.comparePassword(password);
+
+    if (!isPasswordCorrect) {
+      throw new ApiError(401, "Invalid email or password.");
+    }
+
+    // Generate Tokens
+    const accessToken = user.generateAccessToken();
+
+    const refreshToken = user.generateRefreshToken();
+
+    // Save Refresh Token
+    user.refreshToken = refreshToken;
+
+    await user.save();
+
+    return {
+      user,
+      accessToken,
+      refreshToken,
+    };
+  }
 }
 
 export default new AuthService();

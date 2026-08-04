@@ -27,6 +27,10 @@ class UserRepository {
   async delete(id) {
     return await User.findByIdAndDelete(id);
   }
+
+  async findByEmailWithPassword(email) {
+    return await User.findOne({ email }).select("+password +refreshToken");
+  }
 }
 
 export default new UserRepository();
