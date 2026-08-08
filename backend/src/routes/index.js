@@ -1,17 +1,64 @@
 import { Router } from "express";
 
 import authRoutes from "./auth.routes.js";
+import studentRoutes from "./student.routes.js";
+import dashboardRoutes from "./dashboard.routes.js";
+import questionRoutes from "./question.routes.js";
+import questionImportRoutes from "./questionImport.routes.js";
+import practicePricingRoutes from "./practicePricing.routes.js";
+import studentAdminRoutes from "./studentAdmin.routes.js";
+import analyticsAdminRoutes from "./analyticsAdmin.routes.js";
 
 const router = Router();
 
-router.get("/health", (req, res) => {
-  res.json({
-    success: true,
+// ======================================================
+// HEALTH CHECK
+// ======================================================
 
+router.get("/health", (req, res) => {
+  res.status(200).json({
+    success: true,
     message: "API Running Successfully 🚀",
   });
 });
 
+// ======================================================
+// AUTH
+// ======================================================
+
 router.use("/auth", authRoutes);
 
+// ======================================================
+// STUDENT
+// ======================================================
+
+router.use("/student", studentRoutes);
+
+// ======================================================
+// DASHBOARD
+// ======================================================
+
+router.use("/dashboard", dashboardRoutes);
+
+// ======================================================
+// QUESTIONS
+// ======================================================
+
+router.use("/questions", questionRoutes);
+
+// ======================================================
+// QUESTION IMPORT
+// ======================================================
+
+router.use("/questions/import", questionImportRoutes);
+
+// ======================================================
+// PRACTICE PRICING
+// ======================================================
+
+router.use("/practice-pricing", practicePricingRoutes);
+
+router.use("/admin/students", studentAdminRoutes);
+
+router.use("/analytics/admin", analyticsAdminRoutes);
 export default router;

@@ -43,13 +43,64 @@ const Login = () => {
 
       const response = await api.post("/auth/login", data);
 
-      login(response.data.data.accessToken, response.data.data.user);
+      const accessToken = response.data.data.accessToken;
+      const user = response.data.data.user;
+
+      console.log("========== LOGIN USER ==========");
+      console.log(user);
+      console.log("ROLE:", user?.role);
+
+      // Save authentication
+      login(accessToken, user);
 
       toast.success("Login Successful");
 
-      navigate("/dashboard");
+      // ==========================================
+      // ADMIN LOGIN
+      // ==========================================
+
+      const userRole = String(user?.role || "").toLowerCase();
+
+      if (userRole === "admin") {
+        console.log("✅ Admin detected → Dashboard");
+
+        navigate("/admin", { replace: true });
+
+        return;
+      }
+
+      // ==========================================
+      // STUDENT LOGIN
+      // ==========================================
+
+      try {
+        await api.get("/student/profile");
+
+        console.log("✅ Student profile exists");
+
+        navigate("/dashboard", { replace: true });
+      } catch (error) {
+        // Profile does not exist
+        if (error.response?.status === 404) {
+          console.log("⚠️ Student profile not found");
+
+          navigate("/profile/setup", { replace: true });
+        } else {
+          console.error("Profile API failed:", error);
+
+          toast.error(
+            error.response?.data?.message ||
+              "Unable to verify student profile.",
+          );
+        }
+      }
     } catch (error) {
-      toast.error(error.response?.data?.message || "Login Failed");
+      console.error("Login failed:", error);
+
+      toast.error(
+        error.response?.data?.message ||
+          "Login failed. Please check your email and password.",
+      );
     } finally {
       setLoading(false);
     }

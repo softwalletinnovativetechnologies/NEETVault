@@ -3,39 +3,116 @@ import { Routes, Route } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import AuthLayout from "../layouts/AuthLayout";
 import DashboardLayout from "../layouts/DashboardLayout";
+import Practice from "../pages/Student/Questions/Practice";
+import Bookmarks from "../pages/Student/Questions/Bookmarks";
+import ChapterPractice from "../pages/Student/Questions/Practice/ChapterPractice";
+import SubjectPractice from "../pages/Student/Questions/Practice/SubjectPractice";
+
+import ProfileSetup from "../pages/Student/ProfileSetup/ProfileSetup";
+import Dashboard from "../pages/Student/Dashboard/Dashboard";
+import PYQBank from "../pages/Student/Questions/PYQBank";
+import Analytics from "../pages/Student/Analytics/Analytics";
+import Progress from "../pages/Student/Progress/Progress";
+import Profile from "../pages/Student/Profile/Profile";
+
 import ProtectedRoute from "../components/auth/ProtectedRoutes";
+import AdminLayout from "../layouts/AdminLayout";
+import AdminRoute from "../components/auth/AdminRoute";
+import ImportQuestions from "../pages/Admin/Questions/ImportQuestions";
+import AddQuestion from "../pages/Admin/Questions/AddQuestion";
+import EditQuestion from "../pages/Admin/Questions/EditQuestion";
+import PYQManagement from "../pages/Admin/PYQ/PYQManagement";
+import FullPapers from "../pages/Admin/PYQ/FullPapers";
+import PracticeQuestions from "../pages/Admin/Practice/PracticeQuestions";
+import PracticePricing from "../pages/Admin/Practice/PracticePricing";
+import Students from "../pages/Admin/Students/Students";
+import AdminAnalytics from "../pages/Admin/Analytics/Analytics";
+import AdminDashboard from "../pages/Admin/AdminDashboard/AdminDashboard";
+
+import Questions from "../pages/Admin/Questions/Questions";
 
 import Landing from "../pages/Home/Landing";
 import Login from "../pages/Auth/Login";
 import Register from "../pages/Auth/Register";
-import Dashboard from "../pages/Student/Dashboard";
+
 import NotFound from "../pages/Error/NotFound";
 
 const AppRoutes = () => {
   return (
     <Routes>
-      {/* Public Website */}
+      {/* ================================
+          PUBLIC WEBSITE
+      ================================= */}
 
       <Route element={<MainLayout />}>
         <Route path="/" element={<Landing />} />
       </Route>
 
-      {/* Authentication */}
+      {/* ================================
+          AUTHENTICATION
+      ================================= */}
 
       <Route element={<AuthLayout />}>
         <Route path="/login" element={<Login />} />
-
         <Route path="/register" element={<Register />} />
       </Route>
 
-      {/* Student */}
+      {/* ================================
+          STUDENT
+      ================================= */}
+
       <Route element={<ProtectedRoute />}>
+        <Route path="/profile/setup" element={<ProfileSetup />} />
+
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/questions/bookmarks" element={<Bookmarks />} />
+          <Route path="/questions/practice" element={<Practice />} />
+          <Route path="/progress" element={<Progress />} />
+          <Route path="/analytics" element={<Analytics />} />
+          <Route path="/profile" element={<Profile />} />
+
+          <Route
+            path="/questions/practice/:subject"
+            element={<SubjectPractice />}
+          />
+
+          <Route
+            path="/questions/practice/:subject/:chapter"
+            element={<ChapterPractice />}
+          />
+          <Route path="/questions/pyq" element={<PYQBank />} />
         </Route>
       </Route>
 
-      {/* 404 */}
+      {/* ================================
+          ADMIN
+      ================================= */}
+
+      <Route element={<AdminRoute />}>
+        <Route element={<AdminLayout />}>
+          <Route path="/admin" element={<AdminDashboard />} />
+
+          <Route path="/admin/questions" element={<Questions />} />
+          <Route path="/admin/questions/add" element={<AddQuestion />} />
+          <Route path="/admin/questions/edit/:id" element={<EditQuestion />} />
+
+          <Route path="/admin/questions/import" element={<ImportQuestions />} />
+          <Route path="/admin/questions/pyqs" element={<PYQManagement />} />
+          <Route path="/admin/questions/full-papers" element={<FullPapers />} />
+          <Route
+            path="/admin/practice/questions"
+            element={<PracticeQuestions />}
+          />
+          <Route path="/admin/practice/pricing" element={<PracticePricing />} />
+          <Route path="/admin/students" element={<Students />} />
+          <Route path="/admin/analytics" element={<AdminAnalytics />} />
+        </Route>
+      </Route>
+
+      {/* ================================
+          404
+      ================================= */}
 
       <Route path="*" element={<NotFound />} />
     </Routes>

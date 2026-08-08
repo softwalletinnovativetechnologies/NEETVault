@@ -23,7 +23,17 @@ const verifyJWT = asyncHandler(async (req, res, next) => {
     throw new ApiError(401, "Unauthorized. Token Missing.");
   }
 
-  const decoded = jwt.verify(token, process.env.JWT_SECRET);
+  let decoded;
+
+  try {
+    decoded = jwt.verify(token, process.env.JWT_SECRET);
+  } catch (err) {
+    if (err.name === "TokenExpiredError") {
+      throw new ApiError(401, "Token Expired. Please login again.");
+    }
+
+    throw new ApiError(401, "Invalid Token.");
+  }
 
   const user = await User.findById(decoded.id).select(
     "-password -refreshToken",

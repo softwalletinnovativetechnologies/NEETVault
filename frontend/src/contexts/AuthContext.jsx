@@ -1,39 +1,38 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
-const AuthContext = createContext();
+const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => {
+    const savedUser = localStorage.getItem("user");
 
-  const [token, setToken] = useState(
-    localStorage.getItem("accessToken") || null,
-  );
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
+
+  const [token, setToken] = useState(() => {
+    return localStorage.getItem("accessToken");
+  });
 
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (token) {
-      setUser({
-        isAuthenticated: true,
-      });
-    }
-
     setLoading(false);
-  }, [token]);
+  }, []);
 
   const login = (accessToken, userData) => {
     localStorage.setItem("accessToken", accessToken);
 
-    setToken(accessToken);
+    localStorage.setItem("user", JSON.stringify(userData));
 
+    setToken(accessToken);
     setUser(userData);
   };
 
   const logout = () => {
     localStorage.removeItem("accessToken");
+    localStorage.removeItem("user");
 
     setToken(null);
-
     setUser(null);
   };
 
@@ -45,7 +44,7 @@ export const AuthProvider = ({ children }) => {
         loading,
         login,
         logout,
-        isAuthenticated: !!token,
+        isAuthenticated: Boolean(token),
       }}
     >
       {children}
