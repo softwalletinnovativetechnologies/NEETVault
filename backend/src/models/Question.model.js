@@ -178,7 +178,55 @@ const questionSchema = new mongoose.Schema(
       default: "NEETVault",
       trim: true,
     },
+    // ==========================================
+    // VISUAL / PDF SOURCE
+    // ==========================================
 
+    questionImage: {
+      type: String,
+      default: "",
+    },
+
+    optionImages: {
+      A: {
+        type: String,
+        default: "",
+      },
+      B: {
+        type: String,
+        default: "",
+      },
+      C: {
+        type: String,
+        default: "",
+      },
+      D: {
+        type: String,
+        default: "",
+      },
+    },
+
+    sourceType: {
+      type: String,
+      enum: ["MANUAL", "EXCEL", "PDF", "EXCEL_PDF"],
+      default: "MANUAL",
+      index: true,
+    },
+
+    sourcePdf: {
+      type: String,
+      default: "",
+    },
+
+    sourcePage: {
+      type: Number,
+      default: null,
+    },
+
+    visualReference: {
+      type: Boolean,
+      default: false,
+    },
     // ==========================================
     // STATUS
     // ==========================================

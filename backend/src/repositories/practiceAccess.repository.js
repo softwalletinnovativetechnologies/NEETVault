@@ -1,88 +1,76 @@
 import PracticeAccess from "../models/PracticeAccess.model.js";
 
 class PracticeAccessRepository {
-  // ==========================================
-  // FIND STUDENT CHAPTER ACCESS
-  // ==========================================
+  // ======================================================
+  // FIND STUDENT + SUBJECT ACCESS
+  // ======================================================
 
-  async findByStudentAndChapter(studentId, subject, chapter) {
+  async findByStudentAndSubject(studentId, subject) {
     return PracticeAccess.findOne({
       student: studentId,
       subject,
-      chapter,
     });
   }
 
-  // ==========================================
-  // CREATE ACCESS
-  // ==========================================
+  // ======================================================
+  // CREATE
+  // ======================================================
 
-  async create(accessData) {
-    return PracticeAccess.create(accessData);
+  async create(accessData, options = {}) {
+    const [access] = await PracticeAccess.create([accessData], options);
+
+    return access;
   }
 
-  // ==========================================
-  // UPDATE ACCESS
-  // ==========================================
+  // ======================================================
+  // INCREMENT ATTEMPT
+  // ======================================================
 
-  async updateById(accessId, updateData) {
-    return PracticeAccess.findByIdAndUpdate(accessId, updateData, {
-      new: true,
-      runValidators: true,
-    });
-  }
-
-  // ==========================================
-  // ATOMIC FREE QUESTION CONSUMPTION
-  // ==========================================
-  async consumeFreeQuestion(studentId, subject, chapter, session = null) {
-    return PracticeAccess.findOneAndUpdate(
+  async incrementAttempt(studentId, subject, session = null) {
+    const query = PracticeAccess.findOneAndUpdate(
       {
         student: studentId,
         subject,
-        chapter,
-        status: "ACTIVE",
-
-        $expr: {
-          $lt: ["$freeQuestionsUsed", "$freeQuestionLimit"],
-        },
       },
       {
         $inc: {
-          freeQuestionsUsed: 1,
+          questionsAttempted: 1,
         },
       },
       {
         new: true,
-        session,
       },
     );
+
+    if (session) {
+      query.session(session);
+    }
+
+    return query;
   }
 
-  // ==========================================
-  // ATOMIC PAID QUESTION CONSUMPTION
-  // ==========================================
+  // ======================================================
+  // UNLOCK NEXT PACK
+  // ======================================================
 
-  async consumePurchasedQuestion(studentId, subject, chapter, session = null) {
+  async unlockQuestions(studentId, subject, questionLimit, amount, purchaseId) {
     return PracticeAccess.findOneAndUpdate(
       {
         student: studentId,
         subject,
-        chapter,
-        status: "ACTIVE",
-
-        $expr: {
-          $lt: ["$purchasedQuestionsUsed", "$purchasedQuestionLimit"],
-        },
       },
       {
         $inc: {
-          purchasedQuestionsUsed: 1,
+          unlockedQuestions: Number(questionLimit) || 0,
+          currentPack: 1,
+          totalAmountPaid: Number(amount) || 0,
+        },
+        $set: {
+          status: "ACTIVE",
         },
       },
       {
         new: true,
-        session,
       },
     );
   }

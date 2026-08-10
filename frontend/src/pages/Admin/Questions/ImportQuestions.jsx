@@ -1,13 +1,18 @@
 import { useRef, useState } from "react";
+
 import {
   ArrowLeft,
   CheckCircle2,
   FileSpreadsheet,
+  FileText,
   FileUp,
+  Image as ImageIcon,
+  Link2,
   UploadCloud,
   X,
   XCircle,
 } from "lucide-react";
+
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
@@ -15,10 +20,15 @@ import questionService from "../../../services/questionService";
 
 const ImportQuestions = () => {
   const navigate = useNavigate();
-  const fileInputRef = useRef(null);
 
-  const [file, setFile] = useState(null);
-  const [dragging, setDragging] = useState(false);
+  const excelInputRef = useRef(null);
+  const pdfInputRef = useRef(null);
+
+  const [excelFile, setExcelFile] = useState(null);
+  const [pdfFile, setPdfFile] = useState(null);
+
+  const [draggingExcel, setDraggingExcel] = useState(false);
+  const [draggingPdf, setDraggingPdf] = useState(false);
 
   const [preview, setPreview] = useState([]);
   const [errors, setErrors] = useState([]);
@@ -29,25 +39,23 @@ const ImportQuestions = () => {
   const [imported, setImported] = useState(false);
 
   // ==========================================
-  // FILE VALIDATION
+  // VALIDATE EXCEL
   // ==========================================
 
-  const validateFile = (selectedFile) => {
-    if (!selectedFile) return false;
+  const validateExcel = (file) => {
+    if (!file) return false;
 
-    const allowedExtensions = [".xlsx", ".xls", ".csv"];
+    const allowed = [".xlsx", ".xls", ".csv"];
 
-    const extension = "." + selectedFile.name.split(".").pop().toLowerCase();
+    const extension = "." + file.name.split(".").pop().toLowerCase();
 
-    if (!allowedExtensions.includes(extension)) {
+    if (!allowed.includes(extension)) {
       toast.error("Only XLSX, XLS and CSV files are allowed.");
-
       return false;
     }
 
-    if (selectedFile.size > 10 * 1024 * 1024) {
-      toast.error("File size must be less than 10 MB.");
-
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error("Excel file must be below 10 MB.");
       return false;
     }
 
@@ -55,43 +63,106 @@ const ImportQuestions = () => {
   };
 
   // ==========================================
-  // SELECT FILE
+  // VALIDATE PDF
   // ==========================================
 
-  const handleFile = (selectedFile) => {
-    if (!validateFile(selectedFile)) return;
+  const validatePdf = (file) => {
+    if (!file) return false;
 
-    setFile(selectedFile);
+    const extension = "." + file.name.split(".").pop().toLowerCase();
+
+    if (extension !== ".pdf") {
+      toast.error("Only PDF files are allowed.");
+      return false;
+    }
+
+    if (file.size > 25 * 1024 * 1024) {
+      toast.error("PDF file must be below 25 MB.");
+      return false;
+    }
+
+    return true;
+  };
+
+  // ==========================================
+  // EXCEL SELECT
+  // ==========================================
+
+  const handleExcel = (file) => {
+    if (!validateExcel(file)) return;
+
+    setExcelFile(file);
     setPreview([]);
     setErrors([]);
     setImported(false);
   };
 
   // ==========================================
-  // INPUT CHANGE
+  // PDF SELECT
   // ==========================================
 
-  const handleInputChange = (event) => {
-    const selectedFile = event.target.files?.[0];
+  const handlePdf = (file) => {
+    if (!validatePdf(file)) return;
 
-    if (selectedFile) {
-      handleFile(selectedFile);
+    setPdfFile(file);
+    setPreview([]);
+    setErrors([]);
+    setImported(false);
+  };
+
+  // ==========================================
+  // EXCEL INPUT
+  // ==========================================
+
+  const handleExcelInput = (event) => {
+    const file = event.target.files?.[0];
+
+    if (file) {
+      handleExcel(file);
     }
   };
 
   // ==========================================
-  // DRAG EVENTS
+  // PDF INPUT
   // ==========================================
 
-  const handleDrop = (event) => {
+  const handlePdfInput = (event) => {
+    const file = event.target.files?.[0];
+
+    if (file) {
+      handlePdf(file);
+    }
+  };
+
+  // ==========================================
+  // DRAG EXCEL
+  // ==========================================
+
+  const handleExcelDrop = (event) => {
     event.preventDefault();
 
-    setDragging(false);
+    setDraggingExcel(false);
 
-    const droppedFile = event.dataTransfer.files?.[0];
+    const file = event.dataTransfer.files?.[0];
 
-    if (droppedFile) {
-      handleFile(droppedFile);
+    if (file) {
+      handleExcel(file);
+    }
+  };
+
+  // ==========================================
+  // DRAG PDF
+  // ==========================================
+
+  const handlePdfDrop = (event) => {
+    event.preventDefault();
+
+    setDraggingPdf(false);
+
+    const file = event.dataTransfer.files?.[0];
+
+    if (file) {
+      handlePdf(file);
     }
   };
 
@@ -100,26 +171,34 @@ const ImportQuestions = () => {
   // ==========================================
 
   const handlePreview = async () => {
-    if (!file) {
-      toast.error("Please select a file first.");
+    if (!excelFile && !pdfFile) {
+      toast.error("Please upload an Excel or PDF file.");
       return;
     }
 
     try {
       setLoading(true);
 
-      const response = await questionService.previewImport(file);
+      const response = await questionService.previewImport(excelFile, pdfFile);
 
       const data = response?.data || {};
 
       setPreview(data.preview || []);
       setErrors(data.errors || []);
 
-      toast.success("File validated successfully.");
+      if ((data.preview || []).length > 0 && (data.errors || []).length === 0) {
+        toast.success("Import files validated successfully.");
+      } else if ((data.errors || []).length > 0) {
+        toast.error("Some rows need attention.");
+      } else {
+        toast.error("No questions were detected.");
+      }
     } catch (error) {
-      console.error(error);
+      console.error("IMPORT PREVIEW ERROR:", error);
 
-      toast.error(error.response?.data?.message || "Unable to validate file.");
+      toast.error(
+        error.response?.data?.message || "Unable to validate import files.",
+      );
     } finally {
       setLoading(false);
     }
@@ -132,14 +211,18 @@ const ImportQuestions = () => {
   const handleImport = async () => {
     if (!preview.length) {
       toast.error("There are no valid questions to import.");
-
       return;
     }
 
     try {
       setImporting(true);
 
-      await questionService.importQuestions(preview);
+      await questionService.importQuestions(preview, {
+        sourceType:
+          excelFile && pdfFile ? "EXCEL_PDF" : pdfFile ? "PDF" : "EXCEL",
+
+        sourcePdf: pdfFile?.name || "",
+      });
 
       setImported(true);
 
@@ -147,9 +230,9 @@ const ImportQuestions = () => {
 
       setTimeout(() => {
         navigate("/admin/questions");
-      }, 1000);
+      }, 1200);
     } catch (error) {
-      console.error(error);
+      console.error("IMPORT ERROR:", error);
 
       toast.error(error.response?.data?.message || "Question import failed.");
     } finally {
@@ -158,17 +241,32 @@ const ImportQuestions = () => {
   };
 
   // ==========================================
-  // REMOVE FILE
+  // REMOVE EXCEL
   // ==========================================
 
-  const removeFile = () => {
-    setFile(null);
+  const removeExcel = () => {
+    setExcelFile(null);
     setPreview([]);
     setErrors([]);
     setImported(false);
 
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
+    if (excelInputRef.current) {
+      excelInputRef.current.value = "";
+    }
+  };
+
+  // ==========================================
+  // REMOVE PDF
+  // ==========================================
+
+  const removePdf = () => {
+    setPdfFile(null);
+    setPreview([]);
+    setErrors([]);
+    setImported(false);
+
+    if (pdfInputRef.current) {
+      pdfInputRef.current.value = "";
     }
   };
 
@@ -193,17 +291,17 @@ const ImportQuestions = () => {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-xs font-bold text-emerald-300">
-                <FileSpreadsheet size={14} />
-                Question Import
+                <FileUp size={14} />
+                Question Import Center
               </div>
 
               <h1 className="text-3xl font-black text-white sm:text-4xl">
                 Import Questions
               </h1>
 
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">
-                Upload NEET PYQs or NEETVault practice questions using Excel or
-                CSV.
+              <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-400 sm:text-base">
+                Upload Excel questions, PDF question papers, or combine both to
+                preserve image-based NEET questions and diagrams.
               </p>
             </div>
           </div>
@@ -211,103 +309,219 @@ const ImportQuestions = () => {
       </section>
 
       {/* ======================================
-          UPLOAD AREA
+          IMPORT MODE
       ======================================= */}
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        {!file ? (
-          <div
-            onDragOver={(event) => {
-              event.preventDefault();
-              setDragging(true);
-            }}
-            onDragLeave={() => setDragging(false)}
-            onDrop={handleDrop}
-            onClick={() => fileInputRef.current?.click()}
-            className={`cursor-pointer rounded-3xl border-2 border-dashed p-10 text-center transition ${
-              dragging
-                ? "border-emerald-500 bg-emerald-50"
-                : "border-slate-200 bg-slate-50 hover:border-emerald-300 hover:bg-emerald-50/40"
-            }`}
-          >
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-emerald-100 text-emerald-600">
-              <UploadCloud size={34} />
-            </div>
+      <section className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        {/* EXCEL */}
 
-            <h2 className="mt-6 text-xl font-black text-slate-900">
-              Drop your question file here
-            </h2>
-
-            <p className="mt-2 text-sm text-slate-400">
-              or click anywhere to browse from your computer
-            </p>
-
-            <div className="mt-5 flex justify-center gap-2">
-              <span className="rounded-lg bg-white px-3 py-2 text-xs font-bold text-slate-500 shadow-sm">
-                XLSX
-              </span>
-
-              <span className="rounded-lg bg-white px-3 py-2 text-xs font-bold text-slate-500 shadow-sm">
-                XLS
-              </span>
-
-              <span className="rounded-lg bg-white px-3 py-2 text-xs font-bold text-slate-500 shadow-sm">
-                CSV
-              </span>
-            </div>
-
-            <p className="mt-4 text-xs font-medium text-slate-400">
-              Maximum file size: 10 MB
-            </p>
-          </div>
-        ) : (
-          <div className="flex flex-col justify-between gap-5 rounded-2xl border border-emerald-100 bg-emerald-50 p-5 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-emerald-600 shadow-sm">
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="mb-5 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
                 <FileSpreadsheet size={23} />
               </div>
 
               <div>
-                <p className="text-sm font-black text-slate-800">{file.name}</p>
+                <h2 className="font-black text-slate-900">Excel / CSV</h2>
 
-                <p className="mt-1 text-xs font-medium text-slate-400">
-                  {(file.size / 1024).toFixed(1)} KB
+                <p className="text-xs text-slate-400">
+                  Question text & options
                 </p>
               </div>
             </div>
 
-            <button
-              onClick={removeFile}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-slate-500 shadow-sm transition hover:text-red-500"
-            >
-              <X size={16} />
-              Remove
-            </button>
+            {excelFile && (
+              <CheckCircle2 size={22} className="text-emerald-500" />
+            )}
           </div>
-        )}
 
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept=".xlsx,.xls,.csv"
-          onChange={handleInputChange}
-          className="hidden"
-        />
-
-        {file && !preview.length && (
-          <div className="mt-5 flex justify-end">
-            <button
-              onClick={handlePreview}
-              disabled={loading}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-600 disabled:opacity-50"
+          {!excelFile ? (
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDraggingExcel(true);
+              }}
+              onDragLeave={() => setDraggingExcel(false)}
+              onDrop={handleExcelDrop}
+              onClick={() => excelInputRef.current?.click()}
+              className={`cursor-pointer rounded-2xl border-2 border-dashed p-8 text-center transition ${
+                draggingExcel
+                  ? "border-emerald-500 bg-emerald-50"
+                  : "border-slate-200 bg-slate-50 hover:border-emerald-300"
+              }`}
             >
-              <FileUp size={17} />
+              <UploadCloud size={30} className="mx-auto text-emerald-500" />
 
-              {loading ? "Validating..." : "Validate & Preview"}
-            </button>
+              <h3 className="mt-4 text-sm font-black text-slate-800">
+                Upload Excel file
+              </h3>
+
+              <p className="mt-2 text-xs text-slate-400">
+                XLSX, XLS or CSV • Max 10 MB
+              </p>
+            </div>
+          ) : (
+            <div className="flex items-center justify-between rounded-2xl border border-emerald-100 bg-emerald-50 p-4">
+              <div className="flex min-w-0 items-center gap-3">
+                <FileSpreadsheet
+                  size={24}
+                  className="shrink-0 text-emerald-600"
+                />
+
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-slate-800">
+                    {excelFile.name}
+                  </p>
+
+                  <p className="text-xs text-slate-400">
+                    {(excelFile.size / 1024).toFixed(1)} KB
+                  </p>
+                </div>
+              </div>
+
+              <button
+                onClick={removeExcel}
+                className="rounded-xl p-2 text-slate-400 hover:bg-white hover:text-red-500"
+              >
+                <X size={17} />
+              </button>
+            </div>
+          )}
+
+          <input
+            ref={excelInputRef}
+            type="file"
+            accept=".xlsx,.xls,.csv"
+            onChange={handleExcelInput}
+            className="hidden"
+          />
+        </div>
+
+        {/* PDF */}
+
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="mb-5 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-500">
+                <FileText size={23} />
+              </div>
+
+              <div>
+                <h2 className="font-black text-slate-900">
+                  Question Paper PDF
+                </h2>
+
+                <p className="text-xs text-slate-400">
+                  Diagrams, images & original paper
+                </p>
+              </div>
+            </div>
+
+            {pdfFile && <CheckCircle2 size={22} className="text-emerald-500" />}
           </div>
-        )}
+
+          {!pdfFile ? (
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDraggingPdf(true);
+              }}
+              onDragLeave={() => setDraggingPdf(false)}
+              onDrop={handlePdfDrop}
+              onClick={() => pdfInputRef.current?.click()}
+              className={`cursor-pointer rounded-2xl border-2 border-dashed p-8 text-center transition ${
+                draggingPdf
+                  ? "border-red-400 bg-red-50"
+                  : "border-slate-200 bg-slate-50 hover:border-red-300"
+              }`}
+            >
+              <FileText size={30} className="mx-auto text-red-500" />
+
+              <h3 className="mt-4 text-sm font-black text-slate-800">
+                Upload question paper PDF
+              </h3>
+
+              <p className="mt-2 text-xs text-slate-400">PDF • Max 25 MB</p>
+            </div>
+          ) : (
+            <div className="flex items-center justify-between rounded-2xl border border-red-100 bg-red-50 p-4">
+              <div className="flex min-w-0 items-center gap-3">
+                <FileText size={24} className="shrink-0 text-red-500" />
+
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-slate-800">
+                    {pdfFile.name}
+                  </p>
+
+                  <p className="text-xs text-slate-400">
+                    {(pdfFile.size / 1024 / 1024).toFixed(2)} MB
+                  </p>
+                </div>
+              </div>
+
+              <button
+                onClick={removePdf}
+                className="rounded-xl p-2 text-slate-400 hover:bg-white hover:text-red-500"
+              >
+                <X size={17} />
+              </button>
+            </div>
+          )}
+
+          <input
+            ref={pdfInputRef}
+            type="file"
+            accept=".pdf"
+            onChange={handlePdfInput}
+            className="hidden"
+          />
+        </div>
       </section>
+
+      {/* ======================================
+          COMBINATION INFO
+      ======================================= */}
+
+      {excelFile && pdfFile && (
+        <section className="rounded-3xl border border-emerald-100 bg-gradient-to-r from-emerald-50 to-teal-50 p-5">
+          <div className="flex items-start gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-emerald-600 shadow-sm">
+              <Link2 size={20} />
+            </div>
+
+            <div>
+              <h3 className="font-black text-slate-900">
+                Excel + PDF mode enabled
+              </h3>
+
+              <p className="mt-1 text-sm leading-6 text-slate-500">
+                Excel will provide question text, options and answers. The PDF
+                will be preserved as the original visual source for image-based
+                questions and diagrams.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ======================================
+          VALIDATE BUTTON
+      ======================================= */}
+
+      {(excelFile || pdfFile) && !preview.length && (
+        <div className="flex justify-end">
+          <button
+            onClick={handlePreview}
+            disabled={loading}
+            className="inline-flex items-center gap-2 rounded-2xl bg-emerald-500 px-7 py-3.5 text-sm font-black text-white shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-600 disabled:opacity-50"
+          >
+            <FileUp size={18} />
+
+            {loading ? "Processing..." : "Validate & Preview"}
+          </button>
+        </div>
+      )}
 
       {/* ======================================
           SUMMARY
@@ -329,7 +543,7 @@ const ImportQuestions = () => {
 
           <SummaryCard
             label="Ready to Import"
-            value={preview.length > 0 ? "YES" : "NO"}
+            value={preview.length > 0 && errors.length === 0 ? "YES" : "NO"}
             icon={FileSpreadsheet}
           />
         </section>
@@ -340,16 +554,16 @@ const ImportQuestions = () => {
       ======================================= */}
 
       {errors.length > 0 && (
-        <section className="rounded-3xl border border-red-100 bg-white shadow-sm">
+        <section className="overflow-hidden rounded-3xl border border-red-100 bg-white shadow-sm">
           <div className="border-b border-red-100 bg-red-50 px-6 py-5">
             <h2 className="font-black text-red-800">Validation Errors</h2>
 
             <p className="mt-1 text-xs font-medium text-red-500">
-              Fix these rows in your Excel file before importing them.
+              Fix the invalid rows before importing.
             </p>
           </div>
 
-          <div className="max-h-72 overflow-y-auto p-5">
+          <div className="max-h-80 overflow-y-auto p-5">
             <div className="space-y-3">
               {errors.map((error, index) => (
                 <div
@@ -378,7 +592,7 @@ const ImportQuestions = () => {
       )}
 
       {/* ======================================
-          PREVIEW TABLE
+          PREVIEW
       ======================================= */}
 
       {preview.length > 0 && (
@@ -389,15 +603,15 @@ const ImportQuestions = () => {
                 Question Preview
               </h2>
 
-              <p className="mt-1 text-xs font-medium text-slate-400">
-                Review the questions before importing.
+              <p className="mt-1 text-xs text-slate-400">
+                Review all questions before importing.
               </p>
             </div>
 
             <button
               onClick={handleImport}
-              disabled={importing || imported}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-600 disabled:opacity-50"
+              disabled={importing || imported || errors.length > 0}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <CheckCircle2 size={17} />
 
@@ -410,7 +624,7 @@ const ImportQuestions = () => {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[1100px]">
+            <table className="w-full min-w-[1250px]">
               <thead>
                 <tr className="border-b border-slate-100 bg-slate-50">
                   <th className="px-5 py-4 text-left text-xs font-black uppercase tracking-wider text-slate-400">
@@ -431,6 +645,10 @@ const ImportQuestions = () => {
 
                   <th className="px-5 py-4 text-left text-xs font-black uppercase tracking-wider text-slate-400">
                     Year
+                  </th>
+
+                  <th className="px-5 py-4 text-left text-xs font-black uppercase tracking-wider text-slate-400">
+                    Visual
                   </th>
 
                   <th className="px-5 py-4 text-left text-xs font-black uppercase tracking-wider text-slate-400">
@@ -470,12 +688,27 @@ const ImportQuestions = () => {
                     </td>
 
                     <td className="px-5 py-5 text-sm font-bold text-slate-700">
-                      {question.year || "—"}
+                      {question.year || question.examYear || "—"}
+                    </td>
+
+                    <td className="px-5 py-5">
+                      {question.visualReference ||
+                      question.questionImage ||
+                      question.sourcePdf ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">
+                          <ImageIcon size={13} />
+                          Available
+                        </span>
+                      ) : (
+                        <span className="text-xs text-slate-400">None</span>
+                      )}
                     </td>
 
                     <td className="max-w-xl px-5 py-5">
                       <p className="line-clamp-2 text-sm font-medium leading-6 text-slate-700">
-                        {question.question}
+                        {question.question ||
+                          question.questionText ||
+                          "Visual question"}
                       </p>
                     </td>
                   </tr>

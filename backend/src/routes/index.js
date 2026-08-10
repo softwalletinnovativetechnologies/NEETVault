@@ -41,16 +41,16 @@ router.use("/student", studentRoutes);
 router.use("/dashboard", dashboardRoutes);
 
 // ======================================================
-// QUESTIONS
-// ======================================================
-
-router.use("/questions", questionRoutes);
-
-// ======================================================
 // QUESTION IMPORT
 // ======================================================
 
 router.use("/questions/import", questionImportRoutes);
+
+// ======================================================
+// QUESTIONS
+// ======================================================
+
+router.use("/questions", questionRoutes);
 
 // ======================================================
 // PRACTICE PRICING

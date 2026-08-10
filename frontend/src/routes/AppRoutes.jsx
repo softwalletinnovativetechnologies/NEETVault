@@ -7,6 +7,7 @@ import Practice from "../pages/Student/Questions/Practice";
 import Bookmarks from "../pages/Student/Questions/Bookmarks";
 import ChapterPractice from "../pages/Student/Questions/Practice/ChapterPractice";
 import SubjectPractice from "../pages/Student/Questions/Practice/SubjectPractice";
+import QuestionSolverPage from "../pages/Student/Questions/Practice/QuestionSolverPage";
 
 import ProfileSetup from "../pages/Student/ProfileSetup/ProfileSetup";
 import Dashboard from "../pages/Student/Dashboard/Dashboard";
@@ -30,8 +31,8 @@ import AdminAnalytics from "../pages/Admin/Analytics/Analytics";
 import AdminDashboard from "../pages/Admin/AdminDashboard/AdminDashboard";
 
 import Questions from "../pages/Admin/Questions/Questions";
-
-import Landing from "../pages/Home/Landing";
+ 
+import Landing from "../pages/Home/Home";
 import Login from "../pages/Auth/Login";
 import Register from "../pages/Auth/Register";
 
@@ -67,6 +68,10 @@ const AppRoutes = () => {
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/questions/bookmarks" element={<Bookmarks />} />
+          <Route
+            path="/questions/:questionId"
+            element={<QuestionSolverPage />}
+          />
           <Route path="/questions/practice" element={<Practice />} />
           <Route path="/progress" element={<Progress />} />
           <Route path="/analytics" element={<Analytics />} />

@@ -472,34 +472,112 @@ export const activateQuestion = asyncHandler(async (req, res) => {
 // GET PYQs
 // ==========================================
 
+// ==========================================
+// GET PYQs
+// ==========================================
+
 export const getPYQs = asyncHandler(async (req, res) => {
-  const { subject, year, chapter, page = 1, limit = 20 } = req.query;
+  const {
+    subject,
+    year,
+    chapter,
+    difficulty,
+    isActive,
+    search,
+    page = 1,
+    limit = 25,
+  } = req.query;
+
+  // ==========================================
+  // BASE FILTER
+  // ==========================================
 
   const filter = {
     questionType: "PYQ",
-    isActive: true,
   };
 
-  // Subject filter
-  if (subject) {
+  // ==========================================
+  // SUBJECT
+  // ==========================================
+
+  if (subject && subject !== "ALL") {
     filter.subject = subject;
   }
 
-  // Year filter
-  if (year) {
+  // ==========================================
+  // YEAR
+  // ==========================================
+
+  if (year && year !== "ALL" && Number.isInteger(Number(year))) {
     filter.examYear = Number(year);
   }
 
-  // Chapter filter
-  if (chapter) {
+  // ==========================================
+  // CHAPTER
+  // ==========================================
+
+  if (chapter && chapter !== "ALL") {
     filter.chapter = chapter;
   }
 
+  // ==========================================
+  // DIFFICULTY
+  // ==========================================
+
+  if (difficulty && difficulty !== "ALL") {
+    filter.difficulty = difficulty;
+  }
+
+  // ==========================================
+  // STATUS
+  // ==========================================
+
+  if (isActive !== undefined && isActive !== "ALL") {
+    filter.isActive = isActive === "true";
+  } else {
+    // Default: show active PYQs
+    filter.isActive = true;
+  }
+
+  // ==========================================
+  // SEARCH
+  // ==========================================
+
+  if (search?.trim()) {
+    const regex = new RegExp(search.trim(), "i");
+
+    filter.$or = [
+      {
+        questionText: regex,
+      },
+      {
+        chapter: regex,
+      },
+      {
+        topic: regex,
+      },
+      {
+        paperCode: regex,
+      },
+      {
+        exam: regex,
+      },
+    ];
+  }
+
+  // ==========================================
+  // PAGINATION
+  // ==========================================
+
   const pageNumber = Math.max(Number(page) || 1, 1);
 
-  const limitNumber = Math.min(Math.max(Number(limit) || 20, 1), 100);
+  const limitNumber = Math.min(Math.max(Number(limit) || 25, 1), 100);
 
   const skip = (pageNumber - 1) * limitNumber;
+
+  // ==========================================
+  // FETCH
+  // ==========================================
 
   const [questions, total] = await Promise.all([
     Question.find(filter)
@@ -507,6 +585,7 @@ export const getPYQs = asyncHandler(async (req, res) => {
       .sort({
         examYear: -1,
         subject: 1,
+        questionNumber: 1,
         _id: 1,
       })
       .skip(skip)
@@ -515,6 +594,12 @@ export const getPYQs = asyncHandler(async (req, res) => {
 
     Question.countDocuments(filter),
   ]);
+
+  // ==========================================
+  // PAGINATION
+  // ==========================================
+
+  const totalPages = Math.ceil(total / limitNumber);
 
   return res.status(200).json(
     new ApiResponse(200, "PYQs fetched successfully.", {
@@ -527,24 +612,32 @@ export const getPYQs = asyncHandler(async (req, res) => {
 
         limit: limitNumber,
 
-        totalPages: Math.ceil(total / limitNumber),
+        totalPages,
 
-        hasNextPage: pageNumber < Math.ceil(total / limitNumber),
+        hasNextPage: pageNumber < totalPages,
 
         hasPreviousPage: pageNumber > 1,
       },
 
       filters: {
-        subject: subject || null,
+        subject: subject && subject !== "ALL" ? subject : null,
 
-        year: year ? Number(year) : null,
+        year: year && year !== "ALL" ? Number(year) : null,
 
-        chapter: chapter || null,
+        chapter: chapter && chapter !== "ALL" ? chapter : null,
+
+        difficulty: difficulty && difficulty !== "ALL" ? difficulty : null,
+
+        isActive:
+          isActive !== undefined && isActive !== "ALL"
+            ? isActive === "true"
+            : true,
+
+        search: search?.trim() || null,
       },
     }),
   );
 });
-
 // ==========================================
 // GET PYQ SUBJECTS
 // ==========================================

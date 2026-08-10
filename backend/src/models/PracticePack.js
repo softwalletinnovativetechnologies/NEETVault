@@ -2,17 +2,9 @@ import mongoose from "mongoose";
 
 const practicePackSchema = new mongoose.Schema(
   {
-    name: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
-    description: {
-      type: String,
-      default: "",
-      trim: true,
-    },
+    // ==========================================
+    // SUBJECT
+    // ==========================================
 
     subject: {
       type: String,
@@ -21,44 +13,49 @@ const practicePackSchema = new mongoose.Schema(
       index: true,
     },
 
-    chapter: {
-      type: String,
-      required: true,
-      trim: true,
-      index: true,
-    },
+    // ==========================================
+    // PACK NUMBER
+    // ==========================================
 
-    originalPrice: {
-      type: Number,
-      required: true,
-      min: 0,
-    },
-
-    sellingPrice: {
-      type: Number,
-      required: true,
-      min: 0,
-    },
-
-    validityDays: {
+    packNumber: {
       type: Number,
       required: true,
       min: 1,
-      default: 30,
     },
+
+    // ==========================================
+    // PACK NAME
+    // ==========================================
+
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    // ==========================================
+    // QUESTIONS ADDED BY THIS PACK
+    // ==========================================
 
     questionLimit: {
       type: Number,
       required: true,
       min: 1,
-      default: 100,
     },
 
-    isFeatured: {
-      type: Boolean,
-      default: false,
-      index: true,
+    // ==========================================
+    // PRICE
+    // ==========================================
+
+    sellingPrice: {
+      type: Number,
+      required: true,
+      min: 1,
     },
+
+    // ==========================================
+    // ACTIVE
+    // ==========================================
 
     isActive: {
       type: Boolean,
@@ -66,10 +63,13 @@ const practicePackSchema = new mongoose.Schema(
       index: true,
     },
 
-    createdBy: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      default: null,
+    // ==========================================
+    // FEATURED
+    // ==========================================
+
+    isFeatured: {
+      type: Boolean,
+      default: false,
     },
   },
   {
@@ -78,12 +78,15 @@ const practicePackSchema = new mongoose.Schema(
   },
 );
 
-practicePackSchema.index({
-  subject: 1,
-  chapter: 1,
-  isActive: 1,
-});
+// One pack number per subject
+practicePackSchema.index(
+  {
+    subject: 1,
+    packNumber: 1,
+  },
+  {
+    unique: true,
+  },
+);
 
-const PracticePack = mongoose.model("PracticePack", practicePackSchema);
-
-export default PracticePack;
+export default mongoose.model("PracticePack", practicePackSchema);

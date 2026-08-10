@@ -18,19 +18,26 @@ const storage = multer.diskStorage({
   filename: (req, file, cb) => {
     const extension = path.extname(file.originalname);
 
-    cb(null, `questions-${Date.now()}${extension}`);
+    cb(
+      null,
+      `question-${Date.now()}-${Math.round(Math.random() * 1e9)}${extension}`,
+    );
   },
 });
 
 const fileFilter = (req, file, cb) => {
-  const allowedExtensions = [".xlsx", ".xls", ".csv"];
+  const allowedExtensions = [".xlsx", ".xls", ".csv", ".pdf"];
 
   const extension = path.extname(file.originalname).toLowerCase();
+
+  console.log("MULTER FIELD:", file.fieldname);
+
+  console.log("MULTER FILE:", file.originalname);
 
   if (allowedExtensions.includes(extension)) {
     cb(null, true);
   } else {
-    cb(new Error("Only XLSX, XLS and CSV files are allowed."), false);
+    cb(new Error("Only XLSX, XLS, CSV and PDF files are allowed."), false);
   }
 };
 
@@ -39,7 +46,7 @@ const upload = multer({
   fileFilter,
 
   limits: {
-    fileSize: 10 * 1024 * 1024,
+    fileSize: 25 * 1024 * 1024,
   },
 });
 

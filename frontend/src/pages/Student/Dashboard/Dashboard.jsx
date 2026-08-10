@@ -1,278 +1,207 @@
-import { useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useMemo } from "react";
 import {
   ArrowRight,
   BookOpen,
-  Bookmark,
   CheckCircle2,
-  ChevronRight,
-  CircleAlert,
+  Clock3,
   Flame,
-  History,
-  Lightbulb,
-  Play,
+  RefreshCw,
   Target,
   TrendingUp,
+  Trophy,
   XCircle,
-  RefreshCw,
 } from "lucide-react";
+
+import { useNavigate } from "react-router-dom";
 
 import useDashboard from "../../../hooks/useDashboard";
 
 const Dashboard = () => {
   const navigate = useNavigate();
 
-  const { dashboard, loading, error, refetch } = useDashboard();
+  // =====================================================
+  // IMPORTANT:
+  // ALL HOOKS MUST BE CALLED BEFORE ANY RETURN
+  // =====================================================
 
-  /* =====================================================
-     SAFE DATA
-  ===================================================== */
+  const { dashboard, loading, error, fetchDashboard } = useDashboard();
 
-  const data = dashboard || {};
+  // =====================================================
+  // NORMALIZED DATA
+  // =====================================================
 
-  const firstName =
-    data.fullName?.trim()?.split(" ")[0] ||
-    data.name?.trim()?.split(" ")[0] ||
-    "Student";
+  const profile = dashboard?.profile || dashboard || {};
 
-  const hour = new Date().getHours();
-
-  const greeting =
-    hour < 12 ? "Good Morning" : hour < 17 ? "Good Afternoon" : "Good Evening";
-
-  /* =====================================================
-     PROFILE / GOAL DATA
-  ===================================================== */
+  const fullName =
+    dashboard?.fullName || profile?.fullName || profile?.name || "Student";
 
   const targetScore = Number(
-    data.targetScore ?? data.profile?.targetScore ?? 0,
-  );
-
-  const dailyQuestionGoal = Number(
-    data.dailyQuestionGoal ?? data.profile?.dailyQuestionGoal ?? 0,
+    dashboard?.targetScore ?? profile?.targetScore ?? 720,
   );
 
   const questionsSolved = Number(
-    data.questionsSolved ??
-      data.totalQuestionsSolved ??
-      data.analytics?.overall?.totalAttempts ??
-      0,
+    dashboard?.questionsSolved ?? profile?.questionsSolved ?? 0,
+  );
+
+  const correctAnswers = Number(
+    dashboard?.correctAnswers ?? profile?.correctAnswers ?? 0,
+  );
+
+  const wrongAnswers = Number(
+    dashboard?.wrongAnswers ?? profile?.wrongAnswers ?? 0,
   );
 
   const accuracy = Number(
-    data.averageScore ??
-      data.accuracy ??
-      data.analytics?.overall?.accuracy ??
+    dashboard?.accuracy ??
+      dashboard?.averageScore ??
+      profile?.accuracy ??
+      profile?.averageScore ??
       0,
   );
 
-  const streak = Number(data.streak ?? data.currentStreak ?? 0);
-
-  const overallProgress = Number(data.overallProgress ?? data.progress ?? 0);
-
-  /* =====================================================
-     DAILY GOAL
-  ===================================================== */
-
-  const goalProgress = useMemo(() => {
-    if (!dailyQuestionGoal || dailyQuestionGoal <= 0) {
-      return 0;
-    }
-
-    return Math.min(
-      Math.round((questionsSolved / dailyQuestionGoal) * 100),
-      100,
-    );
-  }, [questionsSolved, dailyQuestionGoal]);
-
-  const remainingQuestions = Math.max(dailyQuestionGoal - questionsSolved, 0);
-
-  /* =====================================================
-     STUDY TIME
-  ===================================================== */
-
-  const totalStudyTime = Number(
-    data.totalStudyTime ??
-      data.studyTime ??
-      data.analytics?.overall?.totalTime ??
-      0,
+  const streak = Number(
+    dashboard?.streak ?? dashboard?.currentStreak ?? profile?.streak ?? 0,
   );
 
-  const formatStudyTime = (value) => {
-    if (!value || value <= 0) {
-      return "0m";
-    }
+  const studyTime = Number(
+    dashboard?.totalStudyTime ?? profile?.totalStudyTime ?? 0,
+  );
 
-    /*
-      Backend may return seconds.
-      If value is very large, treat it as seconds.
-    */
+  const dailyGoal = Number(
+    dashboard?.dailyQuestionGoal ?? profile?.dailyQuestionGoal ?? 120,
+  );
 
-    if (value >= 60) {
-      const hours = Math.floor(value / 3600);
-      const minutes = Math.floor((value % 3600) / 60);
+  const today = dashboard?.today || {};
 
-      if (hours > 0) {
-        return `${hours}h ${minutes}m`;
-      }
+  const todayQuestions = Number(
+    today?.questions ?? dashboard?.todayQuestions ?? 0,
+  );
 
+  const todayCorrect = Number(
+    today?.correctAnswers ?? dashboard?.todayCorrect ?? 0,
+  );
+
+  const todayAccuracy = Number(
+    today?.accuracy ?? dashboard?.todayAccuracy ?? 0,
+  );
+
+  const todayStudyTime = Number(
+    today?.studyTime ?? dashboard?.todayStudyTime ?? 0,
+  );
+
+  // =====================================================
+  // MEMOIZED CALCULATIONS
+  // =====================================================
+
+  const dailyProgress = useMemo(() => {
+    if (!dailyGoal) return 0;
+
+    return Math.min(Math.round((todayQuestions / dailyGoal) * 100), 100);
+  }, [todayQuestions, dailyGoal]);
+
+  const remainingToday = useMemo(() => {
+    return Math.max(dailyGoal - todayQuestions, 0);
+  }, [dailyGoal, todayQuestions]);
+
+  const formattedStudyTime = useMemo(() => {
+    const minutes = Number(studyTime) || 0;
+
+    if (minutes < 60) {
       return `${minutes}m`;
     }
 
-    return `${value}m`;
-  };
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
 
-  /* =====================================================
-     SUBJECT DATA
-  ===================================================== */
-
-  const subjectData = useMemo(() => {
-    const subjects = data.subjects || data.analytics?.subjects || [];
-
-    const getSubject = (name) => {
-      const found = subjects.find(
-        (item) =>
-          String(item.subject || item._id || "").toLowerCase() ===
-          name.toLowerCase(),
-      );
-
-      if (!found) {
-        return {
-          progress: 0,
-          questions: 0,
-          attempts: 0,
-          accuracy: 0,
-        };
-      }
-
-      const attempts = Number(found.totalAttempts ?? found.attempts ?? 0);
-
-      const correct = Number(found.correctAnswers ?? found.correct ?? 0);
-
-      const subjectAccuracy = Number(
-        found.accuracy ?? (attempts ? (correct / attempts) * 100 : 0),
-      );
-
-      return {
-        progress: Number(
-          found.progress ?? found.overallProgress ?? subjectAccuracy ?? 0,
-        ),
-        questions: Number(
-          found.questions ??
-            found.totalQuestions ??
-            found.availableQuestions ??
-            0,
-        ),
-        attempts,
-        accuracy: Number(subjectAccuracy.toFixed(1)),
-      };
-    };
-
-    return {
-      Biology: getSubject("Biology"),
-      Physics: getSubject("Physics"),
-      Chemistry: getSubject("Chemistry"),
-    };
-  }, [data]);
-
-  /* =====================================================
-     REVIEW DATA
-  ===================================================== */
-
-  const wrongQuestions = Number(
-    data.wrongQuestions ?? data.analytics?.overall?.wrongAnswers ?? 0,
-  );
-
-  const bookmarkedQuestions = Number(
-    data.bookmarkedQuestions ??
-      data.bookmarksCount ??
-      data.bookmarks?.length ??
-      0,
-  );
-
-  const revisitQuestions = Number(
-    data.revisitQuestions ?? data.reviewQuestions ?? 0,
-  );
-
-  /* =====================================================
-     AI INSIGHT
-  ===================================================== */
-
-  const aiInsight = useMemo(() => {
-    if (accuracy >= 80) {
-      return {
-        title: "Excellent accuracy!",
-        description:
-          "Your accuracy is strong. Focus on maintaining consistency and increasing your question-solving speed.",
-      };
+    if (!remainingMinutes) {
+      return `${hours}h`;
     }
 
-    if (accuracy >= 60) {
-      return {
-        title: "You're making good progress.",
-        description:
-          "Keep practicing consistently and review your incorrect answers to improve your accuracy.",
-      };
+    return `${hours}h ${remainingMinutes}m`;
+  }, [studyTime]);
+
+  const formattedTodayStudyTime = useMemo(() => {
+    const minutes = Number(todayStudyTime) || 0;
+
+    if (minutes < 60) {
+      return `${minutes}m`;
     }
 
-    if (questionsSolved === 0) {
-      return {
-        title: "Start today's preparation.",
-        description:
-          "Solve your first set of questions today and begin building your preparation streak.",
-      };
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+
+    if (!remainingMinutes) {
+      return `${hours}h`;
     }
 
-    return {
-      title: "Focus on your weak areas.",
-      description:
-        "Review incorrect questions and practice more questions from the subjects where your accuracy is lower.",
-    };
-  }, [accuracy, questionsSolved]);
+    return `${hours}h ${remainingMinutes}m`;
+  }, [todayStudyTime]);
 
-  /* =====================================================
-     LOADING
-  ===================================================== */
+  // =====================================================
+  // SUBJECT DATA
+  // =====================================================
+
+  const subjects = useMemo(() => {
+    const source = dashboard?.subjects || profile?.subjects || [];
+
+    if (!Array.isArray(source)) {
+      return [];
+    }
+
+    return source;
+  }, [dashboard?.subjects, profile?.subjects]);
+
+  // =====================================================
+  // LOADING
+  // =====================================================
 
   if (loading) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center bg-[#f6f8f7]">
-        <div className="flex flex-col items-center gap-4">
-          <div className="h-11 w-11 animate-spin rounded-full border-4 border-emerald-200 border-t-emerald-600" />
+      <div className="min-h-[70vh] flex items-center justify-center px-6">
+        <div className="w-full max-w-md rounded-3xl bg-white border border-slate-200 shadow-xl p-8 text-center">
+          <div className="mx-auto mb-5 h-14 w-14 rounded-2xl bg-emerald-50 flex items-center justify-center">
+            <RefreshCw className="h-7 w-7 text-emerald-600 animate-spin" />
+          </div>
 
-          <p className="text-sm font-medium text-slate-500">
-            Loading your preparation...
+          <h2 className="text-xl font-bold text-slate-900">
+            Loading your dashboard
+          </h2>
+
+          <p className="mt-2 text-sm text-slate-500">
+            Fetching your preparation progress...
           </p>
         </div>
       </div>
     );
   }
 
-  /* =====================================================
-     ERROR
-  ===================================================== */
+  // =====================================================
+  // ERROR
+  // =====================================================
 
-  if (error && !dashboard) {
+  if (error || !dashboard) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center bg-[#f6f8f7] p-6">
-        <div className="max-w-md rounded-[28px] bg-white p-10 text-center shadow-xl">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50">
-            <CircleAlert size={32} className="text-red-500" />
+      <div className="min-h-[70vh] flex items-center justify-center px-6">
+        <div className="w-full max-w-md rounded-3xl bg-white border border-slate-200 shadow-xl p-8 text-center">
+          <div className="mx-auto mb-5 h-14 w-14 rounded-2xl bg-red-50 flex items-center justify-center">
+            <XCircle className="h-7 w-7 text-red-500" />
           </div>
 
-          <h2 className="mt-5 text-2xl font-black text-slate-800">
+          <h2 className="text-xl font-bold text-slate-900">
             Dashboard unavailable
           </h2>
 
           <p className="mt-2 text-sm leading-6 text-slate-500">
-            We couldn't load your dashboard data. Please try again.
+            {error ||
+              "We couldn't load your preparation data right now. Please try again."}
           </p>
 
           <button
-            onClick={() => refetch?.()}
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-700"
+            type="button"
+            onClick={fetchDashboard}
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition"
           >
-            <RefreshCw size={17} />
+            <RefreshCw size={16} />
             Try Again
           </button>
         </div>
@@ -280,599 +209,350 @@ const Dashboard = () => {
     );
   }
 
-  if (!dashboard) {
-    return (
-      <div className="flex min-h-[70vh] items-center justify-center bg-[#f6f8f7]">
-        <div className="rounded-3xl bg-white p-10 text-center shadow-sm">
-          <CircleAlert className="mx-auto text-amber-500" size={42} />
+  // =====================================================
+  // DASHBOARD
+  // =====================================================
 
-          <h2 className="mt-4 text-xl font-bold text-slate-800">
-            Dashboard data unavailable
-          </h2>
+  return (
+    <div className="min-h-full bg-slate-50 px-4 py-5 sm:px-6 lg:px-8">
+      {/* =================================================
+          HERO
+      ================================================= */}
 
-          <p className="mt-2 text-sm text-slate-500">
-            Please refresh the page and try again.
-          </p>
+      <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-emerald-600 via-teal-600 to-blue-600 p-7 sm:p-9 text-white shadow-xl">
+        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+
+        <div className="absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-cyan-300/10 blur-3xl" />
+
+        <div className="relative z-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] items-center">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold backdrop-blur">
+              <Trophy size={14} />
+              NEET Preparation
+            </div>
+
+            <h1 className="mt-5 text-4xl sm:text-5xl font-black tracking-tight">
+              Welcome back,
+              <br />
+              {fullName}
+            </h1>
+
+            <p className="mt-4 max-w-xl text-sm sm:text-base leading-7 text-white/80">
+              Keep your preparation consistent. Solve questions, understand your
+              mistakes and improve your NEET performance every day.
+            </p>
+
+            <div className="mt-7 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => navigate("/questions/practice")}
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-emerald-700 shadow-lg hover:bg-slate-50 transition"
+              >
+                <BookOpen size={17} />
+                Start Practice
+                <ArrowRight size={16} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigate("/questions/pyq")}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur hover:bg-white/20 transition"
+              >
+                <Target size={17} />
+                Question Bank
+              </button>
+            </div>
+          </div>
+
+          {/* HERO STATS */}
+
+          <div className="grid grid-cols-2 gap-3">
+            <HeroStat value={targetScore} label="Target Score" />
+
+            <HeroStat value={`${streak} Days`} label="Current Streak" />
+
+            <HeroStat value={questionsSolved} label="Questions Solved" />
+
+            <HeroStat value={`${accuracy.toFixed(1)}%`} label="Accuracy" />
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================
+          TODAY'S PREPARATION
+      ================================================= */}
+
+      <section className="mt-6 grid gap-6 lg:grid-cols-[1.7fr_0.8fr]">
+        <div className="rounded-[26px] bg-white border border-slate-200 shadow-sm p-6 sm:p-7">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold tracking-[0.2em] text-emerald-600 uppercase">
+                Today's Preparation
+              </p>
+
+              <h2 className="mt-2 text-2xl font-black text-slate-900">
+                Keep the momentum going
+              </h2>
+            </div>
+
+            <div className="rounded-full bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-700">
+              {dailyProgress}% Complete
+            </div>
+          </div>
+
+          <div className="mt-7">
+            <div className="flex items-center justify-between text-sm">
+              <span className="font-semibold text-slate-700">
+                Daily Question Goal
+              </span>
+
+              <span className="font-bold text-slate-900">
+                {todayQuestions} / {dailyGoal}
+              </span>
+            </div>
+
+            <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-100">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500"
+                style={{
+                  width: `${dailyProgress}%`,
+                }}
+              />
+            </div>
+
+            <div className="mt-2 flex justify-between text-xs text-slate-400">
+              <span>Start</span>
+              <span>{remainingToday} questions remaining</span>
+              <span>Goal</span>
+            </div>
+          </div>
+
+          {/* TODAY MINI STATS */}
+
+          <div className="mt-7 grid gap-3 sm:grid-cols-3">
+            <MiniStat
+              icon={<BookOpen size={16} />}
+              label="Questions"
+              value={todayQuestions}
+            />
+
+            <MiniStat
+              icon={<Clock3 size={16} />}
+              label="Study Time"
+              value={formattedTodayStudyTime}
+            />
+
+            <MiniStat
+              icon={<TrendingUp size={16} />}
+              label="Accuracy"
+              value={`${Number(todayAccuracy).toFixed(1)}%`}
+            />
+          </div>
+        </div>
+
+        {/* DAILY FOCUS */}
+
+        <div className="rounded-[26px] bg-slate-950 p-6 sm:p-7 text-white shadow-xl">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-xs font-bold tracking-[0.2em] text-emerald-400 uppercase">
+                Daily Focus
+              </p>
+
+              <h2 className="mt-2 text-xl font-black">Your goal today</h2>
+            </div>
+
+            <Target size={23} className="text-emerald-400" />
+          </div>
+
+          <div className="mt-7 flex justify-center">
+            <div className="relative h-36 w-36 rounded-full border-[10px] border-slate-800 flex items-center justify-center">
+              <div
+                className="absolute inset-[-10px] rounded-full border-[10px] border-transparent border-t-emerald-400"
+                style={{
+                  transform: `rotate(${dailyProgress * 3.6 - 45}deg)`,
+                }}
+              />
+
+              <div className="text-center">
+                <div className="text-3xl font-black">{dailyProgress}%</div>
+
+                <div className="text-xs text-slate-400">completed</div>
+              </div>
+            </div>
+          </div>
 
           <button
-            onClick={() => refetch?.()}
-            className="mt-5 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white"
+            type="button"
+            onClick={() => navigate("/questions/practice")}
+            className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-white hover:bg-emerald-400 transition"
           >
-            Refresh Dashboard
+            Start Practicing
+            <ArrowRight size={17} />
           </button>
         </div>
-      </div>
-    );
-  }
-
-  /* =====================================================
-     UI
-  ===================================================== */
-
-  return (
-    <div className="min-h-screen bg-[#f6f8f7] text-slate-900">
-      <main className="min-w-0 flex-1">
-        <div className="mx-auto max-w-[1600px] space-y-6 p-5 lg:p-7">
-          {/* =================================================
-              HERO
-          ================================================= */}
-
-          <section className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-[#079b72] via-[#078f7b] to-[#2458d8] p-7 text-white shadow-xl lg:p-9">
-            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
-
-            <div className="absolute -bottom-32 left-1/3 h-80 w-80 rounded-full bg-cyan-300/10 blur-3xl" />
-
-            <div className="relative grid gap-8 lg:grid-cols-[1.4fr_0.9fr]">
-              <div className="flex flex-col justify-center">
-                <div className="flex items-center gap-2 text-sm font-semibold text-white/80">
-                  <Lightbulb size={18} />
-                  {greeting}
-                </div>
-
-                <h1 className="mt-4 max-w-3xl text-4xl font-black tracking-tight lg:text-6xl">
-                  Welcome back, {firstName}
-                </h1>
-
-                <p className="mt-5 max-w-2xl text-base leading-7 text-white/85 lg:text-lg">
-                  Keep your preparation consistent. Solve questions, understand
-                  your mistakes and improve your NEET performance every day.
-                </p>
-
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <button
-                    onClick={() => navigate("/questions/practice")}
-                    className="group flex items-center gap-2 rounded-2xl bg-white px-5 py-3.5 text-sm font-bold text-emerald-700 shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
-                  >
-                    <Play size={18} fill="currentColor" />
-                    Start Practice
-                    <ArrowRight
-                      size={17}
-                      className="transition group-hover:translate-x-1"
-                    />
-                  </button>
-
-                  <button
-                    onClick={() => navigate("/questions/pyq")}
-                    className="flex items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-5 py-3.5 text-sm font-semibold backdrop-blur transition hover:bg-white/20"
-                  >
-                    <BookOpen size={18} />
-                    Question Bank
-                  </button>
-                </div>
-              </div>
-
-              {/* HERO STATS */}
-
-              <div className="grid grid-cols-2 gap-3">
-                <HeroStat
-                  icon={<Target size={21} />}
-                  value={targetScore > 0 ? targetScore : "—"}
-                  label="Target Score"
-                />
-
-                <HeroStat
-                  icon={<Flame size={21} />}
-                  value={`${streak} Days`}
-                  label="Current Streak"
-                />
-
-                <HeroStat
-                  icon={<CheckCircle2 size={21} />}
-                  value={questionsSolved}
-                  label="Questions Solved"
-                />
-
-                <HeroStat
-                  icon={<TrendingUp size={21} />}
-                  value={`${accuracy.toFixed(1)}%`}
-                  label="Accuracy"
-                />
-              </div>
-            </div>
-          </section>
-
-          {/* =================================================
-              TODAY'S PREPARATION
-          ================================================= */}
-
-          <section className="grid gap-5 lg:grid-cols-[1.35fr_0.65fr]">
-            <div className="rounded-[26px] border border-slate-200 bg-white p-6 shadow-sm">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-600">
-                    Today's Preparation
-                  </p>
-
-                  <h2 className="mt-1 text-2xl font-black text-slate-800">
-                    Keep the momentum going
-                  </h2>
-                </div>
-
-                <div className="rounded-2xl bg-emerald-50 px-4 py-2 text-sm font-bold text-emerald-700">
-                  {goalProgress}% Complete
-                </div>
-              </div>
-
-              <div className="mt-7">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="text-sm font-semibold text-slate-600">
-                    Daily Question Goal
-                  </span>
-
-                  <span className="text-sm font-black text-slate-800">
-                    {questionsSolved} / {dailyQuestionGoal || "—"}
-                  </span>
-                </div>
-
-                <div className="h-3 overflow-hidden rounded-full bg-slate-100">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700"
-                    style={{
-                      width: `${goalProgress}%`,
-                    }}
-                  />
-                </div>
-
-                <div className="mt-3 flex justify-between text-xs text-slate-400">
-                  <span>Start</span>
-
-                  <span>
-                    {dailyQuestionGoal > 0
-                      ? `${remainingQuestions} questions remaining`
-                      : "Set your daily goal in Profile"}
-                  </span>
-
-                  <span>Goal</span>
-                </div>
-              </div>
-
-              <div className="mt-7 grid gap-3 sm:grid-cols-3">
-                <MiniStat
-                  label="Questions"
-                  value={questionsSolved}
-                  icon={<BookOpen size={18} />}
-                />
-
-                <MiniStat
-                  label="Study Time"
-                  value={formatStudyTime(totalStudyTime)}
-                  icon={<History size={18} />}
-                />
-
-                <MiniStat
-                  label="Accuracy"
-                  value={`${accuracy.toFixed(1)}%`}
-                  icon={<TrendingUp size={18} />}
-                />
-              </div>
-            </div>
-
-            {/* DAILY FOCUS */}
-
-            <div className="rounded-[26px] bg-[#101a2f] p-6 text-white shadow-sm">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-400">
-                    Daily Focus
-                  </p>
-
-                  <h2 className="mt-2 text-xl font-black">Your goal today</h2>
-                </div>
-
-                <Target className="text-emerald-400" />
-              </div>
-
-              <div className="mt-8 flex items-center justify-center">
-                <div
-                  className="relative flex h-40 w-40 items-center justify-center rounded-full"
-                  style={{
-                    background: `conic-gradient(#10b981 ${
-                      goalProgress * 3.6
-                    }deg, #26334b 0deg)`,
-                  }}
-                >
-                  <div className="flex h-32 w-32 flex-col items-center justify-center rounded-full bg-[#101a2f]">
-                    <span className="text-3xl font-black">{goalProgress}%</span>
-
-                    <span className="text-xs text-white/50">completed</span>
-                  </div>
-                </div>
-              </div>
-
-              <button
-                onClick={() => navigate("/questions/practice")}
-                className="mt-7 flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 py-3.5 text-sm font-bold transition hover:bg-emerald-400"
-              >
-                Start Practicing
-                <ArrowRight size={17} />
-              </button>
-            </div>
-          </section>
-
-          {/* =================================================
-              SUBJECT PRACTICE
-          ================================================= */}
-
-          <section>
-            <div className="mb-4 flex items-end justify-between">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-600">
-                  Practice
-                </p>
-
-                <h2 className="mt-1 text-2xl font-black text-slate-800">
-                  Continue Your Preparation
-                </h2>
-
-                <p className="mt-1 text-sm text-slate-500">
-                  Choose a subject and start solving questions.
-                </p>
-              </div>
-
-              <button
-                onClick={() => navigate("/questions/practice")}
-                className="hidden items-center gap-1 text-sm font-bold text-emerald-600 sm:flex"
-              >
-                View Question Bank
-                <ChevronRight size={17} />
-              </button>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-3">
-              <SubjectCard
-                subject="Biology"
-                short="BIO"
-                description="NCERT-focused question practice"
-                data={subjectData.Biology}
-                onPractice={() =>
-                  navigate("/questions/practice?subject=Biology")
-                }
-              />
-
-              <SubjectCard
-                subject="Physics"
-                short="PHY"
-                description="Concept and numerical practice"
-                data={subjectData.Physics}
-                onPractice={() =>
-                  navigate("/questions/practice?subject=Physics")
-                }
-              />
-
-              <SubjectCard
-                subject="Chemistry"
-                short="CHE"
-                description="Organic, inorganic and physical"
-                data={subjectData.Chemistry}
-                onPractice={() =>
-                  navigate("/questions/practice?subject=Chemistry")
-                }
-              />
-            </div>
-          </section>
-
-          {/* =================================================
-              BOTTOM CARDS
-          ================================================= */}
-
-          <section className="grid gap-5 xl:grid-cols-[1fr_1fr_0.8fr]">
-            {/* REVIEW */}
-
-            <DashboardCard
-              icon={<XCircle size={20} />}
-              title="Questions to Review"
-              subtitle="Improve the areas where you make mistakes."
-              iconClass="bg-red-50 text-red-500"
-            >
-              <div className="mt-5 space-y-3">
-                <ReviewRow
-                  title="Wrong Questions"
-                  value={wrongQuestions}
-                  icon={<XCircle size={17} />}
-                />
-
-                <button
-                  onClick={() => navigate("/bookmarks")}
-                  className="w-full"
-                >
-                  <ReviewRow
-                    title="Bookmarked Questions"
-                    value={bookmarkedQuestions}
-                    icon={<Bookmark size={17} />}
-                  />
-                </button>
-
-                <ReviewRow
-                  title="Questions to Revisit"
-                  value={revisitQuestions}
-                  icon={<History size={17} />}
-                />
-              </div>
-            </DashboardCard>
-
-            {/* PERFORMANCE */}
-
-            <DashboardCard
-              icon={<TrendingUp size={20} />}
-              title="Your Performance"
-              subtitle="Your preparation statistics."
-              iconClass="bg-blue-50 text-blue-600"
-            >
-              <div className="mt-5 grid grid-cols-2 gap-3">
-                <PerformanceBox label="Questions" value={questionsSolved} />
-
-                <PerformanceBox
-                  label="Accuracy"
-                  value={`${accuracy.toFixed(1)}%`}
-                />
-
-                <PerformanceBox
-                  label="Progress"
-                  value={`${overallProgress}%`}
-                />
-
-                <PerformanceBox label="Streak" value={`${streak}d`} />
-              </div>
-            </DashboardCard>
-
-            {/* AI INSIGHT */}
-
-            <DashboardCard
-              icon={<Lightbulb size={20} />}
-              title="AI Preparation Insight"
-              subtitle="Personalized guidance."
-              iconClass="bg-amber-50 text-amber-600"
-            >
-              <div className="mt-5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 p-5">
-                <div className="flex gap-3">
-                  <div className="rounded-xl bg-white p-2 shadow-sm">
-                    <Lightbulb size={18} className="text-amber-500" />
-                  </div>
-
-                  <div>
-                    <p className="text-sm font-bold text-slate-800">
-                      {aiInsight.title}
-                    </p>
-
-                    <p className="mt-2 text-xs leading-5 text-slate-500">
-                      {aiInsight.description}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </DashboardCard>
-          </section>
-
-          {/* =================================================
-              QUICK PRACTICE
-          ================================================= */}
-
-          <section className="rounded-[26px] border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-600">
-                  Quick Practice
-                </p>
-
-                <h2 className="mt-1 text-2xl font-black text-slate-800">
-                  What do you want to practice?
-                </h2>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                <QuickPracticeButton
-                  icon={<BookOpen size={17} />}
-                  label="Random Questions"
-                  onClick={() => navigate("/questions/practice?mode=random")}
-                />
-
-                <QuickPracticeButton
-                  icon={<CircleAlert size={17} />}
-                  label="Weak Questions"
-                  onClick={() => navigate("/questions/practice?mode=weak")}
-                />
-
-                <QuickPracticeButton
-                  icon={<Bookmark size={17} />}
-                  label="Bookmarks"
-                  onClick={() => navigate("/bookmarks")}
-                />
-
-                <QuickPracticeButton
-                  icon={<History size={17} />}
-                  label="Previous Practice"
-                  onClick={() => navigate("/questions/attempts")}
-                />
-              </div>
-            </div>
-          </section>
-        </div>
-      </main>
-    </div>
-  );
-};
-
-/* =========================================================
-   HERO STAT
-========================================================= */
-
-const HeroStat = ({ icon, value, label }) => (
-  <div className="rounded-[22px] border border-white/10 bg-white/10 p-5 backdrop-blur-xl">
-    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
-      {icon}
-    </div>
-
-    <p className="mt-5 text-2xl font-black">{value}</p>
-
-    <p className="mt-1 text-xs font-medium text-white/60">{label}</p>
-  </div>
-);
-
-/* =========================================================
-   MINI STAT
-========================================================= */
-
-const MiniStat = ({ label, value, icon }) => (
-  <div className="rounded-2xl bg-slate-50 p-4">
-    <div className="flex items-center gap-2 text-emerald-600">
-      {icon}
-
-      <span className="text-xs font-semibold text-slate-500">{label}</span>
-    </div>
-
-    <p className="mt-3 text-xl font-black text-slate-800">{value}</p>
-  </div>
-);
-
-/* =========================================================
-   SUBJECT CARD
-========================================================= */
-
-const SubjectCard = ({ subject, short, description, data, onPractice }) => {
-  const progress = Math.min(Number(data?.progress || 0), 100);
-
-  const questions = Number(data?.questions || 0);
-
-  return (
-    <div className="group rounded-[26px] border border-slate-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl">
-      <div className="flex items-start justify-between">
-        <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-xs font-black text-white shadow-lg shadow-emerald-500/20">
-            {short}
-          </div>
-
-          <div>
-            <h3 className="font-black text-slate-800">{subject}</h3>
-
-            <p className="mt-1 text-xs text-slate-400">{description}</p>
-          </div>
-        </div>
-
-        <ChevronRight
-          size={19}
-          className="text-slate-300 transition group-hover:translate-x-1 group-hover:text-emerald-500"
+      </section>
+
+      {/* =================================================
+          OVERALL PERFORMANCE
+      ================================================= */}
+
+      <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <PerformanceCard
+          icon={<BookOpen size={20} />}
+          title="Questions Solved"
+          value={questionsSolved}
+          subtitle="Total completed"
         />
-      </div>
 
-      <div className="mt-6">
-        <div className="flex justify-between text-xs">
-          <span className="font-semibold text-slate-500">
-            Preparation Progress
-          </span>
+        <PerformanceCard
+          icon={<CheckCircle2 size={20} />}
+          title="Correct Answers"
+          value={correctAnswers}
+          subtitle="Correct attempts"
+        />
 
-          <span className="font-black text-slate-700">
-            {progress.toFixed(0)}%
-          </span>
-        </div>
+        <PerformanceCard
+          icon={<XCircle size={20} />}
+          title="Wrong Answers"
+          value={wrongAnswers}
+          subtitle="Needs revision"
+        />
 
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700"
-            style={{
-              width: `${progress}%`,
-            }}
-          />
-        </div>
-      </div>
+        <PerformanceCard
+          icon={<Clock3 size={20} />}
+          title="Study Time"
+          value={formattedStudyTime}
+          subtitle="Total practice time"
+        />
+      </section>
 
-      <div className="mt-5 flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-400">
-          {questions > 0
-            ? `${questions} questions available`
-            : "Questions available in practice"}
-        </span>
+      {/* =================================================
+          SUBJECTS
+      ================================================= */}
 
-        <button
-          onClick={onPractice}
-          className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-600"
-        >
-          Practice
-        </button>
-      </div>
+      {subjects.length > 0 && (
+        <section className="mt-6 rounded-[26px] bg-white border border-slate-200 shadow-sm p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-xs font-bold tracking-[0.2em] text-emerald-600 uppercase">
+                Performance
+              </p>
+
+              <h2 className="mt-1 text-2xl font-black text-slate-900">
+                Subject Performance
+              </h2>
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {subjects.map((subject, index) => {
+              const subjectName =
+                subject?.subject ||
+                subject?.name ||
+                ["Biology", "Chemistry", "Physics"][index] ||
+                "Subject";
+
+              const subjectAttempts = Number(
+                subject?.totalAttempts ?? subject?.attempts ?? 0,
+              );
+
+              const subjectAccuracy = Number(subject?.accuracy ?? 0);
+
+              return (
+                <div
+                  key={`${subjectName}-${index}`}
+                  className="rounded-2xl border border-slate-200 bg-slate-50 p-5"
+                >
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-bold text-slate-900">{subjectName}</h3>
+
+                    <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+                      {subjectAccuracy.toFixed(1)}%
+                    </span>
+                  </div>
+
+                  <div className="mt-5">
+                    <div className="flex justify-between text-xs text-slate-500">
+                      <span>Questions</span>
+                      <span className="font-bold text-slate-700">
+                        {subjectAttempts}
+                      </span>
+                    </div>
+
+                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
+                      <div
+                        className="h-full rounded-full bg-emerald-500"
+                        style={{
+                          width: `${Math.min(subjectAccuracy, 100)}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </div>
   );
 };
 
-/* =========================================================
-   DASHBOARD CARD
-========================================================= */
+// =====================================================
+// HERO STAT
+// =====================================================
 
-const DashboardCard = ({ icon, title, subtitle, iconClass, children }) => (
-  <div className="rounded-[26px] border border-slate-200 bg-white p-6 shadow-sm">
-    <div className="flex items-start gap-3">
-      <div className={`rounded-xl p-2.5 ${iconClass}`}>{icon}</div>
+const HeroStat = ({ value, label }) => {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
+      <div className="text-2xl sm:text-3xl font-black">{value}</div>
 
-      <div>
-        <h3 className="font-black text-slate-800">{title}</h3>
+      <div className="mt-1 text-xs font-medium text-white/70">{label}</div>
+    </div>
+  );
+};
 
-        <p className="mt-1 text-xs text-slate-400">{subtitle}</p>
+// =====================================================
+// MINI STAT
+// =====================================================
+
+const MiniStat = ({ icon, label, value }) => {
+  return (
+    <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+      <div className="flex items-center gap-2 text-emerald-600">
+        {icon}
+
+        <span className="text-xs font-medium text-slate-500">{label}</span>
       </div>
+
+      <div className="mt-2 text-xl font-black text-slate-900">{value}</div>
     </div>
+  );
+};
 
-    {children}
-  </div>
-);
+// =====================================================
+// PERFORMANCE CARD
+// =====================================================
 
-/* =========================================================
-   REVIEW ROW
-========================================================= */
+const PerformanceCard = ({ icon, title, value, subtitle }) => {
+  return (
+    <div className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5">
+      <div className="flex items-center gap-3">
+        <div className="h-10 w-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
+          {icon}
+        </div>
 
-const ReviewRow = ({ title, value, icon }) => (
-  <div className="flex items-center justify-between rounded-2xl bg-slate-50 p-4 transition hover:bg-slate-100">
-    <div className="flex items-center gap-3">
-      <div className="text-slate-400">{icon}</div>
+        <div>
+          <p className="text-xs text-slate-400">{title}</p>
 
-      <span className="text-sm font-semibold text-slate-600">{title}</span>
+          <p className="mt-1 text-2xl font-black text-slate-900">{value}</p>
+        </div>
+      </div>
+
+      <p className="mt-4 text-xs text-slate-400">{subtitle}</p>
     </div>
-
-    <span className="text-sm font-black text-slate-800">{value}</span>
-  </div>
-);
-
-/* =========================================================
-   PERFORMANCE BOX
-========================================================= */
-
-const PerformanceBox = ({ label, value }) => (
-  <div className="rounded-2xl bg-slate-50 p-4">
-    <p className="text-xs font-medium text-slate-400">{label}</p>
-
-    <p className="mt-2 text-2xl font-black text-slate-800">{value}</p>
-  </div>
-);
-
-/* =========================================================
-   QUICK PRACTICE BUTTON
-========================================================= */
-
-const QuickPracticeButton = ({ icon, label, onClick }) => (
-  <button
-    onClick={onClick}
-    className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-bold text-slate-600 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
-  >
-    {icon}
-    {label}
-  </button>
-);
+  );
+};
 
 export default Dashboard;

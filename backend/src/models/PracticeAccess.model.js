@@ -14,7 +14,10 @@ const practiceAccessSchema = new mongoose.Schema(
     },
 
     // ==========================================
-    // PRACTICE SCOPE
+    // SUBJECT
+    //
+    // IMPORTANT:
+    // Access is subject-wise.
     // ==========================================
 
     subject: {
@@ -24,53 +27,63 @@ const practiceAccessSchema = new mongoose.Schema(
       index: true,
     },
 
-    chapter: {
-      type: String,
-      required: true,
-      trim: true,
-      index: true,
-    },
-
     // ==========================================
-    // FREE ACCESS
+    // FREE QUESTIONS
     // ==========================================
 
     freeQuestionLimit: {
       type: Number,
-      default: 20,
+      default: 25,
       min: 0,
     },
 
-    freeQuestionsUsed: {
+    // ==========================================
+    // UNLOCKED QUESTIONS
+    //
+    // Initially 25.
+    //
+    // After Pack 1:
+    // 25 + pack.questionLimit
+    // ==========================================
+
+    unlockedQuestions: {
+      type: Number,
+      default: 25,
+      min: 0,
+    },
+
+    // ==========================================
+    // ATTEMPTED QUESTIONS
+    // ==========================================
+
+    questionsAttempted: {
       type: Number,
       default: 0,
       min: 0,
     },
 
     // ==========================================
-    // PAID ACCESS
+    // CURRENT PACK
+    //
+    // 0 = Free
+    // 1 = Pack 1
+    // 2 = Pack 2
     // ==========================================
 
-    purchasedQuestionLimit: {
+    currentPack: {
       type: Number,
       default: 0,
       min: 0,
     },
 
-    purchasedQuestionsUsed: {
+    // ==========================================
+    // TOTAL PAYMENT
+    // ==========================================
+
+    totalAmountPaid: {
       type: Number,
       default: 0,
       min: 0,
-    },
-
-    // ==========================================
-    // PURCHASE INFORMATION
-    // ==========================================
-
-    purchaseId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "PracticePurchase",
-      default: null,
     },
 
     // ==========================================
@@ -79,42 +92,39 @@ const practiceAccessSchema = new mongoose.Schema(
 
     status: {
       type: String,
-      enum: ["ACTIVE", "EXHAUSTED", "EXPIRED"],
+      enum: ["ACTIVE", "BLOCKED", "EXPIRED"],
       default: "ACTIVE",
       index: true,
     },
-
-    // ==========================================
-    // EXPIRY
-    // ==========================================
-
-    expiresAt: {
-      type: Date,
-      default: null,
-      index: true,
-    },
   },
+
   {
     timestamps: true,
     versionKey: false,
   },
 );
 
-// ==========================================
-// UNIQUE ACCESS PER STUDENT + CHAPTER
-// ==========================================
+// ======================================================
+// UNIQUE ACCESS
+//
+// ONE STUDENT + ONE SUBJECT = ONE ACCESS
+//
+// Example:
+//
+// student A + Biology
+// student A + Physics
+// student A + Chemistry
+//
+// ======================================================
 
 practiceAccessSchema.index(
   {
     student: 1,
     subject: 1,
-    chapter: 1,
   },
   {
     unique: true,
   },
 );
 
-const PracticeAccess = mongoose.model("PracticeAccess", practiceAccessSchema);
-
-export default PracticeAccess;
+export default mongoose.model("PracticeAccess", practiceAccessSchema);

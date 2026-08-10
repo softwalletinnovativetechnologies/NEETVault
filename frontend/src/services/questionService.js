@@ -40,13 +40,45 @@ const questionService = {
   // =========================================================
   // PRACTICE QUESTIONS
   // =========================================================
+  // SUBJECT-WISE PRACTICE
+  //
+  // chapter is OPTIONAL.
+  //
+  // Example:
+  // Biology  -> all Biology practice questions
+  // Physics  -> all Physics practice questions
+  // Chemistry -> all Chemistry practice questions
+  //
+  // Question chapter will still come from backend
+  // inside every question object.
+  // =========================================================
 
-  getPracticeQuestions: async ({ subject, chapter, limit = 20 } = {}) => {
+  getPracticeQuestions: async ({
+    subject,
+    chapter = "",
+    limit = 600,
+    skip = 0,
+  } = {}) => {
     const response = await api.get("/questions/practice", {
       params: {
         subject,
-        chapter,
+        ...(chapter ? { chapter } : {}),
         limit,
+        skip,
+      },
+    });
+
+    return response.data;
+  },
+
+  // =========================================================
+  // PRACTICE QUESTION STATS
+  // =========================================================
+
+  getPracticeQuestionStats: async (subject) => {
+    const response = await api.get("/questions/practice/stats", {
+      params: {
+        subject,
       },
     });
 
@@ -109,10 +141,6 @@ const questionService = {
 
   // =========================================================
   // PYQ FULL PAPER STRUCTURE
-  // =========================================================
-  // Used by Admin -> Full Papers
-  // Groups PYQs dynamically by:
-  // Year -> Subject -> Questions
   // =========================================================
 
   getPYQFullPaperStructure: async () => {
@@ -217,16 +245,18 @@ const questionService = {
   // ADMIN - PREVIEW IMPORT
   // =========================================================
 
-  previewImport: async (file) => {
+  previewImport: async (excelFile = null, pdfFile = null) => {
     const formData = new FormData();
 
-    formData.append("file", file);
+    if (excelFile) {
+      formData.append("file", excelFile);
+    }
 
-    const response = await api.post("/questions/import/preview", formData, {
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
-    });
+    if (pdfFile) {
+      formData.append("pdf", pdfFile);
+    }
+
+    const response = await api.post("/questions/import/preview", formData);
 
     return response.data;
   },
@@ -235,10 +265,60 @@ const questionService = {
   // ADMIN - IMPORT QUESTIONS
   // =========================================================
 
-  importQuestions: async (questions) => {
+  importQuestions: async (questions, metadata = {}) => {
     const response = await api.post("/questions/import", {
       questions,
+
+      sourceType: metadata.sourceType || "EXCEL",
+
+      sourcePdf: metadata.sourcePdf || "",
     });
+
+    return response.data;
+  },
+
+  // =========================================================
+  // PRACTICE PAYMENT
+  // CREATE ORDER
+  // =========================================================
+
+  createPracticePaymentOrder: async ({ subject, packNumber }) => {
+    const response = await api.post(
+      "/questions/practice/payment/create-order",
+      {
+        subject,
+        packNumber,
+      },
+    );
+
+    return response.data;
+  },
+
+  // =========================================================
+  // PRACTICE PAYMENT
+  // VERIFY PAYMENT
+  // =========================================================
+
+  verifyPracticePayment: async ({
+    razorpay_order_id,
+    razorpay_payment_id,
+    razorpay_signature,
+  }) => {
+    const response = await api.post("/questions/practice/payment/verify", {
+      razorpay_order_id,
+      razorpay_payment_id,
+      razorpay_signature,
+    });
+
+    return response.data;
+  },
+
+  // =========================================================
+  // PRACTICE PAYMENT HISTORY
+  // =========================================================
+
+  getPracticePaymentHistory: async () => {
+    const response = await api.get("/questions/practice/payment/history");
 
     return response.data;
   },

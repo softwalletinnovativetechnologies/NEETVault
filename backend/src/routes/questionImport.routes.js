@@ -2,7 +2,6 @@ import { Router } from "express";
 
 import verifyJWT from "../middlewares/auth.middleware.js";
 import adminMiddleware from "../middlewares/admin.middleware.js";
-
 import upload from "../middlewares/upload.middleware.js";
 
 import {
@@ -12,22 +11,34 @@ import {
 
 const router = Router();
 
-// ==========================================
-// PREVIEW EXCEL / CSV
-// ==========================================
+// ======================================================
+// PREVIEW IMPORT
+// Excel only
+// PDF only
+// Excel + PDF
+// ======================================================
 
 router.post(
   "/preview",
   verifyJWT,
   adminMiddleware,
-  upload.single("file"),
+  upload.fields([
+    {
+      name: "file",
+      maxCount: 1,
+    },
+    {
+      name: "pdf",
+      maxCount: 1,
+    },
+  ]),
   previewQuestionImport,
 );
 
-// ==========================================
-// IMPORT QUESTIONS
-// ==========================================
+// ======================================================
+// FINAL IMPORT
+// ======================================================
 
-router.post("/import", verifyJWT, adminMiddleware, importQuestions);
+router.post("/", verifyJWT, adminMiddleware, importQuestions);
 
 export default router;

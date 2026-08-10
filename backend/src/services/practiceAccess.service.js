@@ -1,171 +1,238 @@
 import PracticeAccessRepository from "../repositories/practiceAccess.repository.js";
+import PracticePack from "../models/PracticePack.js";
 import ApiError from "../utils/ApiError.js";
 
-const ALLOWED_SUBJECTS = ["Biology", "Physics", "Chemistry"];
-
-const DEFAULT_FREE_LIMIT = 20;
-
 class PracticeAccessService {
-  // ==========================================
-  // VALIDATE SUBJECT
-  // ==========================================
+  // ======================================================
+  // GET OR CREATE SUBJECT ACCESS
+  //
+  // IMPORTANT:
+  // Access is now SUBJECT-WISE.
+  //
+  // Student + Subject = ONE access record
+  //
+  // Example:
+  // Student A + Biology
+  // Student A + Physics
+  // Student A + Chemistry
+  //
+  // Chapter is NOT part of access.
+  // ======================================================
 
-  validateSubject(subject) {
-    if (!ALLOWED_SUBJECTS.includes(subject)) {
+  async getOrCreateAccess({ studentId, subject, session = null }) {
+    if (!studentId) {
+      throw new ApiError(401, "Student authentication required.");
+    }
+
+    const allowedSubjects = ["Biology", "Physics", "Chemistry"];
+
+    if (!allowedSubjects.includes(subject)) {
       throw new ApiError(400, "Invalid subject.");
     }
-  }
 
-  // ==========================================
-  // GET / CREATE ACCESS
-  // ==========================================
+    // ==================================================
+    // FIND EXISTING SUBJECT ACCESS
+    // ==================================================
 
-  async getOrCreateAccess({ studentId, subject, chapter }) {
-    this.validateSubject(subject);
-
-    if (!chapter?.trim()) {
-      throw new ApiError(400, "Chapter is required.");
-    }
-
-    let access = await PracticeAccessRepository.findByStudentAndChapter(
+    let access = await PracticeAccessRepository.findByStudentAndSubject(
       studentId,
       subject,
-      chapter,
+      session,
     );
+
+    // ==================================================
+    // CREATE FIRST SUBJECT ACCESS
+    // ==================================================
 
     if (!access) {
-      access = await PracticeAccessRepository.create({
-        student: studentId,
-        subject,
-        chapter,
+      access = await PracticeAccessRepository.create(
+        {
+          student: studentId,
+          subject,
 
-        freeQuestionLimit: DEFAULT_FREE_LIMIT,
+          // ------------------------------------------
+          // FIRST 25 QUESTIONS FREE
+          // ------------------------------------------
 
-        freeQuestionsUsed: 0,
+          freeQuestionLimit: 25,
 
-        purchasedQuestionLimit: 0,
+          unlockedQuestions: 25,
 
-        purchasedQuestionsUsed: 0,
+          questionsAttempted: 0,
 
-        status: "ACTIVE",
-      });
+          // 0 = only free questions
+          currentPack: 0,
+
+          totalAmountPaid: 0,
+
+          status: "ACTIVE",
+        },
+        session ? { session } : {},
+      );
     }
 
-    return this.buildAccessResponse(access);
+    return access;
   }
 
-  // ==========================================
-  // ACCESS RESPONSE
-  // ==========================================
+  // ======================================================
+  // CHECK QUESTION ACCESS
+  //
+  // practiceOrder:
+  // 1, 2, 3, ... 600
+  //
+  // Example:
+  // unlockedQuestions = 25
+  //
+  // Question 1-25 -> allowed
+  // Question 26+  -> locked
+  // ======================================================
 
-  buildAccessResponse(access) {
-    const freeRemaining = Math.max(
-      access.freeQuestionLimit - access.freeQuestionsUsed,
-      0,
-    );
+  async checkQuestionAccess({ studentId, subject, practiceOrder }) {
+    const access = await this.getOrCreateAccess({
+      studentId,
+      subject,
+    });
 
-    const purchasedRemaining = Math.max(
-      access.purchasedQuestionLimit - access.purchasedQuestionsUsed,
-      0,
-    );
+    const order = Number(practiceOrder);
 
-    const totalRemaining = freeRemaining + purchasedRemaining;
+    const allowed = order >= 1 && order <= Number(access.unlockedQuestions);
 
     return {
-      id: access._id,
+      allowed,
 
-      subject: access.subject,
+      practiceOrder: order,
 
-      chapter: access.chapter,
+      unlockedQuestions: Number(access.unlockedQuestions),
 
-      freeLimit: access.freeQuestionLimit,
+      currentPack: Number(access.currentPack),
 
-      freeUsed: access.freeQuestionsUsed,
+      questionsAttempted: Number(access.questionsAttempted),
 
-      freeRemaining,
+      freeQuestionLimit: Number(access.freeQuestionLimit),
 
-      purchasedLimit: access.purchasedQuestionLimit,
-
-      purchasedUsed: access.purchasedQuestionsUsed,
-
-      purchasedRemaining,
-
-      totalRemaining,
-
-      canPractice: totalRemaining > 0,
-
-      requiresPurchase: totalRemaining <= 0,
+      totalAmountPaid: Number(access.totalAmountPaid),
 
       status: access.status,
-
-      expiresAt: access.expiresAt,
     };
   }
 
-  // ==========================================
+  // ======================================================
   // CONSUME QUESTION
-  // ==========================================
+  //
+  // Called when student submits a practice answer.
+  //
+  // IMPORTANT:
+  // No chapter is required.
+  // ======================================================
 
-  async consumeQuestion({ studentId, subject, chapter }) {
-    const access = await PracticeAccessRepository.findByStudentAndChapter(
+  async consumeQuestion({ studentId, subject, session = null }) {
+    const access = await this.getOrCreateAccess({
       studentId,
       subject,
-      chapter,
-      (session = null),
+      session,
+    });
+
+    // ==================================================
+    // CHECK STATUS
+    // ==================================================
+
+    if (access.status !== "ACTIVE") {
+      throw new ApiError(403, "Practice access is not active.");
+    }
+
+    // ==================================================
+    // CHECK UNLOCKED LIMIT
+    // ==================================================
+
+    if (Number(access.questionsAttempted) >= Number(access.unlockedQuestions)) {
+      throw new ApiError(
+        403,
+        "Practice limit reached. Please unlock the next pack.",
+      );
+    }
+
+    // ==================================================
+    // INCREMENT ATTEMPT
+    // ==================================================
+
+    const updated = await PracticeAccessRepository.incrementAttempt(
+      studentId,
+      subject,
+      session,
     );
 
-    if (!access) {
+    if (!updated) {
       throw new ApiError(404, "Practice access not found.");
     }
 
-    // ------------------------------------------
-    // FREE QUOTA
-    // ------------------------------------------
+    return updated;
+  }
 
-    if (access.freeQuestionsUsed < access.freeQuestionLimit) {
-      const updated = await PracticeAccessRepository.consumeFreeQuestion(
-        studentId,
-        subject,
-        chapter,
-        session,
-      );
+  // ======================================================
+  // UNLOCK NEXT PACK
+  //
+  // Example:
+  //
+  // Free = 25
+  //
+  // Pack 1 = +50
+  // Pack 2 = +50
+  // Pack 3 = +100
+  //
+  // Price comes from PracticePack collection.
+  // ======================================================
 
-      if (updated) {
-        return {
-          access: this.buildAccessResponse(updated),
-          accessType: "FREE",
-        };
-      }
+  async unlockNextPack({ studentId, subject, purchaseId, amount }) {
+    const access = await this.getOrCreateAccess({
+      studentId,
+      subject,
+    });
+
+    // ==================================================
+    // NEXT PACK NUMBER
+    // ==================================================
+
+    const nextPackNumber = Number(access.currentPack) + 1;
+
+    // ==================================================
+    // FIND PACK
+    // ==================================================
+
+    const pack = await PracticePack.findOne({
+      subject,
+      packNumber: nextPackNumber,
+      isActive: true,
+    });
+
+    if (!pack) {
+      throw new ApiError(404, "No more practice packs available.");
     }
 
-    // ------------------------------------------
-    // PAID QUOTA
-    // ------------------------------------------
+    // ==================================================
+    // UNLOCK QUESTIONS
+    // ==================================================
 
-    if (access.purchasedQuestionsUsed < access.purchasedQuestionLimit) {
-      const updated = await PracticeAccessRepository.consumePurchasedQuestion(
-        studentId,
-        subject,
-        chapter,
-        session,
-      );
+    const updated = await PracticeAccessRepository.unlockQuestions(
+      studentId,
+      subject,
 
-      if (updated) {
-        return {
-          access: this.buildAccessResponse(updated),
-          accessType: "PURCHASED",
-        };
-      }
-    }
+      Number(pack.questionLimit),
 
-    // ------------------------------------------
-    // NO ACCESS
-    // ------------------------------------------
+      amount !== undefined && amount !== null
+        ? Number(amount)
+        : Number(pack.sellingPrice),
 
-    throw new ApiError(
-      402,
-      "Free practice limit exhausted. Please unlock more practice questions.",
+      purchaseId,
     );
+
+    if (!updated) {
+      throw new ApiError(404, "Practice access not found.");
+    }
+
+    return {
+      access: updated,
+      pack,
+    };
   }
 }
 

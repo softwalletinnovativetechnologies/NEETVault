@@ -4,23 +4,45 @@ import api from "../services/api";
 const useDashboard = () => {
   const [dashboard, setDashboard] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const fetchDashboard = useCallback(async () => {
     try {
       setLoading(true);
-
-      const response = await api.get("/student/profile");
+      setError("");
 
       console.log("========== DASHBOARD API ==========");
-      console.log(response.data);
-      console.log("===================================");
 
-      setDashboard(response.data.data);
-    } catch (error) {
-      console.error("Dashboard API Error:", error);
-      console.error("Server:", error.response?.data);
+      // IMPORTANT:
+      // Dashboard data comes from /dashboard
+      // NOT /student/profile
+      const response = await api.get("/dashboard");
+
+      console.log("Dashboard response:", response.data);
+
+      const data = response?.data?.data;
+
+      if (!data) {
+        throw new Error("Dashboard data was not returned by server.");
+      }
+
+      setDashboard(data);
+
+      console.log("Dashboard data:", data);
+      console.log("===================================");
+    } catch (err) {
+      console.error("========== DASHBOARD API ERROR ==========");
+      console.error(err);
+      console.error("Server:", err?.response?.data);
+      console.error("==========================================");
 
       setDashboard(null);
+
+      setError(
+        err?.response?.data?.message ||
+          err?.message ||
+          "Unable to load dashboard data.",
+      );
     } finally {
       setLoading(false);
     }
@@ -33,6 +55,7 @@ const useDashboard = () => {
   return {
     dashboard,
     loading,
+    error,
     fetchDashboard,
   };
 };

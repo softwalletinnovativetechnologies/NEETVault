@@ -5,8 +5,10 @@ class QuestionAttemptRepository {
   // CREATE ATTEMPT
   // ==========================================
 
-  async create(attemptData) {
-    return QuestionAttempt.create(attemptData);
+  async create(attemptData, options = {}) {
+    const documents = await QuestionAttempt.create([attemptData], options);
+
+    return documents[0];
   }
 
   // ==========================================
@@ -50,7 +52,7 @@ class QuestionAttemptRepository {
   }
 
   // ==========================================
-  // UPDATE BOOKMARKS
+  // UPDATE BOOKMARK
   // ==========================================
 
   async updateBookmark(studentId, questionId, isBookmarked) {

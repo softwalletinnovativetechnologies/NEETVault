@@ -17,6 +17,10 @@ class QuestionAttemptService {
     studentId,
     { questionId, selectedAnswer, timeTaken = 0, isBookmarked = false },
   ) {
+    // ==========================================
+    // BASIC VALIDATION
+    // ==========================================
+
     if (!studentId) {
       throw new ApiError(401, "Student authentication required.");
     }
@@ -25,18 +29,30 @@ class QuestionAttemptService {
       throw new ApiError(400, "Question ID is required.");
     }
 
+    if (!mongoose.Types.ObjectId.isValid(questionId)) {
+      throw new ApiError(400, "Invalid question ID.");
+    }
+
     if (!["A", "B", "C", "D"].includes(selectedAnswer)) {
       throw new ApiError(400, "Selected answer must be A, B, C or D.");
     }
 
     const safeTimeTaken = Math.max(Number(timeTaken) || 0, 0);
 
+    // ==========================================
+    // START SESSION
+    // ==========================================
+
     const session = await mongoose.startSession();
 
     try {
-      let responseData;
+      let responseData = null;
 
       await session.withTransaction(async () => {
+        // ==========================================
+        // FIND QUESTION
+        // ==========================================
+
         const question = await Question.findOne({
           _id: questionId,
           isActive: true,
@@ -51,6 +67,13 @@ class QuestionAttemptService {
         // ==========================================
 
         if (question.questionType === "PRACTICE") {
+          if (typeof PracticeAccessService.consumeQuestion !== "function") {
+            throw new ApiError(
+              500,
+              "Practice access service is not configured correctly.",
+            );
+          }
+
           await PracticeAccessService.consumeQuestion({
             studentId,
             subject: question.subject,
@@ -60,20 +83,24 @@ class QuestionAttemptService {
         }
 
         // ==========================================
-        // RESULT
+        // CHECK CORRECT ANSWER
         // ==========================================
 
         const isCorrect = selectedAnswer === question.correctAnswer;
 
+        // ==========================================
+        // MARKING
+        // ==========================================
+
         const marksObtained = isCorrect
-          ? Number(question.marks || 4)
-          : -Number(question.negativeMarks || 1);
+          ? Number(question.marks ?? 4)
+          : -Number(question.negativeMarks ?? 1);
 
         // ==========================================
-        // SAVE ATTEMPT
+        // CREATE ATTEMPT
         // ==========================================
 
-        const [attempt] = await QuestionAttemptRepository.create(
+        const attempt = await QuestionAttemptRepository.create(
           {
             student: studentId,
 
@@ -85,7 +112,7 @@ class QuestionAttemptService {
 
             chapter: question.chapter,
 
-            examYear: question.examYear || null,
+            examYear: question.examYear ?? null,
 
             selectedAnswer,
 
@@ -101,13 +128,27 @@ class QuestionAttemptService {
 
             isBookmarked: Boolean(isBookmarked),
           },
-          { session },
+          {
+            session,
+          },
         );
+
+        // ==========================================
+        // RESPONSE
+        // ==========================================
 
         responseData = {
           attemptId: attempt._id,
 
           questionId: question._id,
+
+          questionType: question.questionType,
+
+          subject: question.subject,
+
+          chapter: question.chapter,
+
+          examYear: question.examYear ?? null,
 
           isCorrect,
 
@@ -136,6 +177,10 @@ class QuestionAttemptService {
   // ==========================================
 
   async getStudentAttempts(studentId) {
+    if (!studentId) {
+      throw new ApiError(401, "Student authentication required.");
+    }
+
     return QuestionAttemptRepository.findByStudent(studentId);
   }
 
@@ -144,6 +189,10 @@ class QuestionAttemptService {
   // ==========================================
 
   async getBookmarks(studentId) {
+    if (!studentId) {
+      throw new ApiError(401, "Student authentication required.");
+    }
+
     return QuestionAttemptRepository.findBookmarks(studentId);
   }
 
@@ -160,6 +209,10 @@ class QuestionAttemptService {
       throw new ApiError(400, "Question ID is required.");
     }
 
+    if (!mongoose.Types.ObjectId.isValid(questionId)) {
+      throw new ApiError(400, "Invalid question ID.");
+    }
+
     const result = await QuestionAttemptRepository.removeBookmark(
       studentId,
       questionId,
@@ -174,6 +227,7 @@ class QuestionAttemptService {
       removed: result.modifiedCount > 0,
     };
   }
+
   // ==========================================
   // UPDATE BOOKMARK
   // ==========================================
@@ -185,6 +239,10 @@ class QuestionAttemptService {
 
     if (!questionId) {
       throw new ApiError(400, "Question ID is required.");
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(questionId)) {
+      throw new ApiError(400, "Invalid question ID.");
     }
 
     const result = await QuestionAttemptRepository.updateBookmark(
@@ -202,11 +260,16 @@ class QuestionAttemptService {
       isBookmarked: Boolean(isBookmarked),
     };
   }
+
   // ==========================================
   // STUDENT ANALYTICS
   // ==========================================
 
   async getMyAnalytics(studentId) {
+    if (!studentId) {
+      throw new ApiError(401, "Student authentication required.");
+    }
+
     const analytics =
       await QuestionAttemptRepository.getStudentAnalytics(studentId);
 

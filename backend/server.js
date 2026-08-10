@@ -1,8 +1,8 @@
-import app from "./src/app.js";
 import dotenv from "dotenv";
-import mongoose from "mongoose";
-
 dotenv.config();
+import app from "./src/app.js";
+
+import mongoose from "mongoose";
 
 const PORT = process.env.PORT || 8003;
 

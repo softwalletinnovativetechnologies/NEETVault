@@ -2,12 +2,6 @@ import { Router } from "express";
 
 import verifyJWT from "../middlewares/auth.middleware.js";
 import adminMiddleware from "../middlewares/admin.middleware.js";
-import upload from "../middlewares/upload.middleware.js";
-
-import {
-  previewQuestionImport,
-  importQuestions,
-} from "../controllers/questionImport.controller.js";
 
 import {
   createQuestion,
@@ -29,6 +23,12 @@ import {
   getPracticeChapters,
   getPracticeQuestions,
 } from "../controllers/question.controller.js";
+
+import {
+  createPracticePaymentOrder,
+  verifyPracticePayment,
+  getPracticePaymentHistory,
+} from "../controllers/practicePayment.controller.js";
 
 import {
   submitAttempt,
@@ -108,22 +108,6 @@ router.get("/practice", verifyJWT, getPracticeQuestions);
 router.get("/", verifyJWT, getQuestions);
 
 // ==========================================
-// ADMIN IMPORT ROUTES
-// ==========================================
-
-// Preview Excel/CSV import
-router.post(
-  "/import/preview",
-  verifyJWT,
-  adminMiddleware,
-  upload.single("file"),
-  previewQuestionImport,
-);
-
-// Import questions
-router.post("/import", verifyJWT, adminMiddleware, importQuestions);
-
-// ==========================================
 // ADMIN QUESTION MANAGEMENT
 // ==========================================
 
@@ -149,5 +133,19 @@ router.patch("/:id/deactivate", verifyJWT, adminMiddleware, deactivateQuestion);
 router.get("/pyq/full-papers", verifyJWT, getPYQFullPaperStructure);
 
 router.get("/:id", verifyJWT, getQuestionById);
+
+// ======================================================
+// PRACTICE PAYMENTS
+// ======================================================
+
+router.post(
+  "/practice/payment/create-order",
+  verifyJWT,
+  createPracticePaymentOrder,
+);
+
+router.post("/practice/payment/verify", verifyJWT, verifyPracticePayment);
+
+router.get("/practice/payment/history", verifyJWT, getPracticePaymentHistory);
 
 export default router;

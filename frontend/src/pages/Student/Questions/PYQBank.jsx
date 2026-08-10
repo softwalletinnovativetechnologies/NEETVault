@@ -19,26 +19,31 @@ import {
 import questionService from "../../../services/questionService";
 import QuestionSolver from "./QuestionSolver";
 
+// ==========================================
+// SUBJECT CONFIG
+// ==========================================
+
 const subjectConfig = {
   Biology: {
     icon: Leaf,
-    color: "emerald",
     description:
       "Master NCERT-based concepts and previous year Biology questions.",
   },
 
   Physics: {
     icon: Atom,
-    color: "blue",
     description: "Strengthen numerical and conceptual Physics preparation.",
   },
 
   Chemistry: {
     icon: FlaskConical,
-    color: "purple",
     description: "Practice Physical, Organic and Inorganic Chemistry PYQs.",
   },
 };
+
+// ==========================================
+// PYQ BANK
+// ==========================================
 
 const PYQBank = () => {
   // ==========================================
@@ -74,6 +79,8 @@ const PYQBank = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [totalQuestions, setTotalQuestions] = useState(0);
 
+  const QUESTIONS_PER_PAGE = 20;
+
   // ==========================================
   // LOADING
   // ==========================================
@@ -100,16 +107,30 @@ const PYQBank = () => {
         ]);
 
         const subjectsData = subjectsResponse?.data ?? [];
-
         const yearsData = yearsResponse?.data ?? [];
 
-        setSubjects(Array.isArray(subjectsData) ? subjectsData : []);
+        setSubjects(
+          Array.isArray(subjectsData)
+            ? subjectsData
+            : Array.isArray(subjectsData?.subjects)
+              ? subjectsData.subjects
+              : [],
+        );
 
-        setYears(Array.isArray(yearsData) ? yearsData : []);
+        setYears(
+          Array.isArray(yearsData)
+            ? yearsData
+            : Array.isArray(yearsData?.years)
+              ? yearsData.years
+              : [],
+        );
       } catch (err) {
         console.error("PYQ FILTER ERROR:", err);
 
-        setError(err?.response?.data?.message || "Unable to load PYQ data.");
+        setError(
+          err?.response?.data?.message ||
+            "Unable to load Previous Year Question data.",
+        );
       } finally {
         setLoading(false);
       }
@@ -138,7 +159,13 @@ const PYQBank = () => {
 
       const data = response?.data ?? [];
 
-      setChapters(Array.isArray(data) ? data : []);
+      const chapterData = Array.isArray(data)
+        ? data
+        : Array.isArray(data?.chapters)
+          ? data.chapters
+          : [];
+
+      setChapters(chapterData);
     } catch (err) {
       console.error("PYQ CHAPTER ERROR:", err);
 
@@ -149,32 +176,13 @@ const PYQBank = () => {
   };
 
   // ==========================================
-  // SUBJECT CHANGE
-  // ==========================================
-
-  const handleSubjectChange = async (subject) => {
-    setSelectedSubject(subject);
-    setSelectedChapter("");
-    setPage(1);
-
-    if (subject) {
-      await loadChapters({
-        subject,
-        year: selectedYear,
-      });
-    } else {
-      setChapters([]);
-    }
-  };
-
-  // ==========================================
   // LOAD QUESTIONS
   // ==========================================
 
   const loadQuestions = async ({
-    subject = selectedSubject,
-    year = selectedYear,
-    chapter = selectedChapter,
+    subject = "",
+    year = "",
+    chapter = "",
     pageNumber = 1,
   } = {}) => {
     try {
@@ -187,14 +195,28 @@ const PYQBank = () => {
         year,
         chapter,
         page: pageNumber,
-        limit: 20,
+        limit: QUESTIONS_PER_PAGE,
       });
 
       const data = response?.data ?? {};
 
-      const loadedQuestions = Array.isArray(data.questions)
-        ? data.questions
-        : [];
+      // ==========================================
+      // HANDLE DIFFERENT BACKEND RESPONSE SHAPES
+      // ==========================================
+
+      let loadedQuestions = [];
+
+      if (Array.isArray(data)) {
+        loadedQuestions = data;
+      } else if (Array.isArray(data.questions)) {
+        loadedQuestions = data.questions;
+      } else if (Array.isArray(data.results)) {
+        loadedQuestions = data.results;
+      } else if (Array.isArray(data.items)) {
+        loadedQuestions = data.items;
+      }
+
+      const pagination = data?.pagination || {};
 
       setQuestions(loadedQuestions);
 
@@ -202,15 +224,23 @@ const PYQBank = () => {
       setSelectedYear(year);
       setSelectedChapter(chapter);
 
-      setPage(data?.pagination?.page || pageNumber);
+      setPage(Number(pagination.page) || pageNumber);
 
-      setTotalPages(data?.pagination?.totalPages || 1);
+      setTotalPages(
+        Number(pagination.totalPages) || Number(pagination.pages) || 1,
+      );
 
-      setTotalQuestions(data?.pagination?.total || loadedQuestions.length);
+      setTotalQuestions(
+        Number(pagination.total) ||
+          Number(pagination.totalQuestions) ||
+          loadedQuestions.length,
+      );
 
       setView("questions");
     } catch (err) {
       console.error("PYQ LOAD ERROR:", err);
+
+      setQuestions([]);
 
       setError(
         err?.response?.data?.message ||
@@ -219,6 +249,104 @@ const PYQBank = () => {
     } finally {
       setQuestionsLoading(false);
     }
+  };
+
+  // ==========================================
+  // SUBJECT CHANGE
+  // ==========================================
+
+  const handleSubjectChange = async (subject) => {
+    setSelectedSubject(subject);
+    setSelectedYear("");
+    setSelectedChapter("");
+    setPage(1);
+    setSearch("");
+    setError("");
+
+    if (!subject) {
+      setChapters([]);
+      setQuestions([]);
+      setView("home");
+      setTotalPages(1);
+      setTotalQuestions(0);
+      return;
+    }
+
+    // Load chapters
+    await loadChapters({
+      subject,
+      year: "",
+    });
+
+    // IMPORTANT:
+    // Directly open subject questions.
+    await loadQuestions({
+      subject,
+      year: "",
+      chapter: "",
+      pageNumber: 1,
+    });
+  };
+
+  // ==========================================
+  // YEAR CHANGE
+  // ==========================================
+
+  const handleYearChange = async (year) => {
+    setSelectedYear(year);
+    setSelectedChapter("");
+    setPage(1);
+    setSearch("");
+    setError("");
+
+    if (!selectedSubject) {
+      // If no subject is selected,
+      // year means complete paper/filter.
+      if (year) {
+        await loadQuestions({
+          subject: "",
+          year,
+          chapter: "",
+          pageNumber: 1,
+        });
+      } else {
+        setView("home");
+        setQuestions([]);
+      }
+
+      return;
+    }
+
+    // Reload chapters according to subject + year
+    await loadChapters({
+      subject: selectedSubject,
+      year,
+    });
+
+    // Reload questions
+    await loadQuestions({
+      subject: selectedSubject,
+      year,
+      chapter: "",
+      pageNumber: 1,
+    });
+  };
+
+  // ==========================================
+  // CHAPTER CHANGE
+  // ==========================================
+
+  const handleChapterChange = async (chapter) => {
+    setSelectedChapter(chapter);
+    setPage(1);
+    setSearch("");
+
+    await loadQuestions({
+      subject: selectedSubject,
+      year: selectedYear,
+      chapter,
+      pageNumber: 1,
+    });
   };
 
   // ==========================================
@@ -235,9 +363,15 @@ const PYQBank = () => {
 
       const data = response?.data ?? {};
 
-      const loadedQuestions = Array.isArray(data.questions)
-        ? data.questions
-        : [];
+      let loadedQuestions = [];
+
+      if (Array.isArray(data)) {
+        loadedQuestions = data;
+      } else if (Array.isArray(data.questions)) {
+        loadedQuestions = data.questions;
+      } else if (Array.isArray(data.items)) {
+        loadedQuestions = data.items;
+      }
 
       setQuestions(loadedQuestions);
 
@@ -246,7 +380,6 @@ const PYQBank = () => {
       setSelectedChapter("");
 
       setTotalQuestions(loadedQuestions.length);
-
       setTotalPages(1);
       setPage(1);
 
@@ -260,6 +393,28 @@ const PYQBank = () => {
     } finally {
       setQuestionsLoading(false);
     }
+  };
+
+  // ==========================================
+  // PAGINATION
+  // ==========================================
+
+  const goToPage = async (newPage) => {
+    if (newPage < 1) return;
+
+    if (totalPages > 0 && newPage > totalPages) return;
+
+    await loadQuestions({
+      subject: selectedSubject,
+      year: selectedYear,
+      chapter: selectedChapter,
+      pageNumber: newPage,
+    });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   };
 
   // ==========================================
@@ -286,7 +441,7 @@ const PYQBank = () => {
   };
 
   // ==========================================
-  // FILTER DISPLAY
+  // SEARCH
   // ==========================================
 
   const visibleQuestions = useMemo(() => {
@@ -383,6 +538,7 @@ const PYQBank = () => {
         </div>
 
         <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" />
+
         <div className="pointer-events-none absolute -bottom-32 left-1/3 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl" />
       </section>
 
@@ -570,7 +726,9 @@ const PYQBank = () => {
                     {selectedChapter
                       ? selectedChapter
                       : selectedSubject
-                        ? "Subject-wise PYQs"
+                        ? selectedYear
+                          ? `NEET ${selectedYear} • Subject-wise PYQs`
+                          : "Subject-wise PYQs"
                         : "Complete Previous Year Paper"}
                   </p>
                 </div>
@@ -599,8 +757,8 @@ const PYQBank = () => {
           {/* FILTER BAR */}
 
           <div className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr_1fr_auto]">
-              {/* Search */}
+            <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_auto]">
+              {/* SEARCH */}
 
               <div className="relative">
                 <Search
@@ -617,7 +775,7 @@ const PYQBank = () => {
                 />
               </div>
 
-              {/* Subject */}
+              {/* SUBJECT */}
 
               <SelectBox
                 value={selectedSubject}
@@ -626,26 +784,22 @@ const PYQBank = () => {
                 onChange={handleSubjectChange}
               />
 
-              {/* Chapter */}
+              {/* YEAR */}
+
+              <SelectBox
+                value={selectedYear}
+                options={years}
+                placeholder="All Years"
+                onChange={handleYearChange}
+              />
+
+              {/* CHAPTER */}
 
               <div className="relative">
                 <select
                   value={selectedChapter}
                   disabled={!selectedSubject || chaptersLoading}
-                  onChange={(event) => {
-                    const chapter = event.target.value;
-
-                    setSelectedChapter(chapter);
-
-                    setPage(1);
-
-                    loadQuestions({
-                      subject: selectedSubject,
-                      year: selectedYear,
-                      chapter,
-                      pageNumber: 1,
-                    });
-                  }}
+                  onChange={(event) => handleChapterChange(event.target.value)}
                   className="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 pr-10 text-sm font-bold text-slate-700 outline-none transition focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <option value="">
@@ -669,7 +823,7 @@ const PYQBank = () => {
                 />
               </div>
 
-              {/* Refresh */}
+              {/* REFRESH */}
 
               <button
                 type="button"
@@ -689,7 +843,7 @@ const PYQBank = () => {
             </div>
           </div>
 
-          {/* QUESTIONS LOADING */}
+          {/* LOADING */}
 
           {questionsLoading && (
             <div className="flex min-h-[35vh] items-center justify-center rounded-[2rem] border border-slate-200 bg-white">
@@ -718,7 +872,9 @@ const PYQBank = () => {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap gap-2">
                       <span className="rounded-lg bg-slate-100 px-3 py-1.5 text-[11px] font-black text-slate-600">
-                        Q{question.questionNumber || index + 1}
+                        Q
+                        {question.questionNumber ||
+                          (page - 1) * QUESTIONS_PER_PAGE + index + 1}
                       </span>
 
                       <span className="rounded-lg bg-emerald-50 px-3 py-1.5 text-[11px] font-black text-emerald-700">
@@ -744,13 +900,15 @@ const PYQBank = () => {
                   </h3>
 
                   <div className="mt-6 grid gap-3 md:grid-cols-2">
-                    {question.options?.map((option) => (
+                    {question.options?.map((option, optionIndex) => (
                       <div
-                        key={option.label}
+                        key={option.label || optionIndex}
                         className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700"
                       >
                         <span className="mr-2 font-black text-emerald-600">
-                          {option.label}.
+                          {option.label ||
+                            String.fromCharCode(65 + optionIndex)}
+                          .
                         </span>
 
                         {option.text}
@@ -782,43 +940,39 @@ const PYQBank = () => {
           {!questionsLoading && questions.length > 0 && totalPages > 1 && (
             <div className="flex flex-col items-center justify-between gap-4 rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm sm:flex-row">
               <p className="text-sm font-semibold text-slate-500">
-                Page <span className="font-black text-slate-900">{page}</span>{" "}
+                Showing{" "}
+                <span className="font-black text-slate-900">
+                  {(page - 1) * QUESTIONS_PER_PAGE + 1}
+                </span>
+                {" - "}
+                <span className="font-black text-slate-900">
+                  {Math.min(page * QUESTIONS_PER_PAGE, totalQuestions)}
+                </span>{" "}
                 of{" "}
-                <span className="font-black text-slate-900">{totalPages}</span>
+                <span className="font-black text-slate-900">
+                  {totalQuestions}
+                </span>{" "}
+                questions
               </p>
 
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   disabled={page <= 1}
-                  onClick={() =>
-                    loadQuestions({
-                      subject: selectedSubject,
-                      year: selectedYear,
-                      chapter: selectedChapter,
-                      pageNumber: page - 1,
-                    })
-                  }
+                  onClick={() => goToPage(page - 1)}
                   className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-600 transition hover:border-emerald-300 hover:text-emerald-600 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Previous
                 </button>
 
                 <span className="rounded-xl bg-emerald-50 px-4 py-2.5 text-sm font-black text-emerald-700">
-                  {page}
+                  {page} / {totalPages}
                 </span>
 
                 <button
                   type="button"
                   disabled={page >= totalPages}
-                  onClick={() =>
-                    loadQuestions({
-                      subject: selectedSubject,
-                      year: selectedYear,
-                      chapter: selectedChapter,
-                      pageNumber: page + 1,
-                    })
-                  }
+                  onClick={() => goToPage(page + 1)}
                   className="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Next
@@ -915,7 +1069,7 @@ const EmptyState = ({ title, description, action, actionLabel }) => {
 };
 
 // ==========================================
-// SMALL ICON
+// ARROW ICON
 // ==========================================
 
 const ArrowRightIcon = () => <ChevronRight size={16} />;

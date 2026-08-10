@@ -1,17 +1,10 @@
 import {
-  Search,
-  Moon,
-  Sun,
-  Flame,
   ChevronDown,
   Home,
   ArrowLeft,
   User,
   LayoutDashboard,
   LogOut,
-  Settings,
-  X,
-  Command,
 } from "lucide-react";
 
 import { useEffect, useRef, useState } from "react";
@@ -26,7 +19,7 @@ import { useAuth } from "../../contexts/AuthContext";
 // TOP NAVBAR
 // ======================================================
 
-const TopNavbar = ({ streak: streakProp }) => {
+const TopNavbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -36,19 +29,13 @@ const TopNavbar = ({ streak: streakProp }) => {
   // STATES
   // ====================================================
 
-  const [searchQuery, setSearchQuery] = useState("");
-
   const [showUserMenu, setShowUserMenu] = useState(false);
-
-  const [showSearchMobile, setShowSearchMobile] = useState(false);
 
   // ====================================================
   // REFS
   // ====================================================
 
   const userMenuRef = useRef(null);
-
-  const searchInputRef = useRef(null);
 
   // ====================================================
   // USER DATA
@@ -66,24 +53,6 @@ const TopNavbar = ({ streak: streakProp }) => {
   const userInitial = userName?.trim()?.charAt(0)?.toUpperCase() || "S";
 
   // ====================================================
-  // DYNAMIC STREAK
-  // ====================================================
-  //
-  // Priority:
-  //
-  // 1. streak passed from dashboard
-  // 2. user.streak
-  // 3. user.currentStreak
-  // 4. user.studyStreak
-  // 5. 0
-  //
-  // ====================================================
-
-  const streak = Number(
-    streakProp ?? user?.streak ?? user?.currentStreak ?? user?.studyStreak ?? 0,
-  );
-
-  // ====================================================
   // ROLE LABEL
   // ====================================================
 
@@ -95,12 +64,11 @@ const TopNavbar = ({ streak: streakProp }) => {
         : "Student";
 
   // ====================================================
-  // CLOSE MENU WHEN ROUTE CHANGES
+  // CLOSE USER MENU WHEN ROUTE CHANGES
   // ====================================================
 
   useEffect(() => {
     setShowUserMenu(false);
-    setShowSearchMobile(false);
   }, [location.pathname]);
 
   // ====================================================
@@ -122,22 +90,13 @@ const TopNavbar = ({ streak: streakProp }) => {
   }, []);
 
   // ====================================================
-  // KEYBOARD SHORTCUTS
+  // ESCAPE KEY
   // ====================================================
 
   useEffect(() => {
     const handleKeyDown = (event) => {
-      // Escape
       if (event.key === "Escape") {
         setShowUserMenu(false);
-        setShowSearchMobile(false);
-      }
-
-      // Ctrl + K / Cmd + K
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-
-        searchInputRef.current?.focus();
       }
     };
 
@@ -182,28 +141,6 @@ const TopNavbar = ({ streak: streakProp }) => {
 
   const goProfile = () => {
     navigate("/profile");
-  };
-
-  // ====================================================
-  // SEARCH
-  // ====================================================
-
-  const handleSearch = (event) => {
-    event.preventDefault();
-
-    const query = searchQuery.trim();
-
-    if (!query) {
-      toast.error("Please enter something to search.");
-
-      return;
-    }
-
-    navigate(`/search?q=${encodeURIComponent(query)}`);
-
-    setSearchQuery("");
-
-    setShowSearchMobile(false);
   };
 
   // ====================================================
@@ -339,121 +276,10 @@ const TopNavbar = ({ streak: streakProp }) => {
         </div>
 
         {/* =================================================
-            DESKTOP SEARCH
+            CENTER SPACE
         ================================================== */}
 
-        <form
-          onSubmit={handleSearch}
-          className="
-            relative
-            hidden
-            min-w-0
-            flex-1
-            lg:block
-            lg:max-w-xl
-            xl:max-w-2xl
-          "
-        >
-          <Search
-            size={19}
-            className="
-              pointer-events-none
-              absolute
-              left-4
-              top-1/2
-              -translate-y-1/2
-              text-slate-400
-            "
-          />
-
-          <input
-            ref={searchInputRef}
-            type="search"
-            value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
-            placeholder="Search questions, lectures..."
-            className="
-              w-full
-              rounded-xl
-              border
-              border-slate-200
-              bg-slate-50
-              py-3
-              pl-11
-              pr-16
-              text-sm
-              font-medium
-              text-slate-800
-              outline-none
-              transition
-              placeholder:text-slate-400
-              focus:border-emerald-400
-              focus:bg-white
-              focus:ring-4
-              focus:ring-emerald-500/10
-              dark:border-slate-700
-              dark:bg-slate-900
-              dark:text-white
-              dark:focus:bg-slate-900
-            "
-          />
-
-          <div
-            className="
-              pointer-events-none
-              absolute
-              right-3
-              top-1/2
-              hidden
-              -translate-y-1/2
-              items-center
-              gap-1
-              rounded-md
-              border
-              border-slate-200
-              bg-white
-              px-2
-              py-1
-              text-[10px]
-              font-bold
-              text-slate-400
-              xl:flex
-              dark:border-slate-700
-              dark:bg-slate-800
-            "
-          >
-            <Command size={11} />K
-          </div>
-        </form>
-
-        {/* =================================================
-            MOBILE SEARCH BUTTON
-        ================================================== */}
-
-        <button
-          type="button"
-          onClick={() => setShowSearchMobile((previous) => !previous)}
-          className="
-            ml-auto
-            flex
-            h-11
-            w-11
-            shrink-0
-            items-center
-            justify-center
-            rounded-xl
-            bg-slate-100
-            text-slate-600
-            transition
-            hover:bg-emerald-50
-            hover:text-emerald-600
-            lg:hidden
-            dark:bg-slate-800
-            dark:text-slate-300
-          "
-        >
-          {showSearchMobile ? <X size={20} /> : <Search size={20} />}
-        </button>
+        <div className="flex-1" />
 
         {/* =================================================
             RIGHT SIDE
@@ -467,42 +293,8 @@ const TopNavbar = ({ streak: streakProp }) => {
             items-center
             gap-2
             sm:gap-3
-            lg:gap-4
           "
         >
-          {/* =================================================
-              DYNAMIC STREAK
-          ================================================== */}
-
-          <div
-            className="
-              flex
-              items-center
-              gap-2
-              rounded-xl
-              border
-              border-orange-100
-              bg-orange-50
-              px-3
-              py-2
-              dark:border-orange-900/40
-              dark:bg-orange-950/30
-            "
-            title={`${streak} day learning streak`}
-          >
-            <Flame size={19} className="text-orange-500" />
-
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-wide text-orange-400">
-                Streak
-              </p>
-
-              <p className="text-sm font-black text-orange-600 dark:text-orange-400">
-                {streak} Days
-              </p>
-            </div>
-          </div>
-
           {/* =================================================
               USER MENU
           ================================================== */}
@@ -591,6 +383,8 @@ const TopNavbar = ({ streak: streakProp }) => {
                   {roleLabel}
                 </p>
               </div>
+
+              {/* DROPDOWN ICON */}
 
               <ChevronDown
                 size={16}
@@ -691,6 +485,19 @@ const TopNavbar = ({ streak: streakProp }) => {
                       >
                         {userEmail}
                       </p>
+
+                      <p
+                        className="
+                          mt-0.5
+                          text-[10px]
+                          font-bold
+                          uppercase
+                          tracking-wider
+                          text-emerald-500
+                        "
+                      >
+                        {roleLabel}
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -755,61 +562,6 @@ const TopNavbar = ({ streak: streakProp }) => {
           </div>
         </div>
       </div>
-
-      {/* =================================================
-          MOBILE SEARCH
-      ================================================== */}
-
-      {showSearchMobile && (
-        <div
-          className="
-            border-t
-            border-slate-100
-            p-3
-            lg:hidden
-            dark:border-slate-800
-          "
-        >
-          <form onSubmit={handleSearch} className="relative">
-            <Search
-              size={18}
-              className="
-                absolute
-                left-4
-                top-1/2
-                -translate-y-1/2
-                text-slate-400
-              "
-            />
-
-            <input
-              autoFocus
-              type="search"
-              value={searchQuery}
-              onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search questions, lectures..."
-              className="
-                w-full
-                rounded-xl
-                border
-                border-slate-200
-                bg-slate-50
-                py-3
-                pl-11
-                pr-4
-                text-sm
-                outline-none
-                focus:border-emerald-400
-                focus:ring-4
-                focus:ring-emerald-500/10
-                dark:border-slate-700
-                dark:bg-slate-900
-                dark:text-white
-              "
-            />
-          </form>
-        </div>
-      )}
     </header>
   );
 };

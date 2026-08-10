@@ -25,14 +25,14 @@ export const getPracticePacks = async (req, res, next) => {
     if (search?.trim()) {
       const regex = new RegExp(search.trim(), "i");
 
-      filter.$or = [{ name: regex }, { chapter: regex }, { subject: regex }];
+      filter.$or = [{ name: regex }, { subject: regex }];
     }
 
     const packs = await PracticePack.find(filter)
       .populate("createdBy", "fullName email")
       .sort({
-        isFeatured: -1,
-        createdAt: -1,
+        subject: 1,
+        packNumber: 1,
       });
 
     return res.status(200).json({
@@ -79,7 +79,9 @@ export const createPracticePack = async (req, res, next) => {
       name,
       description,
       subject,
-      chapter,
+      packNumber,
+      startQuestion,
+      endQuestion,
       originalPrice,
       sellingPrice,
       validityDays,
@@ -89,24 +91,71 @@ export const createPracticePack = async (req, res, next) => {
     } = req.body;
 
     // --------------------------------------------------
-    // Required fields
+    // REQUIRED FIELDS
     // --------------------------------------------------
 
     if (
       !name?.trim() ||
       !subject ||
-      !chapter?.trim() ||
+      packNumber === undefined ||
+      startQuestion === undefined ||
+      endQuestion === undefined ||
       originalPrice === undefined ||
       sellingPrice === undefined
     ) {
       throw new ApiError(
         400,
-        "Name, subject, chapter, original price and selling price are required.",
+        "Name, subject, pack number, question range, original price and selling price are required.",
       );
     }
 
     // --------------------------------------------------
-    // Validate prices
+    // VALIDATE SUBJECT
+    // --------------------------------------------------
+
+    const allowedSubjects = ["Biology", "Physics", "Chemistry"];
+
+    if (!allowedSubjects.includes(subject)) {
+      throw new ApiError(400, "Invalid subject.");
+    }
+
+    // --------------------------------------------------
+    // VALIDATE PACK NUMBER
+    // --------------------------------------------------
+
+    const safePackNumber = Number(packNumber);
+
+    if (!Number.isInteger(safePackNumber) || safePackNumber < 1) {
+      throw new ApiError(
+        400,
+        "Pack number must be a valid number greater than 0.",
+      );
+    }
+
+    // --------------------------------------------------
+    // VALIDATE QUESTION RANGE
+    // --------------------------------------------------
+
+    const safeStartQuestion = Number(startQuestion);
+
+    const safeEndQuestion = Number(endQuestion);
+
+    if (
+      !Number.isInteger(safeStartQuestion) ||
+      !Number.isInteger(safeEndQuestion)
+    ) {
+      throw new ApiError(
+        400,
+        "Start question and end question must be valid numbers.",
+      );
+    }
+
+    if (safeStartQuestion < 26 || safeEndQuestion < safeStartQuestion) {
+      throw new ApiError(400, "Invalid question range.");
+    }
+
+    // --------------------------------------------------
+    // VALIDATE PRICES
     // --------------------------------------------------
 
     const original = Number(originalPrice);
@@ -131,11 +180,13 @@ export const createPracticePack = async (req, res, next) => {
     }
 
     // --------------------------------------------------
-    // Validate validity
+    // VALIDATE VALIDITY
     // --------------------------------------------------
 
     const safeValidity = Number(validityDays) || 30;
-    const safeQuestionLimit = Number(questionLimit) || 100;
+
+    const safeQuestionLimit =
+      Number(questionLimit) || safeEndQuestion - safeStartQuestion + 1;
 
     if (safeValidity < 1) {
       throw new ApiError(400, "Validity must be at least 1 day.");
@@ -146,7 +197,23 @@ export const createPracticePack = async (req, res, next) => {
     }
 
     // --------------------------------------------------
-    // Create
+    // CHECK DUPLICATE PACK
+    // --------------------------------------------------
+
+    const existingPack = await PracticePack.findOne({
+      subject,
+      packNumber: safePackNumber,
+    });
+
+    if (existingPack) {
+      throw new ApiError(
+        409,
+        `${subject} Pack ${safePackNumber} already exists.`,
+      );
+    }
+
+    // --------------------------------------------------
+    // CREATE PACK
     // --------------------------------------------------
 
     const pack = await PracticePack.create({
@@ -156,15 +223,19 @@ export const createPracticePack = async (req, res, next) => {
 
       subject,
 
-      chapter: chapter.trim(),
+      packNumber: safePackNumber,
+
+      startQuestion: safeStartQuestion,
+
+      endQuestion: safeEndQuestion,
+
+      questionLimit: safeQuestionLimit,
 
       originalPrice: original,
 
       sellingPrice: selling,
 
       validityDays: safeValidity,
-
-      questionLimit: safeQuestionLimit,
 
       isFeatured: Boolean(isFeatured),
 
@@ -200,7 +271,9 @@ export const updatePracticePack = async (req, res, next) => {
       "name",
       "description",
       "subject",
-      "chapter",
+      "packNumber",
+      "startQuestion",
+      "endQuestion",
       "originalPrice",
       "sellingPrice",
       "validityDays",
@@ -216,10 +289,43 @@ export const updatePracticePack = async (req, res, next) => {
     });
 
     // --------------------------------------------------
-    // Validate prices after update
+    // VALIDATE SUBJECT
+    // --------------------------------------------------
+
+    const allowedSubjects = ["Biology", "Physics", "Chemistry"];
+
+    if (!allowedSubjects.includes(pack.subject)) {
+      throw new ApiError(400, "Invalid subject.");
+    }
+
+    // --------------------------------------------------
+    // VALIDATE PACK NUMBER
+    // --------------------------------------------------
+
+    if (
+      !Number.isInteger(Number(pack.packNumber)) ||
+      Number(pack.packNumber) < 1
+    ) {
+      throw new ApiError(400, "Pack number must be valid.");
+    }
+
+    // --------------------------------------------------
+    // VALIDATE QUESTION RANGE
+    // --------------------------------------------------
+
+    if (
+      Number(pack.startQuestion) < 26 ||
+      Number(pack.endQuestion) < Number(pack.startQuestion)
+    ) {
+      throw new ApiError(400, "Invalid question range.");
+    }
+
+    // --------------------------------------------------
+    // VALIDATE PRICES
     // --------------------------------------------------
 
     const original = Number(pack.originalPrice);
+
     const selling = Number(pack.sellingPrice);
 
     if (!Number.isFinite(original) || !Number.isFinite(selling)) {
@@ -237,9 +343,17 @@ export const updatePracticePack = async (req, res, next) => {
       );
     }
 
+    // --------------------------------------------------
+    // VALIDATE VALIDITY
+    // --------------------------------------------------
+
     if (Number(pack.validityDays) < 1) {
       throw new ApiError(400, "Validity must be at least 1 day.");
     }
+
+    // --------------------------------------------------
+    // VALIDATE QUESTION LIMIT
+    // --------------------------------------------------
 
     if (Number(pack.questionLimit) < 1) {
       throw new ApiError(400, "Question limit must be at least 1.");

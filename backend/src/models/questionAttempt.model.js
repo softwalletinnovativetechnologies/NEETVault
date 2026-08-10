@@ -165,9 +165,9 @@ questionAttemptSchema.index({
   isBookmarked: 1,
 });
 
-const QuestionAttempt = mongoose.model(
-  "QuestionAttempt",
-  questionAttemptSchema,
-);
+const QuestionAttempt =
+  mongoose.models.QuestionAttempt ||
+  mongoose.model("QuestionAttempt", questionAttemptSchema);
 
 export default QuestionAttempt;
+

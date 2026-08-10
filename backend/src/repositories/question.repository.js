@@ -17,7 +17,9 @@ class QuestionRepository {
     return Question.find({
       ...filters,
       isActive: true,
-    }).sort({ createdAt: -1 });
+    }).sort({
+      createdAt: -1,
+    });
   }
 
   // ==========================================
@@ -28,7 +30,7 @@ class QuestionRepository {
     return Question.findOne({
       _id: questionId,
       isActive: true,
-    });
+    }).select("-correctAnswer -createdBy");
   }
 
   // ==========================================
@@ -39,7 +41,9 @@ class QuestionRepository {
     return Question.find({
       subject,
       isActive: true,
-    }).sort({ createdAt: -1 });
+    }).sort({
+      createdAt: -1,
+    });
   }
 
   // ==========================================
@@ -51,29 +55,134 @@ class QuestionRepository {
       subject,
       chapter,
       isActive: true,
-    }).sort({ createdAt: -1 });
+    }).sort({
+      createdAt: -1,
+    });
   }
 
   // ==========================================
   // GET PRACTICE QUESTIONS
+  //
+  // IMPORTANT:
+  // Practice is now SUBJECT-WISE.
+  // Chapter is NOT used as an access filter.
+  //
+  // Example:
+  // Biology -> all Biology PRACTICE questions
+  // Physics -> all Physics PRACTICE questions
+  // Chemistry -> all Chemistry PRACTICE questions
+  //
+  // Chapter will still be returned inside every
+  // question so student can see where it belongs.
   // ==========================================
 
-  async findPracticeQuestions({ subject, chapter, limit = 20 }) {
+  async findPracticeQuestions({
+    subject,
+    limit = 600,
+    skip = 0,
+    excludeIds = [],
+  }) {
     const filter = {
       questionType: "PRACTICE",
       subject,
       isActive: true,
     };
 
-    if (chapter) {
-      filter.chapter = chapter;
+    // ------------------------------------------
+    // Exclude already solved questions if needed
+    // ------------------------------------------
+
+    if (Array.isArray(excludeIds) && excludeIds.length > 0) {
+      filter._id = {
+        $nin: excludeIds,
+      };
     }
 
     return Question.find(filter)
       .select("-correctAnswer -createdBy")
-      .sort({ createdAt: 1 })
-      .limit(limit)
+      .sort({
+        createdAt: 1,
+        _id: 1,
+      })
+      .skip(Math.max(Number(skip) || 0, 0))
+      .limit(Math.min(Math.max(Number(limit) || 600, 1), 600))
       .lean();
+  }
+
+  // ==========================================
+  // COUNT PRACTICE QUESTIONS
+  //
+  // This is VERY IMPORTANT.
+  //
+  // It tells frontend how many questions actually
+  // exist for the selected subject.
+  // ==========================================
+
+  async countPracticeQuestions(subject) {
+    return Question.countDocuments({
+      questionType: "PRACTICE",
+      subject,
+      isActive: true,
+    });
+  }
+
+  // ==========================================
+  // GET PRACTICE QUESTION STATS
+  //
+  // Returns total questions subject-wise and
+  // chapter-wise distribution.
+  // ==========================================
+
+  async getPracticeQuestionStats(subject) {
+    return Question.aggregate([
+      {
+        $match: {
+          questionType: "PRACTICE",
+          subject,
+          isActive: true,
+        },
+      },
+
+      {
+        $group: {
+          _id: "$chapter",
+          questionCount: {
+            $sum: 1,
+          },
+        },
+      },
+
+      {
+        $sort: {
+          _id: 1,
+        },
+      },
+
+      {
+        $group: {
+          _id: null,
+
+          totalQuestions: {
+            $sum: "$questionCount",
+          },
+
+          chapters: {
+            $push: {
+              chapter: "$_id",
+              questionCount: "$questionCount",
+            },
+          },
+        },
+      },
+
+      {
+        $project: {
+          _id: 0,
+          totalQuestions: 1,
+          chapters: 1,
+        },
+      },
+    ]);
   }
 
   // ==========================================
@@ -86,6 +195,11 @@ class QuestionRepository {
       isActive: true,
     });
   }
+
+  // ==========================================
+  // PYQ FULL PAPER STRUCTURE
+  // ==========================================
+
   async getPYQFullPaperStructure() {
     return Question.aggregate([
       {
@@ -93,9 +207,18 @@ class QuestionRepository {
           questionType: "PYQ",
           isActive: true,
           exam: "NEET",
-          examYear: { $ne: null },
+          examYear: {
+            $ne: null,
+          },
         },
       },
+
+      // --------------------------------------
+      // Sort by:
+      // Year
+      // Subject
+      // Question Number
+      // --------------------------------------
 
       {
         $sort: {
@@ -104,6 +227,10 @@ class QuestionRepository {
           questionNumber: 1,
         },
       },
+
+      // --------------------------------------
+      // Group by Year + Subject
+      // --------------------------------------
 
       {
         $group: {
@@ -121,6 +248,10 @@ class QuestionRepository {
           },
         },
       },
+
+      // --------------------------------------
+      // Group again by Year
+      // --------------------------------------
 
       {
         $group: {
@@ -140,11 +271,19 @@ class QuestionRepository {
         },
       },
 
+      // --------------------------------------
+      // Latest year first
+      // --------------------------------------
+
       {
         $sort: {
           _id: -1,
         },
       },
+
+      // --------------------------------------
+      // Final structure
+      // --------------------------------------
 
       {
         $project: {

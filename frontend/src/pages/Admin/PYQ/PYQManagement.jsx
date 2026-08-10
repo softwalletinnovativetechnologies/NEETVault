@@ -4,6 +4,8 @@ import {
   BookOpen,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Edit3,
   Eye,
   FileQuestion,
@@ -26,35 +28,99 @@ import questionService from "../../../services/questionService";
 const PYQManagement = () => {
   const navigate = useNavigate();
 
+  // =====================================================
+  // QUESTIONS
+  // =====================================================
+
   const [questions, setQuestions] = useState([]);
 
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
+  // =====================================================
+  // FILTERS
+  // =====================================================
+
   const [search, setSearch] = useState("");
 
   const [subject, setSubject] = useState("ALL");
+
   const [year, setYear] = useState("ALL");
+
   const [difficulty, setDifficulty] = useState("ALL");
+
   const [status, setStatus] = useState("ALL");
+
+  // =====================================================
+  // AVAILABLE YEARS
+  // =====================================================
+
+  const [availableYears, setAvailableYears] = useState([]);
+
+  // =====================================================
+  // PAGINATION
+  // =====================================================
+
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const [pageSize, setPageSize] = useState(25);
+
+  const [pagination, setPagination] = useState({
+    total: 0,
+    page: 1,
+    limit: 25,
+    totalPages: 0,
+    hasNextPage: false,
+    hasPreviousPage: false,
+  });
+
+  // =====================================================
+  // STATS
+  // =====================================================
+
+  const [subjectStats, setSubjectStats] = useState({
+    biology: 0,
+    physics: 0,
+    chemistry: 0,
+  });
+
+  // =====================================================
+  // VIEW MODAL
+  // =====================================================
 
   const [selectedQuestion, setSelectedQuestion] = useState(null);
 
   // =====================================================
-  // RESPONSE NORMALIZER
+  // RESPONSE HELPERS
   // =====================================================
 
-  const extractQuestions = (response) => {
-    if (Array.isArray(response?.data?.data)) {
+  const getResponseData = (response) => {
+    if (!response) {
+      return null;
+    }
+
+    // ApiResponse wrapped by axios
+    if (response?.data?.data !== undefined) {
       return response.data.data;
     }
 
-    if (Array.isArray(response?.data?.questions)) {
-      return response.data.questions;
+    // Axios response
+    if (response?.data !== undefined) {
+      return response.data;
     }
 
-    if (Array.isArray(response?.data)) {
-      return response.data;
+    return response;
+  };
+
+  const extractQuestions = (response) => {
+    const data = getResponseData(response);
+
+    if (Array.isArray(data)) {
+      return data;
+    }
+
+    if (Array.isArray(data?.questions)) {
+      return data.questions;
     }
 
     if (Array.isArray(response?.questions)) {
@@ -64,11 +130,83 @@ const PYQManagement = () => {
     return [];
   };
 
+  const extractPagination = (response) => {
+    const data = getResponseData(response);
+
+    if (data?.pagination) {
+      return data.pagination;
+    }
+
+    return {
+      total: 0,
+      page: currentPage,
+      limit: pageSize,
+      totalPages: 0,
+      hasNextPage: false,
+      hasPreviousPage: false,
+    };
+  };
+
+  // =====================================================
+  // FETCH ALL AVAILABLE YEARS
+  // =====================================================
+
+  const fetchPYQYears = async () => {
+    try {
+      /*
+       * Your questionService should expose:
+       *
+       * getPYQYears()
+       *
+       * which calls:
+       *
+       * GET /api/v1/questions/pyq/years
+       */
+
+      if (typeof questionService.getPYQYears !== "function") {
+        console.warn("questionService.getPYQYears() is not available.");
+
+        return;
+      }
+
+      const response = await questionService.getPYQYears();
+
+      const data = getResponseData(response);
+
+      let years = [];
+
+      if (Array.isArray(data)) {
+        years = data;
+      } else if (Array.isArray(data?.years)) {
+        years = data.years;
+      }
+
+      years = years
+        .map(Number)
+        .filter(
+          (item) =>
+            Number.isInteger(item) &&
+            item >= 2010 &&
+            item <= new Date().getFullYear(),
+        )
+        .sort((a, b) => b - a);
+
+      setAvailableYears([...new Set(years)]);
+    } catch (error) {
+      console.error("PYQ YEARS ERROR:", error);
+
+      /*
+       * We don't show a toast here because
+       * questions can still load.
+       */
+    }
+  };
+
   // =====================================================
   // FETCH PYQs
   // =====================================================
 
-  const fetchPYQs = async ({ silent = false } = {}) => {
+  const fetchPYQs = async ({ silent = false, page = currentPage } = {}) => {
     try {
       if (!silent) {
         setLoading(true);
@@ -76,43 +214,137 @@ const PYQManagement = () => {
 
       const params = {
         questionType: "PYQ",
+
+        // IMPORTANT:
+        // Server-side pagination
+        page,
+
+        limit: pageSize,
       };
 
-      if (subject !== "ALL") {
+      // =================================================
+      // SUBJECT
+      // =================================================
+
+      if (subject && subject !== "ALL") {
         params.subject = subject;
       }
 
-      if (year !== "ALL") {
-        params.examYear = Number(year);
+      // =================================================
+      // YEAR
+      // =================================================
+
+      /*
+       * IMPORTANT:
+       *
+       * Backend expects:
+       *
+       * ?year=2024
+       *
+       * NOT:
+       *
+       * ?examYear=2024
+       */
+
+      if (year && year !== "ALL") {
+        params.year = Number(year);
       }
 
-      if (difficulty !== "ALL") {
+      // =================================================
+      // DIFFICULTY
+      // =================================================
+
+      if (difficulty && difficulty !== "ALL") {
         params.difficulty = difficulty;
       }
 
-      if (status !== "ALL") {
+      // =================================================
+      // STATUS
+      // =================================================
+
+      if (status && status !== "ALL") {
         params.isActive = status === "ACTIVE";
       }
 
-      console.log("========== PYQ API ==========");
-      console.log("PARAMS:", params);
+      // =================================================
+      // SEARCH
+      // =================================================
+
+      if (search && search.trim()) {
+        params.search = search.trim();
+      }
+
+      console.log("====================================");
+
+      console.log("PYQ API REQUEST:", params);
+
+      console.log("====================================");
 
       const response = await questionService.getPYQs(params);
 
-      console.log("PYQ RESPONSE:", response);
+      console.log("PYQ API RESPONSE:", response);
+
+      // =================================================
+      // QUESTIONS
+      // =================================================
 
       const result = extractQuestions(response);
 
-      setQuestions(result);
+      const pyqsOnly = result.filter(
+        (question) => !question.questionType || question.questionType === "PYQ",
+      );
+
+      setQuestions(pyqsOnly);
+
+      // =================================================
+      // PAGINATION
+      // =================================================
+
+      const serverPagination = extractPagination(response);
+
+      const safeTotal = Number(serverPagination?.total) || 0;
+
+      const safePage = Number(serverPagination?.page) || page;
+
+      const safeLimit = Number(serverPagination?.limit) || pageSize;
+
+      const calculatedTotalPages = Math.ceil(safeTotal / safeLimit);
+
+      setPagination({
+        total: safeTotal,
+
+        page: safePage,
+
+        limit: safeLimit,
+
+        totalPages:
+          Number(serverPagination?.totalPages) || calculatedTotalPages,
+
+        hasNextPage: Boolean(serverPagination?.hasNextPage),
+
+        hasPreviousPage: Boolean(serverPagination?.hasPreviousPage),
+      });
     } catch (error) {
       console.error("PYQ API ERROR:", error);
 
       setQuestions([]);
 
-      toast.error(
-        error?.response?.data?.message ||
-          "Unable to load PYQs. Please try again.",
-      );
+      setPagination({
+        total: 0,
+        page: 1,
+        limit: pageSize,
+        totalPages: 0,
+        hasNextPage: false,
+        hasPreviousPage: false,
+      });
+
+      if (!silent) {
+        toast.error(
+          error?.response?.data?.message ||
+            error?.message ||
+            "Unable to load PYQs.",
+        );
+      }
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -120,83 +352,254 @@ const PYQManagement = () => {
   };
 
   // =====================================================
-  // LOAD
+  // FETCH SUBJECT TOTALS
+  // =====================================================
+
+  const fetchSubjectStats = async () => {
+    try {
+      /*
+       * We fetch only 1 question for each subject.
+       *
+       * Backend pagination tells us the TOTAL number.
+       *
+       * This avoids downloading hundreds/thousands
+       * of questions just to calculate statistics.
+       */
+
+      const subjects = ["Biology", "Physics", "Chemistry"];
+
+      const requests = subjects.map(async (currentSubject) => {
+        try {
+          const params = {
+            questionType: "PYQ",
+
+            subject: currentSubject,
+
+            page: 1,
+
+            limit: 1,
+          };
+
+          /*
+           * Respect year filter
+           */
+
+          if (year && year !== "ALL") {
+            params.year = Number(year);
+          }
+
+          /*
+           * Respect difficulty filter
+           */
+
+          if (difficulty && difficulty !== "ALL") {
+            params.difficulty = difficulty;
+          }
+
+          /*
+           * Respect status filter
+           */
+
+          if (status && status !== "ALL") {
+            params.isActive = status === "ACTIVE";
+          }
+
+          /*
+           * Search
+           */
+
+          if (search && search.trim()) {
+            params.search = search.trim();
+          }
+
+          const response = await questionService.getPYQs(params);
+
+          const data = getResponseData(response);
+
+          const total = Number(data?.pagination?.total) || 0;
+
+          return {
+            subject: currentSubject,
+
+            total,
+          };
+        } catch (error) {
+          console.error(`Stats error for ${currentSubject}:`, error);
+
+          return {
+            subject: currentSubject,
+
+            total: 0,
+          };
+        }
+      });
+
+      const results = await Promise.all(requests);
+
+      const nextStats = {
+        biology: 0,
+        physics: 0,
+        chemistry: 0,
+      };
+
+      results.forEach((item) => {
+        if (item.subject === "Biology") {
+          nextStats.biology = item.total;
+        }
+
+        if (item.subject === "Physics") {
+          nextStats.physics = item.total;
+        }
+
+        if (item.subject === "Chemistry") {
+          nextStats.chemistry = item.total;
+        }
+      });
+
+      setSubjectStats(nextStats);
+    } catch (error) {
+      console.error("SUBJECT STATS ERROR:", error);
+    }
+  };
+
+  // =====================================================
+  // INITIAL LOAD
   // =====================================================
 
   useEffect(() => {
-    fetchPYQs();
-  }, [subject, year, difficulty, status]);
+    fetchPYQYears();
+  }, []);
 
   // =====================================================
-  // SEARCH
+  // FETCH QUESTIONS WHEN FILTER/PAGE CHANGES
   // =====================================================
 
-  const filteredQuestions = useMemo(() => {
-    const value = search.trim().toLowerCase();
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchPYQs();
+    }, 350);
 
-    if (!value) {
-      return questions;
+    return () => clearTimeout(timer);
+  }, [currentPage, pageSize, subject, year, difficulty, status, search]);
+
+  // =====================================================
+  // FETCH SUBJECT STATS
+  // =====================================================
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchSubjectStats();
+    }, 350);
+
+    return () => clearTimeout(timer);
+  }, [subject, year, difficulty, status, search]);
+
+  // =====================================================
+  // FALLBACK YEARS
+  // =====================================================
+
+  /*
+   * If getPYQYears() failed or isn't available,
+   * use years from currently loaded records.
+   *
+   * This is only a fallback.
+   */
+
+  const fallbackYears = useMemo(() => {
+    const years = questions
+      .map((question) => question.examYear)
+      .filter((value) => value !== undefined && value !== null && value !== "")
+      .map(Number)
+      .filter((value) => Number.isInteger(value));
+
+    return [...new Set(years)].sort((a, b) => b - a);
+  }, [questions]);
+
+  const yearsForDropdown =
+    availableYears.length > 0 ? availableYears : fallbackYears;
+
+  // =====================================================
+  // DISPLAY TOTAL
+  // =====================================================
+
+  const totalQuestions = Number(pagination.total) || 0;
+
+  const totalPages = Math.max(Number(pagination.totalPages) || 0, 1);
+
+  // =====================================================
+  // CURRENT PAGE RANGE
+  // =====================================================
+
+  const startQuestion =
+    totalQuestions === 0 ? 0 : (currentPage - 1) * pageSize + 1;
+
+  const endQuestion =
+    totalQuestions === 0 ? 0 : Math.min(currentPage * pageSize, totalQuestions);
+
+  // =====================================================
+  // PAGE NUMBERS
+  // =====================================================
+
+  const paginationPages = useMemo(() => {
+    const pages = [];
+
+    if (totalPages <= 7) {
+      for (let page = 1; page <= totalPages; page++) {
+        pages.push(page);
+      }
+
+      return pages;
     }
 
-    return questions.filter((question) => {
-      const searchableText = [
-        question.questionText,
-        question.chapter,
-        question.topic,
-        question.subject,
-        question.exam,
-        question.examYear,
-        question.paperCode,
-        question.questionNumber,
-        question.difficulty,
-      ]
-        .filter((item) => item !== undefined && item !== null && item !== "")
-        .join(" ")
-        .toLowerCase();
+    pages.push(1);
 
-      return searchableText.includes(value);
-    });
-  }, [questions, search]);
+    if (currentPage > 4) {
+      pages.push("LEFT_DOTS");
+    }
+
+    const start = Math.max(2, currentPage - 1);
+
+    const end = Math.min(totalPages - 1, currentPage + 1);
+
+    for (let page = start; page <= end; page++) {
+      pages.push(page);
+    }
+
+    if (currentPage < totalPages - 3) {
+      pages.push("RIGHT_DOTS");
+    }
+
+    pages.push(totalPages);
+
+    return pages;
+  }, [currentPage, totalPages]);
 
   // =====================================================
   // STATS
   // =====================================================
 
   const stats = useMemo(() => {
-    const total = questions.length;
+    const total = totalQuestions;
 
-    const biology = questions.filter((q) => q.subject === "Biology").length;
+    const biology = subjectStats.biology;
 
-    const physics = questions.filter((q) => q.subject === "Physics").length;
+    const physics = subjectStats.physics;
 
-    const chemistry = questions.filter((q) => q.subject === "Chemistry").length;
+    const chemistry = subjectStats.chemistry;
 
-    const active = questions.filter((q) => q.isActive !== false).length;
-
-    const inactive = questions.filter((q) => q.isActive === false).length;
+    /*
+     * For status cards:
+     * total currently represents
+     * filtered server-side total.
+     */
 
     return {
       total,
       biology,
       physics,
       chemistry,
-      active,
-      inactive,
     };
-  }, [questions]);
-
-  // =====================================================
-  // AVAILABLE YEARS
-  // =====================================================
-
-  const availableYears = useMemo(() => {
-    const years = questions
-      .map((question) => question.examYear)
-      .filter(Boolean)
-      .map(Number);
-
-    return [...new Set(years)].sort((a, b) => b - a);
-  }, [questions]);
+  }, [totalQuestions, subjectStats]);
 
   // =====================================================
   // REFRESH
@@ -205,9 +608,15 @@ const PYQManagement = () => {
   const handleRefresh = async () => {
     setRefreshing(true);
 
-    await fetchPYQs({
-      silent: true,
-    });
+    await Promise.all([
+      fetchPYQYears(),
+
+      fetchPYQs({
+        silent: true,
+      }),
+
+      fetchSubjectStats(),
+    ]);
   };
 
   // =====================================================
@@ -216,10 +625,55 @@ const PYQManagement = () => {
 
   const resetFilters = () => {
     setSearch("");
+
     setSubject("ALL");
+
     setYear("ALL");
+
     setDifficulty("ALL");
+
     setStatus("ALL");
+
+    setCurrentPage(1);
+  };
+
+  // =====================================================
+  // PAGE SIZE
+  // =====================================================
+
+  const handlePageSizeChange = (value) => {
+    const newSize = Number(value);
+
+    setPageSize(newSize);
+
+    setCurrentPage(1);
+  };
+
+  // =====================================================
+  // PAGE NAVIGATION
+  // =====================================================
+
+  const goToPage = (page) => {
+    const safePage = Math.min(Math.max(Number(page), 1), totalPages);
+
+    setCurrentPage(safePage);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
+  const goToPreviousPage = () => {
+    if (currentPage > 1) {
+      goToPage(currentPage - 1);
+    }
+  };
+
+  const goToNextPage = () => {
+    if (currentPage < totalPages) {
+      goToPage(currentPage + 1);
+    }
   };
 
   // =====================================================
@@ -229,6 +683,7 @@ const PYQManagement = () => {
   const handleEdit = (question) => {
     if (!question?._id) {
       toast.error("Question ID not found.");
+
       return;
     }
 
@@ -244,7 +699,7 @@ const PYQManagement = () => {
   };
 
   // =====================================================
-  // IMPORT PYQ
+  // IMPORT
   // =====================================================
 
   const handleImport = () => {
@@ -259,6 +714,7 @@ const PYQManagement = () => {
     try {
       if (!question?._id) {
         toast.error("Question ID not found.");
+
         return;
       }
 
@@ -275,6 +731,8 @@ const PYQManagement = () => {
       await fetchPYQs({
         silent: true,
       });
+
+      await fetchSubjectStats();
     } catch (error) {
       console.error("PYQ STATUS ERROR:", error);
 
@@ -291,6 +749,10 @@ const PYQManagement = () => {
   const handleView = (question) => {
     setSelectedQuestion(question);
   };
+
+  // =====================================================
+  // RENDER
+  // =====================================================
 
   return (
     <div className="space-y-7">
@@ -346,12 +808,12 @@ const PYQManagement = () => {
           STAT CARDS
       ===================================================== */}
 
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-6">
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           icon={FileQuestion}
           label="Total PYQs"
           value={stats.total}
-          description="All previous year questions"
+          description="Total matching questions"
         />
 
         <StatCard
@@ -373,20 +835,6 @@ const PYQManagement = () => {
           label="Chemistry"
           value={stats.chemistry}
           description="Chemistry PYQs"
-        />
-
-        <StatCard
-          icon={CheckCircle2}
-          label="Active"
-          value={stats.active}
-          description="Visible to students"
-        />
-
-        <StatCard
-          icon={XCircle}
-          label="Inactive"
-          value={stats.inactive}
-          description="Hidden questions"
         />
       </section>
 
@@ -421,53 +869,92 @@ const PYQManagement = () => {
             <input
               type="text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+
+                setCurrentPage(1);
+              }}
               placeholder="Search question, chapter, paper code..."
               className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm font-medium text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
             />
           </div>
 
           <div className="flex flex-wrap gap-3">
+            {/* YEAR */}
+
             <FilterSelect
               value={year}
-              onChange={setYear}
+              onChange={(value) => {
+                setYear(value);
+
+                setCurrentPage(1);
+              }}
               options={[
                 ["ALL", "All Years"],
-                ...availableYears.map((item) => [String(item), String(item)]),
+
+                ...yearsForDropdown.map((item) => [String(item), String(item)]),
               ]}
             />
 
+            {/* SUBJECT */}
+
             <FilterSelect
               value={subject}
-              onChange={setSubject}
+              onChange={(value) => {
+                setSubject(value);
+
+                setCurrentPage(1);
+              }}
               options={[
                 ["ALL", "All Subjects"],
+
                 ["Biology", "Biology"],
+
                 ["Physics", "Physics"],
+
                 ["Chemistry", "Chemistry"],
               ]}
             />
 
+            {/* DIFFICULTY */}
+
             <FilterSelect
               value={difficulty}
-              onChange={setDifficulty}
+              onChange={(value) => {
+                setDifficulty(value);
+
+                setCurrentPage(1);
+              }}
               options={[
                 ["ALL", "All Difficulty"],
+
                 ["Easy", "Easy"],
+
                 ["Medium", "Medium"],
+
                 ["Hard", "Hard"],
               ]}
             />
 
+            {/* STATUS */}
+
             <FilterSelect
               value={status}
-              onChange={setStatus}
+              onChange={(value) => {
+                setStatus(value);
+
+                setCurrentPage(1);
+              }}
               options={[
                 ["ALL", "All Status"],
+
                 ["ACTIVE", "Active"],
+
                 ["INACTIVE", "Inactive"],
               ]}
             />
+
+            {/* RESET */}
 
             <button
               type="button"
@@ -477,6 +964,8 @@ const PYQManagement = () => {
               <XCircle size={16} />
               Reset
             </button>
+
+            {/* REFRESH */}
 
             <button
               type="button"
@@ -494,10 +983,12 @@ const PYQManagement = () => {
       </section>
 
       {/* =====================================================
-          TABLE
+          QUESTIONS TABLE
       ===================================================== */}
 
       <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        {/* HEADER */}
+
         <div className="flex flex-col gap-3 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
             <h2 className="text-lg font-black text-slate-900">
@@ -505,8 +996,9 @@ const PYQManagement = () => {
             </h2>
 
             <p className="mt-1 text-xs font-medium text-slate-400">
-              Showing {filteredQuestions.length} PYQ
-              {filteredQuestions.length === 1 ? "" : "s"}
+              {totalQuestions === 0
+                ? "No questions found"
+                : `Showing ${startQuestion} - ${endQuestion} of ${totalQuestions} PYQs`}
             </p>
           </div>
 
@@ -516,9 +1008,11 @@ const PYQManagement = () => {
           </div>
         </div>
 
+        {/* LOADING */}
+
         {loading ? (
           <LoadingState />
-        ) : filteredQuestions.length === 0 ? (
+        ) : questions.length === 0 ? (
           <EmptyState
             onAdd={handleAddPYQ}
             onReset={resetFilters}
@@ -531,148 +1025,293 @@ const PYQManagement = () => {
             }
           />
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[1350px]">
-              <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/70 text-left">
-                  <TableHeader>Question</TableHeader>
-                  <TableHeader>Year</TableHeader>
-                  <TableHeader>Paper</TableHeader>
-                  <TableHeader>Q. No.</TableHeader>
-                  <TableHeader>Subject</TableHeader>
-                  <TableHeader>Chapter</TableHeader>
-                  <TableHeader>Difficulty</TableHeader>
-                  <TableHeader>Status</TableHeader>
-                  <TableHeader align="right">Actions</TableHeader>
-                </tr>
-              </thead>
+          <>
+            {/* TABLE */}
 
-              <tbody className="divide-y divide-slate-100">
-                {filteredQuestions.map((question) => (
-                  <tr
-                    key={question._id}
-                    className="group transition hover:bg-slate-50/70"
-                  >
-                    {/* QUESTION */}
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[1350px]">
+                <thead>
+                  <tr className="border-b border-slate-100 bg-slate-50/70 text-left">
+                    <TableHeader>Question</TableHeader>
 
-                    <td className="max-w-sm px-6 py-5">
-                      <p className="line-clamp-2 text-sm font-bold leading-6 text-slate-800">
-                        {question.questionText || "Untitled question"}
-                      </p>
+                    <TableHeader>Year</TableHeader>
 
-                      {question.topic && (
-                        <p className="mt-1 text-xs font-medium text-slate-400">
-                          Topic: {question.topic}
-                        </p>
-                      )}
-                    </td>
+                    <TableHeader>Paper</TableHeader>
 
-                    {/* YEAR */}
+                    <TableHeader>Q. No.</TableHeader>
 
-                    <td className="px-6 py-5">
-                      <span className="inline-flex rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-black text-blue-700">
-                        {question.examYear || "—"}
-                      </span>
-                    </td>
+                    <TableHeader>Subject</TableHeader>
 
-                    {/* PAPER */}
+                    <TableHeader>Chapter</TableHeader>
 
-                    <td className="px-6 py-5">
-                      <span className="text-sm font-semibold text-slate-600">
-                        {question.paperCode || question.exam || "NEET"}
-                      </span>
-                    </td>
+                    <TableHeader>Difficulty</TableHeader>
 
-                    {/* QUESTION NUMBER */}
+                    <TableHeader>Status</TableHeader>
 
-                    <td className="px-6 py-5">
-                      <span className="text-sm font-bold text-slate-700">
-                        {question.questionNumber ?? "—"}
-                      </span>
-                    </td>
-
-                    {/* SUBJECT */}
-
-                    <td className="px-6 py-5">
-                      <SubjectBadge subject={question.subject} />
-                    </td>
-
-                    {/* CHAPTER */}
-
-                    <td className="max-w-[180px] px-6 py-5">
-                      <span className="line-clamp-2 text-sm text-slate-500">
-                        {question.chapter || "—"}
-                      </span>
-                    </td>
-
-                    {/* DIFFICULTY */}
-
-                    <td className="px-6 py-5">
-                      <DifficultyBadge difficulty={question.difficulty} />
-                    </td>
-
-                    {/* STATUS */}
-
-                    <td className="px-6 py-5">
-                      <StatusBadge active={question.isActive !== false} />
-                    </td>
-
-                    {/* ACTIONS */}
-
-                    <td className="px-6 py-5">
-                      <div className="flex items-center justify-end gap-2">
-                        <button
-                          type="button"
-                          onClick={() => handleView(question)}
-                          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
-                          title="View PYQ"
-                        >
-                          <Eye size={16} />
-                          View
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => handleEdit(question)}
-                          className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs font-bold text-emerald-700 transition hover:bg-emerald-100"
-                          title="Edit PYQ"
-                        >
-                          <Edit3 size={16} />
-                          Edit
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => handleToggleStatus(question)}
-                          className={`rounded-xl border p-2.5 transition ${
-                            question.isActive !== false
-                              ? "border-slate-200 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
-                              : "border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100"
-                          }`}
-                          title={
-                            question.isActive !== false
-                              ? "Deactivate PYQ"
-                              : "Activate PYQ"
-                          }
-                        >
-                          {question.isActive !== false ? (
-                            <XCircle size={17} />
-                          ) : (
-                            <CheckCircle2 size={17} />
-                          )}
-                        </button>
-                      </div>
-                    </td>
+                    <TableHeader align="right">Actions</TableHeader>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+
+                <tbody className="divide-y divide-slate-100">
+                  {questions.map((question) => (
+                    <tr
+                      key={question._id}
+                      className="group transition hover:bg-slate-50/70"
+                    >
+                      {/* QUESTION */}
+
+                      <td className="max-w-sm px-6 py-5">
+                        <p className="line-clamp-2 text-sm font-bold leading-6 text-slate-800">
+                          {question.questionText ||
+                            question.question ||
+                            "Untitled question"}
+                        </p>
+
+                        {question.topic && (
+                          <p className="mt-1 text-xs font-medium text-slate-400">
+                            Topic: {question.topic}
+                          </p>
+                        )}
+                      </td>
+
+                      {/* YEAR */}
+
+                      <td className="px-6 py-5">
+                        <span className="inline-flex rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-black text-blue-700">
+                          {question.examYear || "—"}
+                        </span>
+                      </td>
+
+                      {/* PAPER */}
+
+                      <td className="px-6 py-5">
+                        <span className="text-sm font-semibold text-slate-600">
+                          {question.paperCode || question.exam || "NEET"}
+                        </span>
+                      </td>
+
+                      {/* QUESTION NUMBER */}
+
+                      <td className="px-6 py-5">
+                        <span className="text-sm font-bold text-slate-700">
+                          {question.questionNumber ?? "—"}
+                        </span>
+                      </td>
+
+                      {/* SUBJECT */}
+
+                      <td className="px-6 py-5">
+                        <SubjectBadge subject={question.subject} />
+                      </td>
+
+                      {/* CHAPTER */}
+
+                      <td className="max-w-[180px] px-6 py-5">
+                        <span className="line-clamp-2 text-sm text-slate-500">
+                          {question.chapter || "—"}
+                        </span>
+                      </td>
+
+                      {/* DIFFICULTY */}
+
+                      <td className="px-6 py-5">
+                        <DifficultyBadge difficulty={question.difficulty} />
+                      </td>
+
+                      {/* STATUS */}
+
+                      <td className="px-6 py-5">
+                        <StatusBadge active={question.isActive !== false} />
+                      </td>
+
+                      {/* ACTIONS */}
+
+                      <td className="px-6 py-5">
+                        <div className="flex items-center justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleView(question)}
+                            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
+                          >
+                            <Eye size={16} />
+                            View
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleEdit(question)}
+                            className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs font-bold text-emerald-700 transition hover:bg-emerald-100"
+                          >
+                            <Edit3 size={16} />
+                            Edit
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleToggleStatus(question)}
+                            className={`rounded-xl border p-2.5 transition ${
+                              question.isActive !== false
+                                ? "border-slate-200 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                                : "border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100"
+                            }`}
+                          >
+                            {question.isActive !== false ? (
+                              <XCircle size={17} />
+                            ) : (
+                              <CheckCircle2 size={17} />
+                            )}
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* =================================================
+                PAGINATION
+            ================================================= */}
+
+            <div className="flex flex-col gap-4 border-t border-slate-100 bg-slate-50/50 px-5 py-5 lg:flex-row lg:items-center lg:justify-between">
+              {/* RESULT */}
+
+              <div className="text-sm font-medium text-slate-500">
+                Showing{" "}
+                <span className="font-black text-slate-800">
+                  {startQuestion}
+                </span>{" "}
+                -{" "}
+                <span className="font-black text-slate-800">{endQuestion}</span>{" "}
+                of{" "}
+                <span className="font-black text-slate-800">
+                  {totalQuestions}
+                </span>{" "}
+                questions
+              </div>
+
+              {/* PAGE SIZE */}
+
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-bold text-slate-400">
+                  Per page
+                </span>
+
+                <div className="relative">
+                  <select
+                    value={pageSize}
+                    onChange={(e) => handlePageSizeChange(e.target.value)}
+                    className="h-10 appearance-none rounded-xl border border-slate-200 bg-white py-2 pl-3 pr-9 text-sm font-bold text-slate-600 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/10"
+                  >
+                    <option value={25}>25</option>
+
+                    <option value={50}>50</option>
+
+                    <option value={75}>75</option>
+
+                    <option value={100}>100</option>
+                  </select>
+
+                  <ChevronDown
+                    size={14}
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                  />
+                </div>
+              </div>
+
+              {/* PAGINATION */}
+
+              <div className="flex items-center justify-center gap-2">
+                {/* PREVIOUS */}
+
+                <button
+                  type="button"
+                  disabled={currentPage === 1}
+                  onClick={goToPreviousPage}
+                  className={`inline-flex h-10 items-center gap-1 rounded-xl border px-3 text-sm font-bold transition ${
+                    currentPage === 1
+                      ? "cursor-not-allowed border-slate-100 bg-slate-100 text-slate-300"
+                      : "border-slate-200 bg-white text-slate-600 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-600"
+                  }`}
+                >
+                  <ChevronLeft size={16} />
+
+                  <span className="hidden sm:inline">Previous</span>
+                </button>
+
+                {/* PAGE NUMBERS */}
+
+                <div className="hidden items-center gap-1 md:flex">
+                  {paginationPages.map((page) => {
+                    if (page === "LEFT_DOTS") {
+                      return (
+                        <span
+                          key="left-dots"
+                          className="px-2 text-sm font-bold text-slate-400"
+                        >
+                          ...
+                        </span>
+                      );
+                    }
+
+                    if (page === "RIGHT_DOTS") {
+                      return (
+                        <span
+                          key="right-dots"
+                          className="px-2 text-sm font-bold text-slate-400"
+                        >
+                          ...
+                        </span>
+                      );
+                    }
+
+                    return (
+                      <button
+                        key={page}
+                        type="button"
+                        onClick={() => goToPage(page)}
+                        className={`h-10 min-w-10 rounded-xl px-3 text-sm font-black transition ${
+                          currentPage === page
+                            ? "bg-emerald-500 text-white shadow-lg shadow-emerald-500/20"
+                            : "border border-slate-200 bg-white text-slate-600 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-600"
+                        }`}
+                      >
+                        {page}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* MOBILE */}
+
+                <div className="flex h-10 items-center rounded-xl border border-slate-200 bg-white px-3 text-sm font-black text-slate-600 md:hidden">
+                  {currentPage} / {totalPages}
+                </div>
+
+                {/* NEXT */}
+
+                <button
+                  type="button"
+                  disabled={currentPage >= totalPages}
+                  onClick={goToNextPage}
+                  className={`inline-flex h-10 items-center gap-1 rounded-xl border px-3 text-sm font-bold transition ${
+                    currentPage >= totalPages
+                      ? "cursor-not-allowed border-slate-100 bg-slate-100 text-slate-300"
+                      : "border-slate-200 bg-white text-slate-600 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-600"
+                  }`}
+                >
+                  <span className="hidden sm:inline">Next</span>
+
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+            </div>
+          </>
         )}
       </section>
 
       {/* =====================================================
-          VIEW MODAL
+          PREVIEW MODAL
       ===================================================== */}
 
       {selectedQuestion && (
@@ -680,7 +1319,7 @@ const PYQManagement = () => {
           question={selectedQuestion}
           onClose={() => setSelectedQuestion(null)}
           onEdit={() => {
-            const id = selectedQuestion._id;
+            const id = selectedQuestion?._id;
 
             setSelectedQuestion(null);
 
@@ -768,7 +1407,9 @@ const FilterSelect = ({ value, onChange, options }) => {
 const SubjectBadge = ({ subject }) => {
   const styles = {
     Biology: "bg-emerald-50 text-emerald-700",
+
     Physics: "bg-blue-50 text-blue-700",
+
     Chemistry: "bg-purple-50 text-purple-700",
   };
 
@@ -790,7 +1431,9 @@ const SubjectBadge = ({ subject }) => {
 const DifficultyBadge = ({ difficulty }) => {
   const styles = {
     Easy: "bg-emerald-50 text-emerald-700",
+
     Medium: "bg-amber-50 text-amber-700",
+
     Hard: "bg-red-50 text-red-700",
   };
 
@@ -961,7 +1604,9 @@ const PYQPreview = ({ question, onClose, onEdit }) => {
 
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
               <p className="text-base font-bold leading-7 text-slate-800">
-                {question.questionText}
+                {question.questionText ||
+                  question.question ||
+                  "Question unavailable"}
               </p>
             </div>
           </div>
@@ -1049,7 +1694,7 @@ const PYQPreview = ({ question, onClose, onEdit }) => {
             />
           </div>
 
-          {/* ACTIONS */}
+          {/* ACTION */}
 
           <div className="flex justify-end border-t border-slate-100 pt-5">
             <button
