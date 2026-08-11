@@ -50,7 +50,11 @@ app.use(morgan("dev"));
 // CORS MUST COME BEFORE RATE LIMITER AND API ROUTES.
 // This also allows browser preflight (OPTIONS) requests.
 
-const allowedOrigins = ["http://localhost:5173", "http://127.0.0.1:5173"];
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "https://neetvault.softwalletinnovativetechnologies.cloud",
+];
 
 app.use(
   cors({
