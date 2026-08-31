@@ -27,46 +27,7 @@ import {
 } from "lucide-react";
 
 import api from "../../../services/api";
-
-// ======================================================
-// HELPERS
-// ======================================================
-
-const getProfileFromResponse = (response) => {
-  const data = response?.data?.data;
-
-  if (!data) {
-    return null;
-  }
-
-  return data;
-};
-
-const formatDateForInput = (value) => {
-  if (!value) {
-    return "";
-  }
-
-  try {
-    const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) {
-      return "";
-    }
-
-    return date.toISOString().split("T")[0];
-  } catch {
-    return "";
-  }
-};
-
-const valueOrEmpty = (value) => {
-  if (value === undefined || value === null) {
-    return "";
-  }
-
-  return value;
-};
+import { useAuth } from "../../../contexts/AuthContext";
 
 // ======================================================
 // DEFAULT FORM
@@ -104,7 +65,7 @@ const DEFAULT_FORM = {
 };
 
 // ======================================================
-// PROFILE FIELD CONFIG
+// PROFILE FIELDS
 // ======================================================
 
 const PROFILE_FIELDS = [
@@ -113,21 +74,18 @@ const PROFILE_FIELDS = [
   "phone",
   "dob",
   "gender",
-
   "currentClass",
   "board",
   "school",
   "city",
   "state",
   "targetYear",
-
   "coaching",
   "preparationSince",
   "studyHours",
   "preparationLevel",
   "strongSubject",
   "weakSubject",
-
   "targetScore",
   "targetRank",
   "preferredLanguage",
@@ -135,8 +93,40 @@ const PROFILE_FIELDS = [
 ];
 
 // ======================================================
-// CHECK WHETHER FIELD IS COMPLETED
+// HELPERS
 // ======================================================
+
+const valueOrEmpty = (value) => {
+  if (value === undefined || value === null) {
+    return "";
+  }
+
+  return value;
+};
+
+const formatDateForInput = (value) => {
+  if (!value) {
+    return "";
+  }
+
+  try {
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+      return "";
+    }
+
+    return date.toISOString().split("T")[0];
+  } catch {
+    return "";
+  }
+};
+
+const getProfileFromResponse = (response) => {
+  return (
+    response?.data?.data || response?.data?.profile || response?.data || null
+  );
+};
 
 const isFilled = (value) => {
   if (value === null || value === undefined) {
@@ -159,6 +149,16 @@ const isFilled = (value) => {
 // ======================================================
 
 const Profile = () => {
+  // ====================================================
+  // AUTH USER
+  // ====================================================
+
+  const { user } = useAuth();
+
+  // ====================================================
+  // STATE
+  // ====================================================
+
   const [formData, setFormData] = useState(DEFAULT_FORM);
 
   const [loading, setLoading] = useState(true);
@@ -170,15 +170,18 @@ const Profile = () => {
   const [successMessage, setSuccessMessage] = useState("");
 
   // ====================================================
-  // FETCH PROFILE
+  // LOAD PROFILE
   // ====================================================
 
   const loadProfile = async () => {
     try {
       setLoading(true);
       setError("");
+      setSuccessMessage("");
 
+      console.log("=================================");
       console.log("========== PROFILE API ==========");
+      console.log("=================================");
 
       const response = await api.get("/student/profile");
 
@@ -186,78 +189,148 @@ const Profile = () => {
 
       const profile = getProfileFromResponse(response);
 
-      if (!profile) {
-        throw new Error("Profile data not found.");
+      // ==================================================
+      // PROFILE EXISTS
+      // ==================================================
+
+      if (profile) {
+        const profileUser = profile.user || {};
+
+        const restoredData = {
+          // --------------------------------------------
+          // PERSONAL
+          // --------------------------------------------
+
+          fullName: valueOrEmpty(
+            profile.fullName ||
+              profileUser.fullName ||
+              user?.fullName ||
+              user?.name,
+          ),
+
+          email: valueOrEmpty(
+            profile.email || profileUser.email || user?.email,
+          ),
+
+          phone: valueOrEmpty(
+            profile.phone || profileUser.phone || user?.phone || user?.mobile,
+          ),
+
+          dob: formatDateForInput(profile.dob),
+
+          gender: valueOrEmpty(
+            profile.gender || profileUser.gender || user?.gender,
+          ),
+
+          // --------------------------------------------
+          // ACADEMIC
+          // --------------------------------------------
+
+          currentClass: valueOrEmpty(profile.currentClass),
+
+          board: valueOrEmpty(profile.board),
+
+          school: valueOrEmpty(profile.school),
+
+          city: valueOrEmpty(profile.city || profileUser.city || user?.city),
+
+          state: valueOrEmpty(
+            profile.state || profileUser.state || user?.state,
+          ),
+
+          targetYear: valueOrEmpty(profile.targetYear),
+
+          // --------------------------------------------
+          // PREPARATION
+          // --------------------------------------------
+
+          coaching:
+            profile.coaching === true
+              ? true
+              : profile.coaching === false
+                ? false
+                : "",
+
+          preparationSince: valueOrEmpty(profile.preparationSince),
+
+          studyHours: valueOrEmpty(profile.studyHours),
+
+          preparationLevel: valueOrEmpty(profile.preparationLevel),
+
+          strongSubject: valueOrEmpty(profile.strongSubject),
+
+          weakSubject: valueOrEmpty(profile.weakSubject),
+
+          // --------------------------------------------
+          // GOALS
+          // --------------------------------------------
+
+          targetScore: valueOrEmpty(profile.targetScore),
+
+          targetRank: valueOrEmpty(profile.targetRank),
+
+          preferredLanguage:
+            valueOrEmpty(profile.preferredLanguage) || "English",
+
+          dailyQuestionGoal: valueOrEmpty(profile.dailyQuestionGoal),
+        };
+
+        console.log("PROFILE FORM DATA:", restoredData);
+
+        setFormData(restoredData);
+
+        return;
       }
 
-      // ------------------------------------------------
-      // USER DATA
-      // ------------------------------------------------
+      // ==================================================
+      // PROFILE RESPONSE EMPTY
+      // ==================================================
 
-      const user = profile.user || {};
+      console.warn(
+        "Profile API returned no profile data. Using logged-in user data.",
+      );
 
-      // ------------------------------------------------
-      // RESTORE FORM
-      // ------------------------------------------------
+      setFormData((previous) => ({
+        ...previous,
 
-      const restoredData = {
-        // Personal
-        fullName: valueOrEmpty(profile.fullName || user.fullName),
+        fullName: previous.fullName || user?.fullName || user?.name || "",
 
-        email: valueOrEmpty(profile.email || user.email),
+        email: previous.email || user?.email || "",
 
-        phone: valueOrEmpty(profile.phone || user.phone),
+        phone: previous.phone || user?.phone || user?.mobile || "",
 
-        dob: formatDateForInput(profile.dob),
-
-        gender: valueOrEmpty(profile.gender),
-
-        // Academic
-        currentClass: valueOrEmpty(profile.currentClass),
-
-        board: valueOrEmpty(profile.board),
-
-        school: valueOrEmpty(profile.school),
-
-        city: valueOrEmpty(profile.city),
-
-        state: valueOrEmpty(profile.state),
-
-        targetYear: valueOrEmpty(profile.targetYear),
-
-        // Preparation
-        coaching:
-          profile.coaching === true
-            ? true
-            : profile.coaching === false
-              ? false
-              : "",
-
-        preparationSince: valueOrEmpty(profile.preparationSince),
-
-        studyHours: valueOrEmpty(profile.studyHours),
-
-        preparationLevel: valueOrEmpty(profile.preparationLevel),
-
-        strongSubject: valueOrEmpty(profile.strongSubject),
-
-        weakSubject: valueOrEmpty(profile.weakSubject),
-
-        // Goals
-        targetScore: valueOrEmpty(profile.targetScore),
-
-        targetRank: valueOrEmpty(profile.targetRank),
-
-        preferredLanguage: valueOrEmpty(profile.preferredLanguage) || "English",
-
-        dailyQuestionGoal: valueOrEmpty(profile.dailyQuestionGoal),
-      };
-
-      console.log("PROFILE FORM DATA RESTORED:", restoredData);
-
-      setFormData(restoredData);
+        gender: previous.gender || user?.gender || "",
+      }));
     } catch (err) {
       console.error("PROFILE API ERROR:", err);
+
+      // ==================================================
+      // IMPORTANT:
+      // 404 MEANS PROFILE DOES NOT EXIST YET
+      //
+      // THIS IS NOT A FATAL ERROR.
+      // ==================================================
+
+      if (err?.response?.status === 404) {
+        console.warn("Student profile does not exist yet.");
+
+        setFormData((previous) => ({
+          ...previous,
+
+          fullName: previous.fullName || user?.fullName || user?.name || "",
+
+          email: previous.email || user?.email || "",
+
+          phone: previous.phone || user?.phone || user?.mobile || "",
+
+          gender: previous.gender || user?.gender || "",
+        }));
+
+        // Do NOT show error screen
+        setError("");
+
+        return;
+      }
 
       const message =
         err?.response?.data?.message || "Unable to load your profile.";
@@ -269,7 +342,7 @@ const Profile = () => {
   };
 
   // ====================================================
-  // LOAD ON PAGE OPEN / REFRESH
+  // LOAD ON PAGE OPEN
   // ====================================================
 
   useEffect(() => {
@@ -286,11 +359,12 @@ const Profile = () => {
       [field]: value,
     }));
 
+    setError("");
     setSuccessMessage("");
   };
 
   // ====================================================
-  // PROFILE COMPLETION
+  // COMPLETION
   // ====================================================
 
   const completion = useMemo(() => {
@@ -311,11 +385,12 @@ const Profile = () => {
       setError("");
       setSuccessMessage("");
 
-      // -----------------------------------------------
-      // CLEAN PAYLOAD
-      // -----------------------------------------------
+      // ==================================================
+      // PAYLOAD
+      // ==================================================
 
       const payload = {
+        // Personal
         fullName: formData.fullName.trim(),
 
         email: formData.email.trim().toLowerCase(),
@@ -372,26 +447,35 @@ const Profile = () => {
         profileCompleted: completion === 100,
       };
 
-      console.log("PROFILE UPDATE PAYLOAD:", payload);
+      console.log("=================================");
 
-      // -----------------------------------------------
-      // UPDATE
-      // -----------------------------------------------
+      console.log("===== PROFILE UPDATE PAYLOAD =====");
+
+      console.log(payload);
+
+      console.log("=================================");
+
+      // ==================================================
+      // SAVE
+      // ==================================================
 
       const response = await api.put("/student/profile", payload);
 
       console.log("PROFILE UPDATE RESPONSE:", response);
 
-      // -----------------------------------------------
-      // IMPORTANT:
-      // FETCH AGAIN FROM DATABASE
-      // -----------------------------------------------
-
-      await loadProfile();
+      // ==================================================
+      // SUCCESS
+      // ==================================================
 
       setSuccessMessage("Your profile has been updated successfully.");
 
       toast.success("Profile updated successfully.");
+
+      // ==================================================
+      // RELOAD FROM DATABASE
+      // ==================================================
+
+      await loadProfile();
     } catch (err) {
       console.error("PROFILE UPDATE ERROR:", err);
 
@@ -407,7 +491,7 @@ const Profile = () => {
   };
 
   // ====================================================
-  // LOADING SCREEN
+  // LOADING
   // ====================================================
 
   if (loading) {
@@ -427,7 +511,10 @@ const Profile = () => {
   }
 
   // ====================================================
-  // ERROR SCREEN
+  // FATAL ERROR
+  //
+  // ONLY REAL API ERRORS COME HERE.
+  // 404 DOES NOT COME HERE.
   // ====================================================
 
   if (error && !formData.fullName) {
@@ -463,11 +550,11 @@ const Profile = () => {
 
   return (
     <div className="w-full bg-slate-50 px-4 py-6 sm:px-6 lg:px-8">
-      {/* =================================================
-          PAGE HEADER
-      ================================================== */}
-
       <div className="mx-auto max-w-6xl">
+        {/* =================================================
+            HEADER
+        ================================================== */}
+
         <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-7 text-white shadow-xl sm:p-9">
           <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-emerald-400/10 blur-2xl" />
 
@@ -528,7 +615,7 @@ const Profile = () => {
         </div>
 
         {/* =================================================
-            STATUS MESSAGE
+            SUCCESS MESSAGE
         ================================================== */}
 
         {successMessage && (
@@ -538,6 +625,10 @@ const Profile = () => {
             <span>{successMessage}</span>
           </div>
         )}
+
+        {/* =================================================
+            ERROR MESSAGE
+        ================================================== */}
 
         {error && (
           <div className="mt-5 flex items-center gap-3 rounded-2xl border border-red-100 bg-red-50 px-5 py-4 text-sm font-semibold text-red-600">
@@ -688,7 +779,7 @@ const Profile = () => {
         </ProfileSection>
 
         {/* =================================================
-            PREPARATION INFORMATION
+            PREPARATION
         ================================================== */}
 
         <ProfileSection
@@ -789,7 +880,7 @@ const Profile = () => {
         </ProfileSection>
 
         {/* =================================================
-            GOALS & PREFERENCES
+            GOALS
         ================================================== */}
 
         <ProfileSection

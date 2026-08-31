@@ -31,7 +31,7 @@ const studentProfileSchema = new mongoose.Schema(
     gender: {
       type: String,
       enum: ["Male", "Female", "Other"],
-      default: "",
+      default: undefined,
     },
 
     dob: {
@@ -45,7 +45,7 @@ const studentProfileSchema = new mongoose.Schema(
     currentClass: {
       type: String,
       enum: ["11th", "12th", "Dropper"],
-      default: "",
+      default: undefined,
     },
 
     board: {

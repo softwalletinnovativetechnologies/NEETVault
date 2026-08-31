@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import { Link, useNavigate } from "react-router-dom";
 
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
@@ -15,14 +16,22 @@ import api from "../../services/api";
 
 import { useAuth } from "../../contexts/AuthContext";
 
+// ======================================================
+// LOGIN VALIDATION
+// ======================================================
+
 const loginSchema = z.object({
   email: z.string().email("Enter valid email"),
-
   password: z.string().min(8, "Password is required"),
 });
 
+// ======================================================
+// LOGIN COMPONENT
+// ======================================================
+
 const Login = () => {
   const navigate = useNavigate();
+
   const { login } = useAuth();
 
   const [loading, setLoading] = useState(false);
@@ -37,83 +46,144 @@ const Login = () => {
     resolver: zodResolver(loginSchema),
   });
 
+  // ======================================================
+  // LOGIN SUBMIT
+  // ======================================================
+
   const onSubmit = async (data) => {
     try {
       setLoading(true);
 
+      // ==================================================
+      // LOGIN API
+      // ==================================================
+
       const response = await api.post("/auth/login", data);
 
-      const accessToken = response.data.data.accessToken;
-      const user = response.data.data.user;
+      const accessToken = response?.data?.data?.accessToken;
 
-      console.log("========== LOGIN USER ==========");
-      console.log(user);
-      console.log("ROLE:", user?.role);
+      const user = response?.data?.data?.user;
 
-      // Save authentication
+      // ==================================================
+      // SAFETY CHECK
+      // ==================================================
+
+      if (!accessToken || !user) {
+        throw new Error("Invalid login response from server.");
+      }
+
+      // ==================================================
+      // DEBUG
+      // ==================================================
+
+      console.log("====================================");
+      console.log("LOGIN SUCCESS");
+      console.log("====================================");
+
+      console.log("User:", user);
+
+      console.log("Role:", user?.role);
+
+      console.log("Access Token:", accessToken ? "Received" : "Missing");
+
+      // ==================================================
+      // SAVE AUTHENTICATION
+      // ==================================================
+
       login(accessToken, user);
 
       toast.success("Login Successful");
 
-      // ==========================================
-      // ADMIN LOGIN
-      // ==========================================
+      // ==================================================
+      // USER ROLE
+      // ==================================================
 
       const userRole = String(user?.role || "").toLowerCase();
 
-      if (userRole === "admin") {
-        console.log("✅ Admin detected → Dashboard");
+      // ==================================================
+      // ADMIN LOGIN
+      // ==================================================
 
-        navigate("/admin", { replace: true });
+      if (userRole === "admin") {
+        console.log("✅ Admin detected → /admin");
+
+        navigate("/admin", {
+          replace: true,
+        });
 
         return;
       }
 
-      // ==========================================
+      // ==================================================
       // STUDENT LOGIN
-      // ==========================================
+      // ==================================================
 
-      try {
-        await api.get("/student/profile");
+      console.log("✅ Student detected → /dashboard");
 
-        console.log("✅ Student profile exists");
+      /*
+       * IMPORTANT:
+       *
+       * We are NOT checking:
+       *
+       * /student/profile
+       *
+       * and we are NOT redirecting to:
+       *
+       * /profile/setup
+       *
+       * anymore.
+       *
+       * Every authenticated student goes directly
+       * to the student dashboard.
+       */
 
-        navigate("/dashboard", { replace: true });
-      } catch (error) {
-        // Profile does not exist
-        if (error.response?.status === 404) {
-          console.log("⚠️ Student profile not found");
+      navigate("/dashboard", {
+        replace: true,
+      });
 
-          navigate("/profile/setup", { replace: true });
-        } else {
-          console.error("Profile API failed:", error);
-
-          toast.error(
-            error.response?.data?.message ||
-              "Unable to verify student profile.",
-          );
-        }
-      }
+      return;
     } catch (error) {
-      console.error("Login failed:", error);
+      // ==================================================
+      // LOGIN ERROR
+      // ==================================================
+
+      console.error("====================================");
+
+      console.error("LOGIN FAILED");
+
+      console.error(error);
+
+      console.error("====================================");
 
       toast.error(
-        error.response?.data?.message ||
+        error?.response?.data?.message ||
+          error?.message ||
           "Login failed. Please check your email and password.",
       );
     } finally {
       setLoading(false);
     }
   };
+
+  // ======================================================
+  // UI
+  // ======================================================
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-900 via-white to-purple-50">
-      <div className="grid lg:grid-cols-2 min-h-screen">
-        {/* LEFT SIDE */}
+      <div className="grid min-h-screen lg:grid-cols-2">
+        {/* ==================================================
+            LEFT SIDE
+        ================================================== */}
 
-        <div className="hidden lg:flex relative overflow-hidden bg-gradient-to-br from-teal-400 via-emerald-900 to-purple-700">
-          <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-white/10"></div>
+        <div className="relative hidden overflow-hidden bg-gradient-to-br from-teal-400 via-emerald-900 to-purple-700 lg:flex">
+          {/* Decorative circles */}
 
-          <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-white/10"></div>
+          <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-white/10" />
+
+          <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-white/10" />
+
+          {/* Content */}
 
           <div className="relative z-10 flex flex-col justify-center px-16 text-white">
             <h1 className="text-6xl font-black">NEETVault</h1>
@@ -125,42 +195,66 @@ const Login = () => {
               tests and detailed analytics.
             </p>
 
-            <div className="grid grid-cols-2 gap-5 mt-16">
-              <div className="rounded-2xl bg-white/10 backdrop-blur-lg p-6">
+            {/* Statistics */}
+
+            <div className="mt-16 grid grid-cols-2 gap-5">
+              {/* Questions */}
+
+              <div className="rounded-2xl bg-white/10 p-6 backdrop-blur-lg">
                 <h2 className="text-4xl font-bold">25K+</h2>
+
                 <p className="mt-2">Questions</p>
               </div>
 
-              <div className="rounded-2xl bg-white/10 backdrop-blur-lg p-6">
+              {/* AI */}
+
+              <div className="rounded-2xl bg-white/10 p-6 backdrop-blur-lg">
                 <h2 className="text-4xl font-bold">AI</h2>
+
                 <p className="mt-2">Mentor</p>
               </div>
 
-              <div className="rounded-2xl bg-white/10 backdrop-blur-lg p-6">
+              {/* Videos */}
+
+              <div className="rounded-2xl bg-white/10 p-6 backdrop-blur-lg">
                 <h2 className="text-4xl font-bold">700+</h2>
+
                 <p className="mt-2">Video Lectures</p>
               </div>
 
-              <div className="rounded-2xl bg-white/10 backdrop-blur-lg p-6">
+              {/* Tests */}
+
+              <div className="rounded-2xl bg-white/10 p-6 backdrop-blur-lg">
                 <h2 className="text-4xl font-bold">Daily</h2>
+
                 <p className="mt-2">Mock Tests</p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* RIGHT SIDE */}
+        {/* ==================================================
+            RIGHT SIDE
+        ================================================== */}
 
         <div className="flex items-center justify-center p-8">
           <div className="w-full max-w-xl rounded-3xl bg-white p-10 shadow-2xl">
+            {/* Heading */}
+
             <h2 className="text-4xl font-bold text-slate-800">Welcome Back</h2>
 
             <p className="mt-2 text-slate-500">
               Login to continue your preparation.
             </p>
 
+            {/* ==================================================
+                FORM
+            ================================================== */}
+
             <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5">
-              {/* Email */}
+              {/* ==================================================
+                  EMAIL
+              ================================================== */}
 
               <div>
                 <label className="mb-2 block text-sm font-semibold text-slate-700">
@@ -184,7 +278,10 @@ const Login = () => {
                   </p>
                 )}
               </div>
-              {/* Password */}
+
+              {/* ==================================================
+                  PASSWORD
+              ================================================== */}
 
               <div>
                 <label className="mb-2 block text-sm font-semibold text-slate-700">
@@ -204,6 +301,7 @@ const Login = () => {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
+                    className="text-slate-500 transition hover:text-slate-800"
                   >
                     {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                   </button>
@@ -215,6 +313,10 @@ const Login = () => {
                   </p>
                 )}
               </div>
+
+              {/* ==================================================
+                  REMEMBER / FORGOT
+              ================================================== */}
 
               <div className="flex items-center justify-between">
                 <label className="flex items-center gap-2 text-sm text-slate-600">
@@ -229,21 +331,35 @@ const Login = () => {
                   Forgot Password?
                 </Link>
               </div>
+
+              {/* ==================================================
+                  LOGIN BUTTON
+              ================================================== */}
+
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-emerald-500 py-4 text-lg font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60"
+                className="w-full rounded-xl bg-emerald-500 py-4 text-lg font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? "Logging In..." : "Login"}
               </button>
 
+              {/* ==================================================
+                  DIVIDER
+              ================================================== */}
+
               <div className="my-8 flex items-center">
-                <div className="h-px flex-1 bg-slate-200"></div>
+                <div className="h-px flex-1 bg-slate-200" />
 
                 <span className="px-4 text-sm text-slate-500">OR</span>
 
-                <div className="h-px flex-1 bg-slate-200"></div>
+                <div className="h-px flex-1 bg-slate-200" />
               </div>
+
+              {/* ==================================================
+                  REGISTER
+              ================================================== */}
+
               <p className="text-center text-slate-600">
                 Don't have an account?
                 <Link

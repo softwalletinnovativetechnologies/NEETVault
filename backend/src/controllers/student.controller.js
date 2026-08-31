@@ -7,7 +7,9 @@ import StudentService from "../services/student.service.js";
 // =======================================
 
 export const createProfile = asyncHandler(async (req, res) => {
-  const profile = await StudentService.createProfile(req.user._id, req.body);
+  const userId = req.user?._id || req.user?.id;
+
+  const profile = await StudentService.createProfile(userId, req.body || {});
 
   return res
     .status(201)
@@ -21,7 +23,9 @@ export const createProfile = asyncHandler(async (req, res) => {
 // =======================================
 
 export const getProfile = asyncHandler(async (req, res) => {
-  const profile = await StudentService.getProfile(req.user._id);
+  const userId = req.user?._id || req.user?.id;
+
+  const profile = await StudentService.getProfile(userId);
 
   return res
     .status(200)
@@ -35,7 +39,9 @@ export const getProfile = asyncHandler(async (req, res) => {
 // =======================================
 
 export const updateProfile = asyncHandler(async (req, res) => {
-  const profile = await StudentService.updateProfile(req.user._id, req.body);
+  const userId = req.user?._id || req.user?.id;
+
+  const profile = await StudentService.updateProfile(userId, req.body || {});
 
   return res
     .status(200)

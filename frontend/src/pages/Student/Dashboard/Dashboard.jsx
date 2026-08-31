@@ -1,10 +1,10 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
+
 import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
   Clock3,
-  Flame,
   RefreshCw,
   Target,
   TrendingUp,
@@ -16,101 +16,167 @@ import { useNavigate } from "react-router-dom";
 
 import useDashboard from "../../../hooks/useDashboard";
 
+import { useAuth } from "../../../contexts/AuthContext";
+
+// =====================================================
+// DASHBOARD
+// =====================================================
+
 const Dashboard = () => {
   const navigate = useNavigate();
 
-  // =====================================================
-  // IMPORTANT:
-  // ALL HOOKS MUST BE CALLED BEFORE ANY RETURN
-  // =====================================================
+  const { user } = useAuth();
 
-  const { dashboard, loading, error, fetchDashboard } = useDashboard();
+  const { dashboard, loading, fetchDashboard } = useDashboard();
 
   // =====================================================
   // NORMALIZED DATA
   // =====================================================
 
-  const profile = dashboard?.profile || dashboard || {};
+  const dashboardData =
+    dashboard && typeof dashboard === "object" ? dashboard : {};
+
+  const profile =
+    dashboardData?.profile && typeof dashboardData.profile === "object"
+      ? dashboardData.profile
+      : {};
+
+  // =====================================================
+  // USER NAME
+  // =====================================================
 
   const fullName =
-    dashboard?.fullName || profile?.fullName || profile?.name || "Student";
+    dashboardData?.fullName ||
+    profile?.fullName ||
+    profile?.name ||
+    user?.fullName ||
+    user?.name ||
+    "Student";
+
+  // =====================================================
+  // TARGET SCORE
+  // =====================================================
 
   const targetScore = Number(
-    dashboard?.targetScore ?? profile?.targetScore ?? 720,
+    dashboardData?.targetScore ??
+      profile?.targetScore ??
+      user?.targetScore ??
+      720,
   );
 
+  // =====================================================
+  // QUESTIONS
+  // =====================================================
+
   const questionsSolved = Number(
-    dashboard?.questionsSolved ?? profile?.questionsSolved ?? 0,
+    dashboardData?.questionsSolved ?? profile?.questionsSolved ?? 0,
   );
 
   const correctAnswers = Number(
-    dashboard?.correctAnswers ?? profile?.correctAnswers ?? 0,
+    dashboardData?.correctAnswers ?? profile?.correctAnswers ?? 0,
   );
 
   const wrongAnswers = Number(
-    dashboard?.wrongAnswers ?? profile?.wrongAnswers ?? 0,
+    dashboardData?.wrongAnswers ?? profile?.wrongAnswers ?? 0,
   );
 
+  // =====================================================
+  // ACCURACY
+  // =====================================================
+
   const accuracy = Number(
-    dashboard?.accuracy ??
-      dashboard?.averageScore ??
+    dashboardData?.accuracy ??
+      dashboardData?.averageScore ??
       profile?.accuracy ??
       profile?.averageScore ??
       0,
   );
 
+  // =====================================================
+  // STREAK
+  // =====================================================
+
   const streak = Number(
-    dashboard?.streak ?? dashboard?.currentStreak ?? profile?.streak ?? 0,
+    dashboardData?.streak ??
+      dashboardData?.currentStreak ??
+      profile?.streak ??
+      0,
   );
+
+  // =====================================================
+  // STUDY TIME
+  // =====================================================
 
   const studyTime = Number(
-    dashboard?.totalStudyTime ?? profile?.totalStudyTime ?? 0,
+    dashboardData?.totalStudyTime ?? profile?.totalStudyTime ?? 0,
   );
+
+  // =====================================================
+  // DAILY GOAL
+  // =====================================================
 
   const dailyGoal = Number(
-    dashboard?.dailyQuestionGoal ?? profile?.dailyQuestionGoal ?? 120,
+    dashboardData?.dailyQuestionGoal ?? profile?.dailyQuestionGoal ?? 120,
   );
 
-  const today = dashboard?.today || {};
+  // =====================================================
+  // TODAY DATA
+  // =====================================================
+
+  const today =
+    dashboardData?.today && typeof dashboardData.today === "object"
+      ? dashboardData.today
+      : {};
 
   const todayQuestions = Number(
-    today?.questions ?? dashboard?.todayQuestions ?? 0,
+    today?.questions ?? dashboardData?.todayQuestions ?? 0,
   );
 
   const todayCorrect = Number(
-    today?.correctAnswers ?? dashboard?.todayCorrect ?? 0,
+    today?.correctAnswers ?? dashboardData?.todayCorrect ?? 0,
   );
 
   const todayAccuracy = Number(
-    today?.accuracy ?? dashboard?.todayAccuracy ?? 0,
+    today?.accuracy ?? dashboardData?.todayAccuracy ?? 0,
   );
 
   const todayStudyTime = Number(
-    today?.studyTime ?? dashboard?.todayStudyTime ?? 0,
+    today?.studyTime ?? dashboardData?.todayStudyTime ?? 0,
   );
 
   // =====================================================
-  // MEMOIZED CALCULATIONS
+  // DAILY PROGRESS
   // =====================================================
 
   const dailyProgress = useMemo(() => {
-    if (!dailyGoal) return 0;
+    if (!dailyGoal || dailyGoal <= 0) {
+      return 0;
+    }
 
     return Math.min(Math.round((todayQuestions / dailyGoal) * 100), 100);
   }, [todayQuestions, dailyGoal]);
+
+  // =====================================================
+  // REMAINING QUESTIONS
+  // =====================================================
 
   const remainingToday = useMemo(() => {
     return Math.max(dailyGoal - todayQuestions, 0);
   }, [dailyGoal, todayQuestions]);
 
-  const formattedStudyTime = useMemo(() => {
-    const minutes = Number(studyTime) || 0;
+  // =====================================================
+  // STUDY TIME FORMATTER
+  // =====================================================
+
+  const formatStudyTime = (value) => {
+    const minutes = Number(value) || 0;
 
     if (minutes < 60) {
       return `${minutes}m`;
     }
 
     const hours = Math.floor(minutes / 60);
+
     const remainingMinutes = minutes % 60;
 
     if (!remainingMinutes) {
@@ -118,38 +184,27 @@ const Dashboard = () => {
     }
 
     return `${hours}h ${remainingMinutes}m`;
-  }, [studyTime]);
+  };
 
-  const formattedTodayStudyTime = useMemo(() => {
-    const minutes = Number(todayStudyTime) || 0;
+  const formattedStudyTime = useMemo(
+    () => formatStudyTime(studyTime),
+    [studyTime],
+  );
 
-    if (minutes < 60) {
-      return `${minutes}m`;
-    }
-
-    const hours = Math.floor(minutes / 60);
-    const remainingMinutes = minutes % 60;
-
-    if (!remainingMinutes) {
-      return `${hours}h`;
-    }
-
-    return `${hours}h ${remainingMinutes}m`;
-  }, [todayStudyTime]);
+  const formattedTodayStudyTime = useMemo(
+    () => formatStudyTime(todayStudyTime),
+    [todayStudyTime],
+  );
 
   // =====================================================
   // SUBJECT DATA
   // =====================================================
 
   const subjects = useMemo(() => {
-    const source = dashboard?.subjects || profile?.subjects || [];
+    const source = dashboardData?.subjects || profile?.subjects || [];
 
-    if (!Array.isArray(source)) {
-      return [];
-    }
-
-    return source;
-  }, [dashboard?.subjects, profile?.subjects]);
+    return Array.isArray(source) ? source : [];
+  }, [dashboardData?.subjects, profile?.subjects]);
 
   // =====================================================
   // LOADING
@@ -157,10 +212,10 @@ const Dashboard = () => {
 
   if (loading) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center px-6">
-        <div className="w-full max-w-md rounded-3xl bg-white border border-slate-200 shadow-xl p-8 text-center">
-          <div className="mx-auto mb-5 h-14 w-14 rounded-2xl bg-emerald-50 flex items-center justify-center">
-            <RefreshCw className="h-7 w-7 text-emerald-600 animate-spin" />
+      <div className="flex min-h-[70vh] items-center justify-center px-6">
+        <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-xl">
+          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50">
+            <RefreshCw className="h-7 w-7 animate-spin text-emerald-600" />
           </div>
 
           <h2 className="text-xl font-bold text-slate-900">
@@ -176,41 +231,14 @@ const Dashboard = () => {
   }
 
   // =====================================================
-  // ERROR
+  // IMPORTANT
   // =====================================================
-
-  if (error || !dashboard) {
-    return (
-      <div className="min-h-[70vh] flex items-center justify-center px-6">
-        <div className="w-full max-w-md rounded-3xl bg-white border border-slate-200 shadow-xl p-8 text-center">
-          <div className="mx-auto mb-5 h-14 w-14 rounded-2xl bg-red-50 flex items-center justify-center">
-            <XCircle className="h-7 w-7 text-red-500" />
-          </div>
-
-          <h2 className="text-xl font-bold text-slate-900">
-            Dashboard unavailable
-          </h2>
-
-          <p className="mt-2 text-sm leading-6 text-slate-500">
-            {error ||
-              "We couldn't load your preparation data right now. Please try again."}
-          </p>
-
-          <button
-            type="button"
-            onClick={fetchDashboard}
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition"
-          >
-            <RefreshCw size={16} />
-            Try Again
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  // =====================================================
-  // DASHBOARD
+  //
+  // DO NOT SHOW "DASHBOARD UNAVAILABLE"
+  //
+  // Even if backend dashboard API returns 404,
+  // student will still see the dashboard.
+  //
   // =====================================================
 
   return (
@@ -219,34 +247,38 @@ const Dashboard = () => {
           HERO
       ================================================= */}
 
-      <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-emerald-600 via-teal-600 to-blue-600 p-7 sm:p-9 text-white shadow-xl">
+      <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-emerald-600 via-teal-600 to-blue-600 p-7 text-white shadow-xl sm:p-9">
         <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
 
         <div className="absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-cyan-300/10 blur-3xl" />
 
-        <div className="relative z-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] items-center">
+        <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+          {/* HERO CONTENT */}
+
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold backdrop-blur">
               <Trophy size={14} />
               NEET Preparation
             </div>
 
-            <h1 className="mt-5 text-4xl sm:text-5xl font-black tracking-tight">
+            <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-5xl">
               Welcome back,
               <br />
               {fullName}
             </h1>
 
-            <p className="mt-4 max-w-xl text-sm sm:text-base leading-7 text-white/80">
+            <p className="mt-4 max-w-xl text-sm leading-7 text-white/80 sm:text-base">
               Keep your preparation consistent. Solve questions, understand your
               mistakes and improve your NEET performance every day.
             </p>
+
+            {/* BUTTONS */}
 
             <div className="mt-7 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => navigate("/questions/practice")}
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-emerald-700 shadow-lg hover:bg-slate-50 transition"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-emerald-700 shadow-lg transition hover:bg-slate-50"
               >
                 <BookOpen size={17} />
                 Start Practice
@@ -256,7 +288,7 @@ const Dashboard = () => {
               <button
                 type="button"
                 onClick={() => navigate("/questions/pyq")}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur hover:bg-white/20 transition"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
               >
                 <Target size={17} />
                 Question Bank
@@ -267,10 +299,6 @@ const Dashboard = () => {
           {/* HERO STATS */}
 
           <div className="grid grid-cols-2 gap-3">
-            <HeroStat value={targetScore} label="Target Score" />
-
-            <HeroStat value={`${streak} Days`} label="Current Streak" />
-
             <HeroStat value={questionsSolved} label="Questions Solved" />
 
             <HeroStat value={`${accuracy.toFixed(1)}%`} label="Accuracy" />
@@ -283,10 +311,12 @@ const Dashboard = () => {
       ================================================= */}
 
       <section className="mt-6 grid gap-6 lg:grid-cols-[1.7fr_0.8fr]">
-        <div className="rounded-[26px] bg-white border border-slate-200 shadow-sm p-6 sm:p-7">
+        {/* TODAY */}
+
+        <div className="rounded-[26px] border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-bold tracking-[0.2em] text-emerald-600 uppercase">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-600">
                 Today's Preparation
               </p>
 
@@ -299,6 +329,8 @@ const Dashboard = () => {
               {dailyProgress}% Complete
             </div>
           </div>
+
+          {/* PROGRESS */}
 
           <div className="mt-7">
             <div className="flex items-center justify-between text-sm">
@@ -322,7 +354,9 @@ const Dashboard = () => {
 
             <div className="mt-2 flex justify-between text-xs text-slate-400">
               <span>Start</span>
+
               <span>{remainingToday} questions remaining</span>
+
               <span>Goal</span>
             </div>
           </div>
@@ -345,17 +379,17 @@ const Dashboard = () => {
             <MiniStat
               icon={<TrendingUp size={16} />}
               label="Accuracy"
-              value={`${Number(todayAccuracy).toFixed(1)}%`}
+              value={`${todayAccuracy.toFixed(1)}%`}
             />
           </div>
         </div>
 
         {/* DAILY FOCUS */}
 
-        <div className="rounded-[26px] bg-slate-950 p-6 sm:p-7 text-white shadow-xl">
+        <div className="rounded-[26px] bg-slate-950 p-6 text-white shadow-xl sm:p-7">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs font-bold tracking-[0.2em] text-emerald-400 uppercase">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">
                 Daily Focus
               </p>
 
@@ -365,8 +399,10 @@ const Dashboard = () => {
             <Target size={23} className="text-emerald-400" />
           </div>
 
+          {/* CIRCLE */}
+
           <div className="mt-7 flex justify-center">
-            <div className="relative h-36 w-36 rounded-full border-[10px] border-slate-800 flex items-center justify-center">
+            <div className="relative flex h-36 w-36 items-center justify-center rounded-full border-[10px] border-slate-800">
               <div
                 className="absolute inset-[-10px] rounded-full border-[10px] border-transparent border-t-emerald-400"
                 style={{
@@ -385,7 +421,7 @@ const Dashboard = () => {
           <button
             type="button"
             onClick={() => navigate("/questions/practice")}
-            className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-white hover:bg-emerald-400 transition"
+            className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-400"
           >
             Start Practicing
             <ArrowRight size={17} />
@@ -428,21 +464,19 @@ const Dashboard = () => {
       </section>
 
       {/* =================================================
-          SUBJECTS
+          SUBJECT PERFORMANCE
       ================================================= */}
 
       {subjects.length > 0 && (
-        <section className="mt-6 rounded-[26px] bg-white border border-slate-200 shadow-sm p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs font-bold tracking-[0.2em] text-emerald-600 uppercase">
-                Performance
-              </p>
+        <section className="mt-6 rounded-[26px] border border-slate-200 bg-white p-6 shadow-sm">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-600">
+              Performance
+            </p>
 
-              <h2 className="mt-1 text-2xl font-black text-slate-900">
-                Subject Performance
-              </h2>
-            </div>
+            <h2 className="mt-1 text-2xl font-black text-slate-900">
+              Subject Performance
+            </h2>
           </div>
 
           <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -475,6 +509,7 @@ const Dashboard = () => {
                   <div className="mt-5">
                     <div className="flex justify-between text-xs text-slate-500">
                       <span>Questions</span>
+
                       <span className="font-bold text-slate-700">
                         {subjectAttempts}
                       </span>
@@ -506,7 +541,7 @@ const Dashboard = () => {
 const HeroStat = ({ value, label }) => {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
-      <div className="text-2xl sm:text-3xl font-black">{value}</div>
+      <div className="text-2xl font-black sm:text-3xl">{value}</div>
 
       <div className="mt-1 text-xs font-medium text-white/70">{label}</div>
     </div>
@@ -519,7 +554,7 @@ const HeroStat = ({ value, label }) => {
 
 const MiniStat = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+    <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4">
       <div className="flex items-center gap-2 text-emerald-600">
         {icon}
 
@@ -537,9 +572,9 @@ const MiniStat = ({ icon, label, value }) => {
 
 const PerformanceCard = ({ icon, title, value, subtitle }) => {
   return (
-    <div className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="flex items-center gap-3">
-        <div className="h-10 w-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
           {icon}
         </div>
 
