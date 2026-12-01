@@ -35,7 +35,12 @@ const readPDFFile = async (filePath) => {
 // =====================================================
 
 const readQuestionFile = (filePath) => {
-  const workbook = XLSX.readFile(filePath);
+  let workbook;
+  try {
+    workbook = XLSX.readFile(filePath, { type: "file", cellText: true, cellDates: true, FS: "," });
+  } catch (err) {
+    throw new ApiError(400, "Failed to read Excel/CSV file: " + err.message);
+  }
 
   const sheetName = workbook.SheetNames[0];
 
@@ -45,9 +50,64 @@ const readQuestionFile = (filePath) => {
 
   const worksheet = workbook.Sheets[sheetName];
 
-  return XLSX.utils.sheet_to_json(worksheet, {
+  const range = XLSX.utils.decode_range(worksheet["!ref"] || "A1");
+  if (range.e.c === 0) {
+    const fileBuffer = fs.readFileSync(filePath);
+    const text = fileBuffer.toString("utf8");
+    const lines = text.split(/\r?\n/).filter((l) => l.trim() !== "");
+    if (lines.length > 0) {
+      const delimiter = lines[0].includes(";") ? ";" : ",";
+      workbook = XLSX.readFile(filePath, { type: "file", cellText: true, cellDates: true, FS: delimiter });
+      const newSheetName = workbook.SheetNames[0];
+      const newWorksheet = workbook.Sheets[newSheetName];
+      if (newWorksheet) {
+        worksheet["!ref"] = newWorksheet["!ref"];
+        for (const k in newWorksheet) {
+          if (Object.prototype.hasOwnProperty.call(newWorksheet, k)) {
+            worksheet[k] = newWorksheet[k];
+          }
+        }
+      }
+    }
+  }
+
+  const rawData = XLSX.utils.sheet_to_json(worksheet, {
     defval: "",
+    header: 1,
+    raw: false,
   });
+
+  if (!rawData || rawData.length === 0) {
+    return [];
+  }
+
+  const headers = rawData[0].map((header) => {
+    let cleanHeader = String(header || "").trim();
+    // Remove UTF-8 BOM if present on the first header
+    if (cleanHeader.charCodeAt(0) === 0xfeff) {
+      cleanHeader = cleanHeader.slice(1);
+    }
+    return cleanHeader;
+  });
+
+  const rows = [];
+  for (let i = 1; i < rawData.length; i++) {
+    const rowArray = rawData[i];
+    if (!rowArray || rowArray.every((cell) => String(cell).trim() === "")) {
+      continue; // Skip blank trailing rows
+    }
+    const rowObj = {};
+    for (let j = 0; j < headers.length; j++) {
+      const header = headers[j];
+      if (header) {
+        const val = rowArray[j];
+        rowObj[header] = val !== undefined && val !== null ? String(val).trim() : "";
+      }
+    }
+    rows.push(rowObj);
+  }
+
+  return rows;
 };
 
 // =====================================================
@@ -467,8 +527,6 @@ export const previewQuestionImport = asyncHandler(async (req, res) => {
     if (!rows.length) {
       throw new ApiError(400, "Uploaded Excel/CSV file is empty.");
     }
-
-    console.log("EXCEL ROWS:", rows.length);
   }
 
   // =================================================

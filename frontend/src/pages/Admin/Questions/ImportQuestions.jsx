@@ -171,6 +171,10 @@ const ImportQuestions = () => {
   // ==========================================
 
   const handlePreview = async () => {
+    console.log("PREVIEW_BUTTON_CLICKED");
+    console.log("HANDLE_PREVIEW_STARTED");
+    console.log("SELECTED_FILE_PRESENT:", excelFile ? { name: excelFile.name, size: excelFile.size } : null);
+
     if (!excelFile && !pdfFile) {
       toast.error("Please upload an Excel or PDF file.");
       return;
@@ -178,8 +182,11 @@ const ImportQuestions = () => {
 
     try {
       setLoading(true);
+      console.log("BEFORE_PREVIEW_SERVICE_CALL");
+      console.log("PREVIEW_SERVICE_CALL_STARTED");
 
       const response = await questionService.previewImport(excelFile, pdfFile);
+      console.log("PREVIEW_SERVICE_RESPONSE:", response);
 
       const data = response?.data || {};
 
@@ -194,6 +201,7 @@ const ImportQuestions = () => {
         toast.error("No questions were detected.");
       }
     } catch (error) {
+      console.log("PREVIEW_SERVICE_ERROR:", error);
       console.error("IMPORT PREVIEW ERROR:", error);
 
       toast.error(
