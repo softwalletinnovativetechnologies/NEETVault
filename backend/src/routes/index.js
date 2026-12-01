@@ -10,6 +10,7 @@ import studentAdminRoutes from "./studentAdmin.routes.js";
 import analyticsAdminRoutes from "./analyticsAdmin.routes.js";
 import examRoutes from "./exam.routes.js";
 import studentExamRoutes from "./studentExam.routes.js";
+import syllabusRoutes from "./syllabus.routes.js";
 
 const router = Router();
 
@@ -65,4 +66,5 @@ router.use("/admin/students", studentAdminRoutes);
 router.use("/analytics/admin", analyticsAdminRoutes);
 router.use("/exams", examRoutes);
 router.use("/student/exams", studentExamRoutes);
+router.use("/", syllabusRoutes);
 export default router;
