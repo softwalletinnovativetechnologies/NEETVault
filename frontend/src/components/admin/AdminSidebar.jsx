@@ -14,6 +14,7 @@ import {
   Users,
   WalletCards,
   X,
+  Settings,
 } from "lucide-react";
 
 import { NavLink, useNavigate } from "react-router-dom";
@@ -110,6 +111,11 @@ const navigation = [
         label: "Analytics",
         path: "/admin/analytics",
         icon: BarChart3,
+      },
+      {
+        label: "Exam Management",
+        path: "/admin/exams",
+        icon: Settings,
       },
     ],
   },

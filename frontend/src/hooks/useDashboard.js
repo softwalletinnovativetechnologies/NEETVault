@@ -52,6 +52,14 @@ const useDashboard = () => {
     fetchDashboard();
   }, [fetchDashboard]);
 
+  // Expose a way to refresh dashboard manually
+  return {
+    dashboard,
+    loading,
+    error,
+    fetchDashboard,
+  };
+
   return {
     dashboard,
     loading,

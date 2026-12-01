@@ -2,7 +2,7 @@ import asyncHandler from "../utils/asyncHandler.js";
 import ApiResponse from "../utils/ApiResponse.js";
 
 import StudentService from "../services/student.service.js";
-import QuestionAttempt from "../models/QuestionAttempt.model.js";
+import QuestionAttempt from "../models/questionAttempt.model.js";
 
 // ======================================================
 // HELPER - START OF TODAY
@@ -105,6 +105,7 @@ export const getDashboard = asyncHandler(async (req, res) => {
   // ====================================================
 
   const profile = await StudentService.getProfile(studentId);
+  await profile.populate("activeExam");
 
   if (!profile) {
     return res.status(404).json({
@@ -117,28 +118,52 @@ export const getDashboard = asyncHandler(async (req, res) => {
   // GET ALL ATTEMPTS
   // ====================================================
 
+  const activeExamCode = profile.activeExam?.code;
+
   const attempts = await QuestionAttempt.find({
     student: studentId,
   })
+    .populate({
+      path: "exam",
+      select: "code name",
+    })
+    .populate({
+      path: "question",
+      select: "exam questionType",
+    })
     .select(
-      "question questionType subject chapter selectedAnswer correctAnswer isCorrect marksObtained timeTaken attemptedAt",
+      "question questionType subject chapter exam examCode selectedAnswer correctAnswer isCorrect marksObtained timeTaken attemptedAt",
     )
     .sort({
       attemptedAt: -1,
     })
     .lean();
 
+  const filteredAttempts = activeExamCode
+    ? attempts.filter((a) => {
+        // Strict matching using stored attempt examCode or populated exam code
+        if (a.examCode) {
+          return a.examCode.toUpperCase() === activeExamCode.toUpperCase();
+        }
+        if (a.exam && a.exam.code) {
+          return a.exam.code.toUpperCase() === activeExamCode.toUpperCase();
+        }
+        // If attempt has no exam or examCode, associate/fallback to active exam for seamless backward compatibility
+        return true;
+      })
+    : attempts;
+
   // ====================================================
   // BASIC STATS
   // ====================================================
 
-  const questionsSolved = attempts.length;
+  const questionsSolved = filteredAttempts.length;
 
-  const correctAnswers = attempts.filter(
+  const correctAnswers = filteredAttempts.filter(
     (attempt) => attempt.isCorrect === true,
   ).length;
 
-  const wrongAnswers = attempts.filter(
+  const wrongAnswers = filteredAttempts.filter(
     (attempt) => attempt.isCorrect === false,
   ).length;
 
@@ -151,7 +176,7 @@ export const getDashboard = asyncHandler(async (req, res) => {
   // TOTAL STUDY TIME
   // ====================================================
 
-  const totalStudyTime = attempts.reduce(
+  const totalStudyTime = filteredAttempts.reduce(
     (total, attempt) => total + Number(attempt.timeTaken || 0),
     0,
   );
@@ -162,7 +187,7 @@ export const getDashboard = asyncHandler(async (req, res) => {
 
   const startOfToday = getStartOfToday();
 
-  const todayAttempts = attempts.filter((attempt) => {
+  const todayAttempts = filteredAttempts.filter((attempt) => {
     return new Date(attempt.attemptedAt) >= startOfToday;
   });
 
@@ -191,7 +216,7 @@ export const getDashboard = asyncHandler(async (req, res) => {
   // ====================================================
 
   const streak = calculateStreak(
-    attempts.map((attempt) => attempt.attemptedAt),
+    filteredAttempts.map((attempt) => attempt.attemptedAt),
   );
 
   // ====================================================
@@ -227,7 +252,7 @@ export const getDashboard = asyncHandler(async (req, res) => {
   const subjectNames = ["Biology", "Physics", "Chemistry"];
 
   const subjects = subjectNames.map((subject) => {
-    const subjectAttempts = attempts.filter(
+    const subjectAttempts = filteredAttempts.filter(
       (attempt) => attempt.subject === subject,
     );
 
@@ -257,6 +282,7 @@ export const getDashboard = asyncHandler(async (req, res) => {
 
   const dashboardData = {
     profile,
+    activeExam: profile.activeExam,
 
     targetScore,
 
