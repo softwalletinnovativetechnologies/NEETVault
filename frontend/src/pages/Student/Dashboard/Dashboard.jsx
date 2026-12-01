@@ -168,18 +168,29 @@ const Dashboard = () => {
   // STUDY TIME FORMATTER
   // =====================================================
 
-  const formatStudyTime = (value) => {
-    const minutes = Number(value) || 0;
+  const formatStudyTime = (secondsValue) => {
+    const totalSeconds = Number(secondsValue) || 0;
 
-    if (minutes < 60) {
-      return `${minutes}m`;
+    if (totalSeconds < 60) {
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      return `${minutes}m ${seconds}s`;
     }
 
-    const hours = Math.floor(minutes / 60);
+    const totalMinutes = Math.floor(totalSeconds / 60);
+    const remainingSeconds = totalSeconds % 60;
 
-    const remainingMinutes = minutes % 60;
+    if (totalMinutes < 60) {
+      if (remainingSeconds === 0) {
+        return `${totalMinutes}m`;
+      }
+      return `${totalMinutes}m ${remainingSeconds}s`;
+    }
 
-    if (!remainingMinutes) {
+    const hours = Math.floor(totalMinutes / 60);
+    const remainingMinutes = totalMinutes % 60;
+
+    if (remainingMinutes === 0) {
       return `${hours}h`;
     }
 
@@ -249,6 +260,7 @@ const Dashboard = () => {
 
       <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-emerald-600 via-teal-600 to-blue-600 p-7 text-white shadow-xl sm:p-9">
         <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+        <div className="absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-blue-500/20 blur-3xl" />
 
         <div className="absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-cyan-300/10 blur-3xl" />
 
@@ -258,7 +270,7 @@ const Dashboard = () => {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold backdrop-blur">
               <Trophy size={14} />
-              NEET Preparation
+              {dashboardData?.activeExam?.name || "Select Exam"}
             </div>
 
             <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-5xl">
@@ -287,11 +299,11 @@ const Dashboard = () => {
 
               <button
                 type="button"
-                onClick={() => navigate("/questions/pyq")}
+                onClick={() => navigate("/select-exam")}
                 className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
               >
-                <Target size={17} />
-                Question Bank
+                <RefreshCw size={17} />
+                Switch Exam
               </button>
             </div>
           </div>

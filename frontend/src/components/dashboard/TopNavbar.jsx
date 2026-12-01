@@ -5,6 +5,7 @@ import {
   User,
   LayoutDashboard,
   LogOut,
+  BookOpen,
 } from "lucide-react";
 
 import { useEffect, useRef, useState } from "react";
@@ -511,6 +512,15 @@ const TopNavbar = () => {
                     onClick={() => {
                       setShowUserMenu(false);
                       goDashboard();
+                    }}
+                  />
+
+                  <DropdownItem
+                    icon={BookOpen}
+                    label="Switch Exam"
+                    onClick={() => {
+                      setShowUserMenu(false);
+                      navigate("/select-exam");
                     }}
                   />
 

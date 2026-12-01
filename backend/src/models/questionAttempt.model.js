@@ -55,6 +55,20 @@ const questionAttemptSchema = new mongoose.Schema(
       index: true,
     },
 
+    exam: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Exam",
+      default: null,
+      index: true,
+    },
+
+    examCode: {
+      type: String,
+      default: "",
+      uppercase: true,
+      index: true,
+    },
+
     // ==========================================
     // ANSWER
     // ==========================================

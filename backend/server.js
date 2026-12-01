@@ -4,7 +4,7 @@ import app from "./src/app.js";
 
 import mongoose from "mongoose";
 
-const PORT = process.env.PORT || 8003;
+const PORT = process.env.PORT || 8004;
 
 mongoose
   .connect(process.env.MONGO_URI)

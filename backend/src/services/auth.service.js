@@ -62,7 +62,7 @@ class AuthService {
     // Save Refresh Token
     user.refreshToken = refreshToken;
 
-    await user.save();
+    await user.save({ validateBeforeSave: false });
 
     return {
       user,

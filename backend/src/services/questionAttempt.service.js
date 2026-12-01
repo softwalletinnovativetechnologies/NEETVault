@@ -1,6 +1,8 @@
 import mongoose from "mongoose";
 
 import Question from "../models/Question.model.js";
+import StudentProfile from "../models/StudentProfile.model.js";
+import Exam from "../models/Exam.model.js";
 
 import QuestionAttemptRepository from "../repositories/questionAttempt.repository.js";
 
@@ -63,6 +65,35 @@ class QuestionAttemptService {
         }
 
         // ==========================================
+        // FETCH STUDENT PROFILE & ACTIVE EXAM
+        // ==========================================
+
+        const studentProfile = await StudentProfile.findOne({ user: studentId })
+          .populate("activeExam")
+          .session(session);
+
+        let attemptExamId = question.exam || null;
+        let attemptExamCode = "";
+
+        if (studentProfile && studentProfile.activeExam) {
+          attemptExamId = studentProfile.activeExam._id;
+          attemptExamCode = studentProfile.activeExam.code || "";
+        } else {
+          const defaultExam = await Exam.findOne({ code: "NEET_UG" }).session(session) || await Exam.findOne({ code: "NEETVault" }).session(session) || await Exam.findOne().session(session);
+          if (defaultExam) {
+            attemptExamId = defaultExam._id;
+            attemptExamCode = defaultExam.code || "";
+          }
+        }
+
+        if (attemptExamId && !attemptExamCode) {
+          const examDoc = await Exam.findById(attemptExamId).session(session);
+          if (examDoc) {
+            attemptExamCode = examDoc.code || "";
+          }
+        }
+
+        // ==========================================
         // PRACTICE ACCESS
         // ==========================================
 
@@ -103,29 +134,19 @@ class QuestionAttemptService {
         const attempt = await QuestionAttemptRepository.create(
           {
             student: studentId,
-
             question: question._id,
-
             questionType: question.questionType,
-
             subject: question.subject,
-
             chapter: question.chapter,
-
             examYear: question.examYear ?? null,
-
+            exam: attemptExamId,
+            examCode: attemptExamCode,
             selectedAnswer,
-
             correctAnswer: question.correctAnswer,
-
             isCorrect,
-
             isAttempted: true,
-
             marksObtained,
-
             timeTaken: safeTimeTaken,
-
             isBookmarked: Boolean(isBookmarked),
           },
           {

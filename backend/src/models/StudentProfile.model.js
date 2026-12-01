@@ -189,13 +189,31 @@ const studentProfileSchema = new mongoose.Schema(
     ],
 
     achievements: [
+        {
+          title: String,
+          icon: String,
+          earnedAt: Date,
+        },
+      ],
+    enrolledExams: [
       {
-        title: String,
-        icon: String,
-        earnedAt: Date,
+        exam: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "Exam",
+          required: true,
+        },
+        enrolledAt: {
+          type: Date,
+          default: Date.now,
+        },
       },
     ],
-  },
+    activeExam: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Exam",
+      default: null,
+    },
+    },
 
   {
     timestamps: true,

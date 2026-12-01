@@ -11,6 +11,7 @@ import QuestionSolverPage from "../pages/Student/Questions/Practice/QuestionSolv
 
 import ProfileSetup from "../pages/Student/ProfileSetup/ProfileSetup";
 import Dashboard from "../pages/Student/Dashboard/Dashboard";
+import ExamSelection from "../pages/Student/ExamSelection/ExamSelection";
 import PYQBank from "../pages/Student/Questions/PYQBank";
 import Analytics from "../pages/Student/Analytics/Analytics";
 import Progress from "../pages/Student/Progress/Progress";
@@ -29,6 +30,7 @@ import PracticePricing from "../pages/Admin/Practice/PracticePricing";
 import Students from "../pages/Admin/Students/Students";
 import AdminAnalytics from "../pages/Admin/Analytics/Analytics";
 import AdminDashboard from "../pages/Admin/AdminDashboard/AdminDashboard";
+import ExamManagement from "../pages/Admin/ExamManagement/ExamManagement";
 
 import Questions from "../pages/Admin/Questions/Questions";
  
@@ -67,6 +69,7 @@ const AppRoutes = () => {
 
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/select-exam" element={<ExamSelection />} />
           <Route path="/questions/bookmarks" element={<Bookmarks />} />
           <Route
             path="/questions/:questionId"
@@ -112,6 +115,7 @@ const AppRoutes = () => {
           <Route path="/admin/practice/pricing" element={<PracticePricing />} />
           <Route path="/admin/students" element={<Students />} />
           <Route path="/admin/analytics" element={<AdminAnalytics />} />
+          <Route path="/admin/exams" element={<ExamManagement />} />
         </Route>
       </Route>
 

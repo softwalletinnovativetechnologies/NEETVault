@@ -29,7 +29,7 @@ class UserRepository {
   }
 
   async findByEmailWithPassword(email) {
-    return await User.findOne({ email }).select("+password +refreshToken");
+    return await User.findOne({ email }).select("+password");
   }
 }
 

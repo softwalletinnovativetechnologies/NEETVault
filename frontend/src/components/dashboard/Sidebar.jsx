@@ -8,6 +8,7 @@ import {
   LogOut,
   ChevronRight,
   BarChart3,
+  BookOpenText,
 } from "lucide-react";
 
 import { NavLink, useNavigate } from "react-router-dom";
@@ -26,6 +27,11 @@ const menus = [
         title: "Dashboard",
         icon: LayoutDashboard,
         path: "/dashboard",
+      },
+      {
+        title: "Switch Exam",
+        icon: BookOpenText,
+        path: "/select-exam",
       },
     ],
   },
