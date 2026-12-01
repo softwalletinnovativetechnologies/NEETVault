@@ -9,6 +9,7 @@ import {
   ChevronRight,
   BarChart3,
   BookOpenText,
+  CheckSquare,
 } from "lucide-react";
 
 import { NavLink, useNavigate } from "react-router-dom";
@@ -43,6 +44,11 @@ const menus = [
     section: "PREPARATION",
 
     items: [
+      {
+        title: "Syllabus Tracker",
+        icon: CheckSquare,
+        path: "/syllabus",
+      },
       {
         title: "Practice",
         icon: BrainCircuit,

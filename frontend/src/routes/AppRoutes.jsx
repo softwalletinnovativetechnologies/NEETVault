@@ -31,6 +31,8 @@ import Students from "../pages/Admin/Students/Students";
 import AdminAnalytics from "../pages/Admin/Analytics/Analytics";
 import AdminDashboard from "../pages/Admin/AdminDashboard/AdminDashboard";
 import ExamManagement from "../pages/Admin/ExamManagement/ExamManagement";
+import AdminSyllabusManagement from "../pages/Admin/Syllabus/AdminSyllabusManagement";
+import StudentSyllabus from "../pages/Student/Syllabus/StudentSyllabus";
 
 import Questions from "../pages/Admin/Questions/Questions";
  
@@ -90,6 +92,7 @@ const AppRoutes = () => {
             element={<ChapterPractice />}
           />
           <Route path="/questions/pyq" element={<PYQBank />} />
+          <Route path="/syllabus" element={<StudentSyllabus />} />
         </Route>
       </Route>
 
@@ -116,6 +119,7 @@ const AppRoutes = () => {
           <Route path="/admin/students" element={<Students />} />
           <Route path="/admin/analytics" element={<AdminAnalytics />} />
           <Route path="/admin/exams" element={<ExamManagement />} />
+          <Route path="/admin/syllabus" element={<AdminSyllabusManagement />} />
         </Route>
       </Route>
 

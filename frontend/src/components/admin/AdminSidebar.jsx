@@ -15,6 +15,7 @@ import {
   WalletCards,
   X,
   Settings,
+  BookCheck,
 } from "lucide-react";
 
 import { NavLink, useNavigate } from "react-router-dom";
@@ -116,6 +117,11 @@ const navigation = [
         label: "Exam Management",
         path: "/admin/exams",
         icon: Settings,
+      },
+      {
+        label: "Syllabus Management",
+        path: "/admin/syllabus",
+        icon: BookCheck,
       },
     ],
   },
