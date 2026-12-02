@@ -1,5 +1,8 @@
 import { Routes, Route } from "react-router-dom";
 
+import MockTests from "../pages/Student/MockTest/MockTests";
+import TestResult from "../pages/Student/Questions/Practice/TestResult";
+import ExamInterface from "../pages/Student/Questions/Practice/ExamInterface";
 import MainLayout from "../layouts/MainLayout";
 import AuthLayout from "../layouts/AuthLayout";
 import DashboardLayout from "../layouts/DashboardLayout";
@@ -35,6 +38,11 @@ import AdminSyllabusManagement from "../pages/Admin/Syllabus/AdminSyllabusManage
 import StudentSyllabus from "../pages/Student/Syllabus/StudentSyllabus";
 
 import Questions from "../pages/Admin/Questions/Questions";
+import MockTestManagement from "../pages/Admin/MockTest/MockTestManagement";
+import CreateMockTest from "../pages/Admin/MockTest/CreateMockTest";
+import EditMockTest from "../pages/Admin/MockTest/EditMockTest";
+import TestAttempts from "../pages/Admin/MockTest/TestAttempts";
+import StudentTestResults from "../pages/Admin/MockTest/StudentTestResults";
  
 import Landing from "../pages/Home/Home";
 import Login from "../pages/Auth/Login";
@@ -93,6 +101,9 @@ const AppRoutes = () => {
           />
           <Route path="/questions/pyq" element={<PYQBank />} />
           <Route path="/syllabus" element={<StudentSyllabus />} />
+          <Route path="/mock-tests" element={<MockTests />} />
+          <Route path="/mock-tests/:mockTestId/take" element={<ExamInterface />} />
+          <Route path="/mock-tests/:mockTestId/result" element={<TestResult />} />
         </Route>
       </Route>
 
@@ -119,6 +130,11 @@ const AppRoutes = () => {
           <Route path="/admin/students" element={<Students />} />
           <Route path="/admin/analytics" element={<AdminAnalytics />} />
           <Route path="/admin/exams" element={<ExamManagement />} />
+          <Route path="/admin/mock-tests" element={<MockTestManagement />} />
+          <Route path="/admin/mock-tests/create" element={<CreateMockTest />} />
+          <Route path="/admin/mock-tests/edit/:mockTestId" element={<EditMockTest />} />
+          <Route path="/admin/mock-tests/attempts" element={<TestAttempts />} />
+          <Route path="/admin/mock-tests/results" element={<StudentTestResults />} />
           <Route path="/admin/syllabus" element={<AdminSyllabusManagement />} />
         </Route>
       </Route>
