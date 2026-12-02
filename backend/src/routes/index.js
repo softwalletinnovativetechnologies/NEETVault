@@ -11,6 +11,7 @@ import analyticsAdminRoutes from "./analyticsAdmin.routes.js";
 import examRoutes from "./exam.routes.js";
 import studentExamRoutes from "./studentExam.routes.js";
 import syllabusRoutes from "./syllabus.routes.js";
+import mockTestRoutes from "./mockTest.routes.js";
 
 const router = Router();
 
@@ -67,4 +68,5 @@ router.use("/analytics/admin", analyticsAdminRoutes);
 router.use("/exams", examRoutes);
 router.use("/student/exams", studentExamRoutes);
 router.use("/", syllabusRoutes);
+router.use("/mock-tests", mockTestRoutes);
 export default router;

@@ -1,6 +1,6 @@
 import { Router } from "express";
 import verifyJWT from "../middlewares/auth.middleware.js";
-import adminMiddleware from "../middlewares/admin.middleware.js";
+import { adminMiddleware } from "../middlewares/admin.middleware.js";
 import {
   getSubjects,
   getSubjectById,

@@ -54,7 +54,11 @@ const menus = [
         icon: BrainCircuit,
         path: "/questions/practice",
       },
-
+      {
+        title: "Mock Tests",
+        icon: BrainCircuit,
+        path: "/mock-tests",
+      },
       {
         title: "Previous Year Questions",
         icon: FileQuestion,

@@ -119,6 +119,26 @@ const navigation = [
         icon: Settings,
       },
       {
+        label: "Mock Test Management",
+        path: "/admin/mock-tests",
+        icon: ClipboardList,
+      },
+      {
+        label: "Create Mock Test",
+        path: "/admin/mock-tests/create",
+        icon: Sparkles,
+      },
+      {
+        label: "Test Attempts",
+        path: "/admin/mock-tests/attempts",
+        icon: BookCheck,
+      },
+      {
+        label: "Student Test Results",
+        path: "/admin/mock-tests/results",
+        icon: BarChart3,
+      },
+      {
         label: "Syllabus Management",
         path: "/admin/syllabus",
         icon: BookCheck,
