@@ -5,6 +5,7 @@ import ApiError from "../utils/ApiError.js";
 import Question from "../models/Question.model.js";
 
 import QuestionService from "../services/question.service.js";
+import { resolveExamIdAndCode } from "../utils/examResolver.js";
 
 // ==========================================
 // CREATE QUESTION
@@ -114,13 +115,22 @@ export const createQuestion = asyncHandler(async (req, res) => {
   }
 
   // ------------------------------------------
+  // Resolve Exam & Code Safely
+  // ------------------------------------------
+
+  const rawExam = exam || (questionType === "PYQ" ? "NEET" : "NEETVault");
+  const { examId, examCode } = await resolveExamIdAndCode(rawExam);
+
+  // ------------------------------------------
   // Create Question
   // ------------------------------------------
 
   const question = await Question.create({
     questionType,
 
-    exam: questionType === "PYQ" ? exam || "NEET" : "NEETVault",
+    exam: examId,
+
+    examCode: examCode,
 
     examYear: questionType === "PYQ" ? examYear : null,
 
@@ -356,7 +366,21 @@ export const updateQuestion = asyncHandler(async (req, res) => {
 
   if (questionType !== undefined) updateData.questionType = questionType;
 
-  if (exam !== undefined) updateData.exam = exam;
+  if (exam !== undefined || questionType !== undefined) {
+    const targetExam = exam !== undefined ? exam : existingQuestion.exam;
+    const targetType = questionType !== undefined ? questionType : existingQuestion.questionType;
+    const { examId, examCode } = await resolveExamIdAndCode(targetExam);
+
+    console.log("=== DIAGNOSTIC LOG (UPDATE QUESTION) ===");
+    console.log("Incoming exam value:", targetExam);
+    console.log("Resolved Exam _id:", examId);
+    console.log("Resolved exam code:", examCode);
+    console.log("Type of value assigned to exam:", typeof examId, examId?.constructor?.name);
+    console.log("==========================================");
+
+    updateData.exam = examId;
+    updateData.examCode = examCode;
+  }
 
   if (examYear !== undefined)
     updateData.examYear = finalQuestionType === "PYQ" ? Number(examYear) : null;

@@ -7,6 +7,7 @@ import ApiResponse from "../utils/ApiResponse.js";
 import ApiError from "../utils/ApiError.js";
 
 import Question from "../models/Question.model.js";
+import { resolveExamIdAndCode } from "../utils/examResolver.js";
 
 // =====================================================
 // PDF PARSER
@@ -687,16 +688,26 @@ export const importQuestions = asyncHandler(async (req, res) => {
   }
 
   // =================================================
-  // BUILD MONGOOSE DOCUMENTS
+  // BUILD MONGOOSE DOCUMENTS WITH EXAM RESOLUTION
   // =================================================
 
-  const documents = questions.map((question) => ({
-    questionType: question.questionType,
+  const documents = [];
+  for (const question of questions) {
+    const rawExam = question.exam || (question.questionType === "PYQ" ? "NEET" : "NEETVault");
+    const { examId, examCode } = await resolveExamIdAndCode(rawExam);
 
-    exam:
-      question.questionType === "PYQ" ? question.exam || "NEET" : "NEETVault",
+    console.log("=== DIAGNOSTIC LOG (IMPORT QUESTION) ===");
+    console.log("Incoming exam value:", rawExam);
+    console.log("Resolved Exam _id:", examId);
+    console.log("Resolved exam code:", examCode);
+    console.log("Type of value assigned to exam:", typeof examId, examId?.constructor?.name);
+    console.log("==========================================");
 
-    examYear: question.questionType === "PYQ" ? question.year : null,
+    documents.push({
+      questionType: question.questionType,
+      exam: examId,
+      examCode: examCode,
+      examYear: question.questionType === "PYQ" ? question.year : null,
 
     paperCode: question.paperCode || "",
 
@@ -754,7 +765,8 @@ export const importQuestions = asyncHandler(async (req, res) => {
     isActive: true,
 
     createdBy: req.user._id,
-  }));
+    });
+  }
 
   // =================================================
   // INSERT
