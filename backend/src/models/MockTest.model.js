@@ -15,12 +15,32 @@ const mockTestSchema = new mongoose.Schema(
       type: Number,
       required: true,
     },
+    exam: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Exam",
+      required: false,
+      index: true,
+    },
     questions: [
       {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Question",
       },
     ],
+    markingScheme: {
+      correctMarks: {
+        type: Number,
+        default: 4,
+      },
+      negativeMarks: {
+        type: Number,
+        default: 1,
+      },
+      unattemptedMarks: {
+        type: Number,
+        default: 0,
+      },
+    },
     isActive: {
       type: Boolean,
       default: true,

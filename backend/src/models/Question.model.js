@@ -37,8 +37,14 @@ const questionSchema = new mongoose.Schema(
     // ==========================================
 
     exam: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Exam",
+      default: null,
+      index: true,
+    },
+    examCode: {
       type: String,
-      default: "NEET",
+      default: "NEET_UG",
       trim: true,
       index: true,
     },

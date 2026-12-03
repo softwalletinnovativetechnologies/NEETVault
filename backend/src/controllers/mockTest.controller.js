@@ -6,12 +6,14 @@ import TestAttempt from "../models/TestAttempt.model.js";
 import Question from "../models/Question.model.js";
 
 const createMockTest = asyncHandler(async (req, res) => {
-  const { title, description, durationMinutes, questions, isActive } = req.body;
+  const { title, description, durationMinutes, questions, exam, markingScheme, isActive } = req.body;
   const mockTest = await MockTest.create({
     title,
     description,
     durationMinutes,
     questions,
+    exam: exam || null,
+    markingScheme: markingScheme || { correctMarks: 4, negativeMarks: 1, unattemptedMarks: 0 },
     isActive: isActive !== undefined ? isActive : true,
     createdBy: req.user._id,
   });
@@ -19,7 +21,12 @@ const createMockTest = asyncHandler(async (req, res) => {
 });
 
 const getAllMockTests = asyncHandler(async (req, res) => {
-  const mockTests = await MockTest.find(req.user.role === "admin" ? {} : { isActive: true });
+  const { examId } = req.query;
+  const filter = req.user.role === "admin" ? {} : { isActive: true };
+  if (examId && mongoose.Types.ObjectId.isValid(examId)) {
+    filter.exam = examId;
+  }
+  const mockTests = await MockTest.find(filter).populate("exam", "name code");
   return res.status(200).json(new ApiResponse(200, "Mock tests retrieved", mockTests));
 });
 
@@ -137,17 +144,33 @@ const submitTest = asyncHandler(async (req, res) => {
   let incorrectAnswers = 0;
   let unattemptedQuestions = 0;
 
+  const markingScheme = mockTest?.markingScheme || {
+    correctMarks: 4,
+    negativeMarks: 1,
+    unattemptedMarks: 0,
+  };
+
   if (answers && Array.isArray(answers)) {
     answers.forEach((ans) => {
       const question = mockTest?.questions?.find((q) => q._id.toString() === ans.question);
       if (!question) return;
-      if (!ans.selectedOption) {
+
+      const qCorrectMarks = question.marks !== undefined ? question.marks : markingScheme.correctMarks;
+      const qNegativeMarks = question.negativeMarks !== undefined ? question.negativeMarks : markingScheme.negativeMarks;
+
+      // Handle multi-correct or integer/numerical or single correct
+      const isCorrect = Array.isArray(question.correctAnswer) && Array.isArray(ans.selectedOption)
+        ? JSON.stringify(question.correctAnswer.sort()) === JSON.stringify(ans.selectedOption.sort())
+        : ans.selectedOption === question.correctAnswer;
+
+      if (!ans.selectedOption || (Array.isArray(ans.selectedOption) && ans.selectedOption.length === 0)) {
         unattemptedQuestions++;
-      } else if (ans.selectedOption === question.correctAnswer) {
-        score += 4;
+        score += (markingScheme.unattemptedMarks || 0);
+      } else if (isCorrect) {
+        score += qCorrectMarks;
         correctAnswers++;
       } else {
-        score -= 1;
+        score -= qNegativeMarks;
         incorrectAnswers++;
       }
     });
@@ -196,10 +219,10 @@ const getTestResult = asyncHandler(async (req, res) => {
 
 const updateMockTest = asyncHandler(async (req, res) => {
   const { mockTestId } = req.params;
-  const { title, description, durationMinutes, questions, isActive } = req.body;
+  const { title, description, durationMinutes, questions, exam, markingScheme, isActive } = req.body;
   const mockTest = await MockTest.findByIdAndUpdate(
     mockTestId,
-    { title, description, durationMinutes, questions, isActive },
+    { title, description, durationMinutes, questions, exam, markingScheme, isActive },
     { new: true }
   );
   if (!mockTest) {
