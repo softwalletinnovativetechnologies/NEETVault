@@ -93,6 +93,7 @@ class QuestionService {
     chapter,
     limit = 600,
     skip = 0,
+    user,
   }) {
     const allowedSubjects = ["Biology", "Physics", "Chemistry"];
 
@@ -144,6 +145,7 @@ class QuestionService {
       subject,
       limit: safeLimit,
       skip: safeSkip,
+      user,
     });
 
     // ----------------------------------------
@@ -151,7 +153,7 @@ class QuestionService {
     // ----------------------------------------
 
     const totalQuestions =
-      await QuestionRepository.countPracticeQuestions(subject);
+      await QuestionRepository.countPracticeQuestions(subject, user);
 
     // ----------------------------------------
     // RETURN

@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
+import { useAuth } from "../../../../contexts/AuthContext";
+import { EXAM_CONFIG } from "../../../../config/examConfig";
+
 import {
   ArrowLeft,
   ArrowRight,
@@ -40,25 +43,6 @@ const DEFAULT_PACK_PRICE = 49;
 // SUBJECT CONFIG
 // ======================================================
 
-const SUBJECT_CONFIG = {
-  Biology: {
-    subtitle: "Botany + Zoology",
-    description:
-      "Practice Biology questions from all chapters in one continuous NEET preparation session.",
-  },
-
-  Physics: {
-    subtitle: "Concepts + Numericals",
-    description:
-      "Strengthen your Physics concepts and solve questions from all chapters.",
-  },
-
-  Chemistry: {
-    subtitle: "Physical + Organic + Inorganic",
-    description:
-      "Practice Physical, Organic and Inorganic Chemistry questions together.",
-  },
-};
 
 // ======================================================
 // RAZORPAY SCRIPT LOADER
@@ -101,12 +85,19 @@ const loadRazorpayScript = () => {
 
 const SubjectPractice = () => {
   const { subject } = useParams();
-
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const activeExamCode = user?.activeExam?.code || "NEET_UG";
+  const config = EXAM_CONFIG[activeExamCode] || EXAM_CONFIG.NEET_UG;
 
   const decodedSubject = decodeURIComponent(subject || "").trim();
 
-  const config = SUBJECT_CONFIG[decodedSubject] || SUBJECT_CONFIG.Biology;
+  // Normalize subject to match backend expectations (e.g., "BIOLOGY" -> "Biology")
+  const normalizedSubject =
+    decodedSubject.charAt(0).toUpperCase() +
+    decodedSubject.slice(1).toLowerCase();
+
+  const subjectConfig = config.subjects.find(s => s.name.toLowerCase() === normalizedSubject.toLowerCase()) || config.subjects[0];
 
   // ======================================================
   // STATE
@@ -155,7 +146,7 @@ const SubjectPractice = () => {
       // ==================================================
 
       const questionResponse = await questionService.getPracticeQuestions({
-        subject: decodedSubject,
+        subject: normalizedSubject,
 
         // Request maximum available.
         // Backend should return questions allowed by access.
@@ -228,9 +219,9 @@ const SubjectPractice = () => {
     return attempts.filter((attempt) => {
       const attemptSubject = attempt?.subject || attempt?.question?.subject;
 
-      return attemptSubject === decodedSubject;
+      return attemptSubject === normalizedSubject;
     });
-  }, [attempts, decodedSubject]);
+  }, [attempts, normalizedSubject]);
 
   // ======================================================
   // SOLVED QUESTION IDS
@@ -437,7 +428,7 @@ const SubjectPractice = () => {
       // ==================================================
 
       const orderResponse = await questionService.createPracticePaymentOrder({
-        subject: decodedSubject,
+        subject: normalizedSubject,
 
         packNumber: nextPackNumber,
       });
@@ -658,7 +649,7 @@ const SubjectPractice = () => {
         </button>
 
         <span className="text-xs font-bold text-slate-400">
-          Practice / {decodedSubject}
+          Practice / {normalizedSubject}
         </span>
       </div>
 
@@ -719,7 +710,7 @@ const SubjectPractice = () => {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-emerald-300">
                 <Brain size={15} />
-                NEET Practice Arena
+                {config.name} Practice Arena
               </div>
 
               <h1 className="mt-5 text-3xl font-black tracking-tight md:text-5xl">
@@ -727,18 +718,18 @@ const SubjectPractice = () => {
               </h1>
 
               <p className="mt-3 text-sm font-semibold text-emerald-300 md:text-base">
-                {config.subtitle}
+                {subjectConfig.subtitle}
               </p>
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300">
-                {config.description}
+                {subjectConfig.description}
               </p>
 
               <div className="mt-5 flex flex-wrap gap-2">
                 <InfoPill text="All Chapters" />
                 <InfoPill text="Mixed Practice" />
                 <InfoPill text="Progress Tracking" />
-                <InfoPill text="25 Free Questions" />
+                <InfoPill text={`${FREE_QUESTIONS} Free Questions`} />
               </div>
             </div>
 
@@ -906,7 +897,7 @@ const SubjectPractice = () => {
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-lg font-black text-slate-900">
-                      Unlock more {decodedSubject} questions
+                      Unlock more {normalizedSubject} questions
                     </h3>
 
                     <span className="rounded-full bg-amber-100 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-amber-700">
@@ -989,7 +980,7 @@ const SubjectPractice = () => {
 
             <h2 className="mt-5 text-2xl font-black md:text-3xl">
               {solvedCount === 0
-                ? `Start ${decodedSubject} Practice`
+                ? `Start ${normalizedSubject} Practice`
                 : remainingCount > 0
                   ? "Continue Your Practice"
                   : "Review Your Questions"}
@@ -1056,7 +1047,7 @@ const SubjectPractice = () => {
               <h3 className="font-black text-slate-900">Practice Summary</h3>
 
               <p className="text-xs text-slate-400">
-                {decodedSubject} progress
+                {normalizedSubject} progress
               </p>
             </div>
           </div>
@@ -1113,7 +1104,7 @@ const SubjectPractice = () => {
 
             <p className="mt-2 text-sm leading-6 text-slate-500">
               You don't need to purchase or open chapters separately. Your{" "}
-              {decodedSubject} practice session contains questions from
+              {normalizedSubject} practice session contains questions from
               different chapters. Every question should display its chapter
               inside the solver.
             </p>
@@ -1127,7 +1118,7 @@ const SubjectPractice = () => {
 
       {showUnlockModal && (
         <UnlockModal
-          subject={decodedSubject}
+          subject={normalizedSubject}
           packNumber={nextPackNumber}
           price={DEFAULT_PACK_PRICE}
           questions={DEFAULT_PACK_QUESTIONS}

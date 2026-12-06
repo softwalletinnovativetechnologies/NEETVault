@@ -16,104 +16,84 @@ import { NavLink, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../../contexts/AuthContext";
 
-const menus = [
-  // ==========================================
-  // OVERVIEW
-  // ==========================================
-  {
+const getMenus = (activeExamCode) => {
+  const isUPSC = activeExamCode === "UPSC_CSE";
+
+  const overview = {
     section: "OVERVIEW",
-
     items: [
-      {
-        title: "Dashboard",
-        icon: LayoutDashboard,
-        path: "/dashboard",
-      },
-      {
-        title: "Switch Exam",
-        icon: BookOpenText,
-        path: "/select-exam",
-      },
+      { title: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+      { title: "Switch Exam", icon: BookOpenText, path: "/select-exam" },
     ],
-  },
+  };
 
-  // ==========================================
-  // PREPARATION
-  // ==========================================
-  {
+  const upscPrelims = isUPSC ? {
+    section: "UPSC PRELIMS",
+    items: [
+      { title: "GS Paper I", icon: BookOpenText, path: "/upsc/prelims/gs1" },
+      { title: "CSAT Paper II", icon: BookOpenText, path: "/upsc/prelims/csat" },
+      { title: "Prelims Practice", icon: BrainCircuit, path: "/upsc/prelims/practice" },
+      { title: "Prelims Mock Tests", icon: BrainCircuit, path: "/upsc/prelims/mock-tests" },
+      { title: "Previous Year Questions", icon: FileQuestion, path: "/upsc/prelims/pyq" },
+    ],
+  } : null;
+
+  const upscMains = isUPSC ? {
+    section: "UPSC MAINS",
+    items: [
+      { title: "Essay Writing", icon: BookOpenText, path: "/upsc/mains/essay" },
+      { title: "General Studies I", icon: BookOpenText, path: "/upsc/mains/gs1" },
+      { title: "General Studies II", icon: BookOpenText, path: "/upsc/mains/gs2" },
+      { title: "General Studies III", icon: BookOpenText, path: "/upsc/mains/gs3" },
+      { title: "General Studies IV", icon: BookOpenText, path: "/upsc/mains/gs4" },
+      { title: "Optional Subjects", icon: BookOpenText, path: "/upsc/mains/optional" },
+      { title: "Answer Writing", icon: CheckSquare, path: "/upsc/mains/answer-writing" },
+      { title: "My Evaluations", icon: ChartNoAxesCombined, path: "/upsc/mains/evaluations" },
+    ],
+  } : null;
+
+  const preparation = {
     section: "PREPARATION",
+    items: isUPSC
+      ? [
+          { title: "Syllabus Tracker", icon: CheckSquare, path: "/syllabus" },
+          { title: "Current Affairs", icon: BookOpenText, path: "/current-affairs" },
+          { title: "Bookmarks", icon: Bookmark, path: "/questions/bookmarks" },
+        ]
+      : [
+          { title: "Syllabus Tracker", icon: CheckSquare, path: "/syllabus" },
+          { title: "Practice", icon: BrainCircuit, path: "/questions/practice" },
+          { title: "Mock Tests", icon: BrainCircuit, path: "/mock-tests" },
+          { title: "Previous Year Questions", icon: FileQuestion, path: "/questions/pyq" },
+          { title: "Bookmarks", icon: Bookmark, path: "/questions/bookmarks" },
+        ],
+  };
 
-    items: [
-      {
-        title: "Syllabus Tracker",
-        icon: CheckSquare,
-        path: "/syllabus",
-      },
-      {
-        title: "Practice",
-        icon: BrainCircuit,
-        path: "/questions/practice",
-      },
-      {
-        title: "Mock Tests",
-        icon: BrainCircuit,
-        path: "/mock-tests",
-      },
-      {
-        title: "Previous Year Questions",
-        icon: FileQuestion,
-        path: "/questions/pyq",
-      },
-
-      {
-        title: "Bookmarks",
-        icon: Bookmark,
-        path: "/questions/bookmarks",
-      },
-    ],
-  },
-
-  // ==========================================
-  // PROGRESS
-  // ==========================================
-  {
+  const progress = {
     section: "PROGRESS",
-
     items: [
-      {
-        title: "My Progress",
-        icon: ChartNoAxesCombined,
-        path: "/progress",
-      },
-
-      {
-        title: "Analytics",
-        icon: BarChart3,
-        path: "/analytics",
-      },
+      { title: "My Progress", icon: ChartNoAxesCombined, path: "/progress" },
+      { title: "Analytics", icon: BarChart3, path: "/analytics" },
     ],
-  },
+  };
 
-  // ==========================================
-  // ACCOUNT
-  // ==========================================
-  {
+  const account = {
     section: "ACCOUNT",
+    items: [{ title: "Profile", icon: UserRound, path: "/profile" }],
+  };
 
-    items: [
-      {
-        title: "Profile",
-        icon: UserRound,
-        path: "/profile",
-      },
-    ],
-  },
-];
+  const menus = [overview];
+  if (upscPrelims) menus.push(upscPrelims);
+  if (upscMains) menus.push(upscMains);
+  menus.push(preparation, progress, account);
+  return menus;
+};
 
 const Sidebar = () => {
   const { user, logout } = useAuth();
-
   const navigate = useNavigate();
+  const activeExamCode = user?.activeExam?.code;
+  const menus = getMenus(activeExamCode);
 
   // ==========================================
   // LOGOUT
@@ -177,7 +157,7 @@ const Sidebar = () => {
               </p>
 
               <p className="mt-0.5 truncate text-xs text-slate-400">
-                NEET Preparation
+                {activeExamCode === "UPSC_CSE" ? "UPSC CSE Preparation" : (activeExamCode || "NEET Preparation")}
               </p>
             </div>
 

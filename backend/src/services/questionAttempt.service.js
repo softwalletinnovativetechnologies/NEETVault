@@ -79,7 +79,7 @@ class QuestionAttemptService {
           attemptExamId = studentProfile.activeExam._id;
           attemptExamCode = studentProfile.activeExam.code || "";
         } else {
-          const defaultExam = await Exam.findOne({ code: "NEET_UG" }).session(session) || await Exam.findOne({ code: "NEETVault" }).session(session) || await Exam.findOne().session(session);
+          const defaultExam = await Exam.findOne().session(session);
           if (defaultExam) {
             attemptExamId = defaultExam._id;
             attemptExamCode = defaultExam.code || "";

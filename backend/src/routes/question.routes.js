@@ -100,6 +100,9 @@ router.get("/practice/chapters", verifyJWT, getPracticeChapters);
 // Practice questions
 router.get("/practice", verifyJWT, getPracticeQuestions);
 
+// UPSC Prelims Practice
+router.get("/upsc/prelims/practice", verifyJWT, getPracticeQuestions);
+
 // ==========================================
 // GENERAL QUESTIONS
 // ==========================================

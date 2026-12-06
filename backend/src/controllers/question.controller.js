@@ -32,6 +32,16 @@ export const createQuestion = asyncHandler(async (req, res) => {
   } = req.body;
 
   // ------------------------------------------
+  // Resolve Exam & Code Safely
+  // ------------------------------------------
+
+  const rawExam = exam || (questionType === "PYQ" ? "NEET" : "NEETVault");
+  const { examId, examCode } = await resolveExamIdAndCode(rawExam);
+
+  const isUPSC = examCode === "UPSC_CSE";
+  const isMains = isUPSC && paperCode && paperCode.includes("MAINS");
+
+  // ------------------------------------------
   // Required fields
   // ------------------------------------------
 
@@ -40,12 +50,11 @@ export const createQuestion = asyncHandler(async (req, res) => {
     !subject ||
     !chapter ||
     !questionText ||
-    !options ||
-    !correctAnswer
+    (!isMains && (!options || !correctAnswer))
   ) {
     throw new ApiError(
       400,
-      "Question type, subject, chapter, question, options and correct answer are required.",
+      "Question type, subject, chapter, question, and (for non-Mains) options and correct answer are required.",
     );
   }
 
@@ -61,22 +70,29 @@ export const createQuestion = asyncHandler(async (req, res) => {
   // Validate options
   // ------------------------------------------
 
-  if (!Array.isArray(options) || options.length !== 4) {
-    throw new ApiError(400, "Exactly 4 options are required.");
-  }
+  if (!isMains) {
+    if (!Array.isArray(options) || options.length !== 4) {
+      throw new ApiError(400, "Exactly 4 options are required.");
+    }
 
-  // ------------------------------------------
-  // Validate option labels
-  // ------------------------------------------
+    // ------------------------------------------
+    // Validate option labels
+    // ------------------------------------------
 
-  const validLabels = ["A", "B", "C", "D"];
+    const validLabels = ["A", "B", "C", "D"];
 
-  const labels = options.map((option) => option.label);
+    const labels = options.map((option) => option.label);
 
-  const validOptions = validLabels.every((label) => labels.includes(label));
+    const validOptions = validLabels.every((label) => labels.includes(label));
 
-  if (!validOptions) {
-    throw new ApiError(400, "Options must contain A, B, C and D.");
+    if (!validOptions) {
+      throw new ApiError(400, "Options must contain A, B, C and D.");
+    }
+    const hasEmptyOption = options.some((option) => !option?.text?.trim());
+
+    if (hasEmptyOption) {
+      throw new ApiError(400, "All four option texts are required.");
+    }
   }
 
   // ------------------------------------------
@@ -114,12 +130,6 @@ export const createQuestion = asyncHandler(async (req, res) => {
     practiceFreeStatus = Boolean(isFreePractice);
   }
 
-  // ------------------------------------------
-  // Resolve Exam & Code Safely
-  // ------------------------------------------
-
-  const rawExam = exam || (questionType === "PYQ" ? "NEET" : "NEETVault");
-  const { examId, examCode } = await resolveExamIdAndCode(rawExam);
 
   // ------------------------------------------
   // Create Question
@@ -152,9 +162,9 @@ export const createQuestion = asyncHandler(async (req, res) => {
 
     questionText,
 
-    options,
+    options: isMains ? [] : options,
 
-    correctAnswer,
+    correctAnswer: isMains ? "" : correctAnswer,
 
     explanation: explanation || "",
 
@@ -169,6 +179,7 @@ export const createQuestion = asyncHandler(async (req, res) => {
     source: questionType === "PYQ" ? "NEET" : "NEETVault",
 
     isActive: true,
+    isPublished: false,
 
     createdBy: req.user._id,
   });
@@ -183,7 +194,7 @@ export const createQuestion = asyncHandler(async (req, res) => {
 // ==========================================
 
 export const getQuestions = asyncHandler(async (req, res) => {
-  const { questionType, subject, chapter, examYear, difficulty, isActive } =
+  const { questionType, subject, chapter, examYear, difficulty, isActive, exam, examCode } =
     req.query;
 
   const filter = {};
@@ -212,11 +223,52 @@ export const getQuestions = asyncHandler(async (req, res) => {
     filter.isActive = isActive === "true";
   }
 
-  const questions = await Question.find(filter)
+  // Enforce strict exam filtering if exam or examCode query param is provided
+  if (exam) {
+    if (mongoose.Types.ObjectId.isValid(exam)) {
+      filter.exam = exam;
+    }
+  }
+
+  if (examCode) {
+    filter.examCode = examCode;
+  }
+
+  // Exclude dummy questions
+  const dummyTexts = ["ssss", "asasas", "ssdss", "q8", "q9", "q10"];
+  const dummyRegex = /^q\d+$/i;
+
+  // Students can only see published questions
+  if (req.user && req.user.role !== "admin") {
+    filter.isPublished = true;
+    filter.isActive = true;
+    if (req.user.activeExam && !filter.exam) {
+      filter.exam = req.user.activeExam;
+    }
+  }
+
+  // Fetch raw questions to deduplicate by normalized text
+  const rawQuestions = await Question.find(filter)
     .sort({
       createdAt: -1,
     })
-    .populate("createdBy", "fullName email role");
+    .populate("createdBy", "fullName email role")
+    .lean();
+
+  const seenTexts = new Set();
+  const questions = [];
+
+  for (const q of rawQuestions) {
+    const textLower = (q.questionText || "").trim().toLowerCase().replace(/\s+/g, " ");
+    if (dummyTexts.includes(textLower) || dummyRegex.test(textLower)) {
+      continue;
+    }
+    if (seenTexts.has(textLower)) {
+      continue; // Duplicate question text removal
+    }
+    seenTexts.add(textLower);
+    questions.push(q);
+  }
 
   return res
     .status(200)
@@ -318,11 +370,6 @@ export const updateQuestion = asyncHandler(async (req, res) => {
       throw new ApiError(400, "Options must contain A, B, C and D.");
     }
 
-    const hasEmptyOption = options.some((option) => !option?.text?.trim());
-
-    if (hasEmptyOption) {
-      throw new ApiError(400, "All four option texts are required.");
-    }
   }
 
   // ==========================================
@@ -519,6 +566,17 @@ export const getPYQs = asyncHandler(async (req, res) => {
   const filter = {
     questionType: "PYQ",
   };
+
+  // Students can only see published questions
+  if (req.user.role !== "admin") {
+    filter.isPublished = true;
+    filter.isActive = true;
+  }
+
+  // Ensure exam isolation for students
+  if (req.user.role !== "admin" && req.user.activeExam) {
+    filter.exam = req.user.activeExam;
+  }
 
   // ==========================================
   // SUBJECT
@@ -823,6 +881,7 @@ export const getPracticeQuestions = asyncHandler(async (req, res) => {
     subject,
     chapter,
     limit,
+    user: req.user,
   });
 
   return res
