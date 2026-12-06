@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { getExams, enrollInExam, getEnrolledExams, setActiveExam } from "../../../services/examService";
 import { useNavigate } from "react-router-dom";
 import { RefreshCw, CheckCircle2, BookOpen } from "lucide-react";
+import { useAuth } from "../../../contexts/AuthContext";
 
 const ExamSelection = () => {
   const [exams, setExams] = useState([]);
@@ -25,6 +26,8 @@ const ExamSelection = () => {
     fetchData();
   }, []);
 
+  const { updateActiveExam } = useAuth();
+
   const handleAction = async (exam) => {
     const isEnrolled = enrolledExams.includes(exam._id);
     try {
@@ -34,6 +37,7 @@ const ExamSelection = () => {
         alert(`Successfully enrolled in ${exam.name}`);
       }
       await setActiveExam(exam._id);
+      updateActiveExam(exam);
       navigate("/dashboard");
     } catch (err) {
       alert(err.response?.data?.message || "Action failed");

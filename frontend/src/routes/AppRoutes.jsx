@@ -1,5 +1,9 @@
 import { Routes, Route } from "react-router-dom";
 
+import UPSCPage from "../pages/Student/UPSC/UPSCPage";
+import CurrentAffairsPage from "../pages/Student/CurrentAffairs/CurrentAffairsPage";
+import MyEvaluations from "../pages/Student/UPSC/MyEvaluations";
+import UPSCPrelimsPractice from "../pages/Student/UPSC/UPSCPrelimsPractice";
 import MockTests from "../pages/Student/MockTest/MockTests";
 import TestResult from "../pages/Student/Questions/Practice/TestResult";
 import ExamInterface from "../pages/Student/Questions/Practice/ExamInterface";
@@ -100,8 +104,23 @@ const AppRoutes = () => {
             element={<ChapterPractice />}
           />
           <Route path="/questions/pyq" element={<PYQBank />} />
+          <Route path="/upsc/prelims/pyq" element={<PYQBank />} />
+          <Route path="/upsc/prelims/gs1" element={<UPSCPage title="GS Paper I" paperCode="PRELIMS_GS1" />} />
+          <Route path="/upsc/prelims/csat" element={<UPSCPage title="CSAT Paper II" paperCode="PRELIMS_CSAT" />} />
+          <Route path="/upsc/prelims/practice" element={<UPSCPrelimsPractice />} />
+          <Route path="/upsc/mains/essay" element={<UPSCPage title="Essay Writing" paperCode="MAINS_ESSAY" />} />
+          <Route path="/upsc/mains/gs1" element={<UPSCPage title="General Studies I" paperCode="MAINS_GS1" />} />
+          <Route path="/upsc/mains/gs2" element={<UPSCPage title="General Studies II" paperCode="MAINS_GS2" />} />
+          <Route path="/upsc/mains/gs3" element={<UPSCPage title="General Studies III" paperCode="MAINS_GS3" />} />
+          <Route path="/upsc/mains/gs4" element={<UPSCPage title="General Studies IV" paperCode="MAINS_GS4" />} />
+          <Route path="/upsc/mains/optional" element={<UPSCPage title="Optional Subjects" paperCode="OPTIONAL" />} />
+          <Route path="/upsc/mains/answer-writing" element={<UPSCPage title="Answer Writing" paperCode="ANSWER_WRITING" />} />
+          <Route path="/upsc/mains/evaluations" element={<MyEvaluations />} />
+          <Route path="/upsc/current-affairs" element={<CurrentAffairsPage />} />
+          <Route path="/current-affairs" element={<CurrentAffairsPage />} />
           <Route path="/syllabus" element={<StudentSyllabus />} />
           <Route path="/mock-tests" element={<MockTests />} />
+          <Route path="/upsc/prelims/mock-tests" element={<MockTests />} />
           <Route path="/mock-tests/:mockTestId/take" element={<ExamInterface />} />
           <Route path="/mock-tests/:mockTestId/result" element={<TestResult />} />
         </Route>

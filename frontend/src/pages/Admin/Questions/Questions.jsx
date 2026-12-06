@@ -57,7 +57,15 @@ const Questions = () => {
       }
 
       if (status !== "ALL") {
-        params.isActive = status === "ACTIVE";
+        if (status === "ACTIVE") {
+          params.isActive = true;
+        } else if (status === "INACTIVE") {
+          params.isActive = false;
+        } else if (status === "PUBLISHED") {
+          params.isPublished = true;
+        } else if (status === "UNPUBLISHED") {
+          params.isPublished = false;
+        }
       }
 
       if (difficulty !== "ALL") {
@@ -420,6 +428,8 @@ const Questions = () => {
                 ["ALL", "All Status"],
                 ["ACTIVE", "Active"],
                 ["INACTIVE", "Inactive"],
+                ["PUBLISHED", "Published"],
+                ["UNPUBLISHED", "Unpublished"],
               ]}
             />
 

@@ -72,7 +72,6 @@ const questionSchema = new mongoose.Schema(
 
     subject: {
       type: String,
-      enum: ["Biology", "Physics", "Chemistry"],
       required: true,
       index: true,
     },
@@ -106,21 +105,28 @@ const questionSchema = new mongoose.Schema(
 
     options: {
       type: [optionSchema],
-      required: true,
+      required: function() {
+        return this.examCode !== 'UPSC_CSE' || (this.paperCode && this.paperCode.includes('PRELIMS'));
+      },
 
       validate: {
         validator: function (options) {
-          return options.length === 4;
+          if (this.examCode === 'UPSC_CSE' && this.paperCode && this.paperCode.includes('MAINS')) {
+            return true;
+          }
+          return options && options.length === 4;
         },
 
-        message: "A question must have exactly 4 options.",
+        message: "A question must have exactly 4 options for Prelims exams.",
       },
     },
 
     correctAnswer: {
       type: String,
       enum: ["A", "B", "C", "D"],
-      required: true,
+      required: function() {
+        return this.examCode !== 'UPSC_CSE' || (this.paperCode && this.paperCode.includes('PRELIMS'));
+      },
     },
 
     explanation: {
@@ -240,6 +246,12 @@ const questionSchema = new mongoose.Schema(
     isActive: {
       type: Boolean,
       default: true,
+      index: true,
+    },
+
+    isPublished: {
+      type: Boolean,
+      default: false,
       index: true,
     },
 

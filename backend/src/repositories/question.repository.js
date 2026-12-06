@@ -81,12 +81,23 @@ class QuestionRepository {
     limit = 600,
     skip = 0,
     excludeIds = [],
+    user,
   }) {
     const filter = {
       questionType: "PRACTICE",
       subject,
       isActive: true,
     };
+
+    // Students can only see published questions
+    if (user && user.role !== "admin") {
+      filter.isPublished = true;
+    }
+
+    // Ensure exam isolation for students
+    if (user && user.role !== "admin" && user.activeExam) {
+      filter.exam = user.activeExam;
+    }
 
     // ------------------------------------------
     // Exclude already solved questions if needed
@@ -118,12 +129,24 @@ class QuestionRepository {
   // exist for the selected subject.
   // ==========================================
 
-  async countPracticeQuestions(subject) {
-    return Question.countDocuments({
+  async countPracticeQuestions(subject, user = null) {
+    const filter = {
       questionType: "PRACTICE",
       subject,
       isActive: true,
-    });
+    };
+
+    // Students can only see published questions
+    if (user && user.role !== "admin") {
+      filter.isPublished = true;
+    }
+
+    // Ensure exam isolation for students
+    if (user && user.role !== "admin" && user.activeExam) {
+      filter.exam = user.activeExam;
+    }
+
+    return Question.countDocuments(filter);
   }
 
   // ==========================================

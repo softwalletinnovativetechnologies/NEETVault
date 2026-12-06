@@ -28,6 +28,12 @@ export const AuthProvider = ({ children }) => {
     setUser(userData);
   };
 
+  const updateActiveExam = (examData) => {
+    const updatedUser = { ...user, activeExam: examData };
+    localStorage.setItem("user", JSON.stringify(updatedUser));
+    setUser(updatedUser);
+  };
+
   const logout = () => {
     localStorage.removeItem("accessToken");
     localStorage.removeItem("user");
@@ -44,6 +50,7 @@ export const AuthProvider = ({ children }) => {
         loading,
         login,
         logout,
+        updateActiveExam,
         isAuthenticated: Boolean(token),
       }}
     >

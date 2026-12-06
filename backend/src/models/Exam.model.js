@@ -1,5 +1,11 @@
 import mongoose from "mongoose";
 
+const paperSchema = new mongoose.Schema({
+  code: { type: String, required: true, uppercase: true, trim: true },
+  name: { type: String, required: true, trim: true },
+  type: { type: String, enum: ["PRELIMS", "MAINS"], required: true }
+}, { _id: false });
+
 const examSchema = new mongoose.Schema(
   {
     name: {
@@ -32,6 +38,7 @@ const examSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    papers: [paperSchema]
   },
   {
     timestamps: true,
