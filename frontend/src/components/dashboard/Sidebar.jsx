@@ -52,20 +52,27 @@ const getMenus = (activeExamCode) => {
     ],
   } : null;
 
+  const studyPlannerMenu = {
+    section: "STUDY PLANNER & NOTES",
+    items: [
+      { title: "Study Planner", icon: CheckSquare, path: "/study-planner" },
+      { title: "Study Notes", icon: BookOpenText, path: "/study-planner/notes" },
+      { title: "Bookmarks", icon: Bookmark, path: "/questions/bookmarks" },
+    ],
+  };
+
   const preparation = {
     section: "PREPARATION",
     items: isUPSC
       ? [
           { title: "Syllabus Tracker", icon: CheckSquare, path: "/syllabus" },
           { title: "Current Affairs", icon: BookOpenText, path: "/current-affairs" },
-          { title: "Bookmarks", icon: Bookmark, path: "/questions/bookmarks" },
         ]
       : [
           { title: "Syllabus Tracker", icon: CheckSquare, path: "/syllabus" },
           { title: "Practice", icon: BrainCircuit, path: "/questions/practice" },
           { title: "Mock Tests", icon: BrainCircuit, path: "/mock-tests" },
           { title: "Previous Year Questions", icon: FileQuestion, path: "/questions/pyq" },
-          { title: "Bookmarks", icon: Bookmark, path: "/questions/bookmarks" },
         ],
   };
 
@@ -86,7 +93,9 @@ const getMenus = (activeExamCode) => {
   if (upscPrelims) menus.push(upscPrelims);
   if (upscMains) menus.push(upscMains);
   menus.push(preparation, progress, account);
+  menus.push(studyPlannerMenu);
   return menus;
+  menus.push(preparation, progress, account);
 };
 
 const Sidebar = () => {

@@ -31,7 +31,7 @@ class QuestionService {
   // ==========================================
 
   async getSubjectQuestions(subject) {
-    const allowedSubjects = ["Biology", "Physics", "Chemistry"];
+    const allowedSubjects = ["Biology", "Physics", "Chemistry", "Mathematics"];
 
     if (!allowedSubjects.includes(subject)) {
       throw new ApiError(400, "Invalid subject.");
@@ -63,7 +63,7 @@ class QuestionService {
   // ==========================================
 
   async getPracticeChapters(subject) {
-    const allowedSubjects = ["Biology", "Physics", "Chemistry"];
+    const allowedSubjects = ["Biology", "Physics", "Chemistry", "Mathematics"];
 
     if (!allowedSubjects.includes(subject)) {
       throw new ApiError(400, "Invalid subject.");
@@ -95,7 +95,7 @@ class QuestionService {
     skip = 0,
     user,
   }) {
-    const allowedSubjects = ["Biology", "Physics", "Chemistry"];
+    const allowedSubjects = ["Biology", "Physics", "Chemistry", "Mathematics"];
 
     // ----------------------------------------
     // Validate subject
@@ -194,7 +194,7 @@ class QuestionService {
   // ==========================================
 
   async getPracticeQuestionStats(subject) {
-    const allowedSubjects = ["Biology", "Physics", "Chemistry"];
+    const allowedSubjects = ["Biology", "Physics", "Chemistry", "Mathematics"];
 
     if (!allowedSubjects.includes(subject)) {
       throw new ApiError(400, "Invalid subject.");

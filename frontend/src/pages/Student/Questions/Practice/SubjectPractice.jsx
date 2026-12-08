@@ -701,10 +701,27 @@ const SubjectPractice = () => {
       )}
 
       {/* ==================================================
+          EMPTY STATE
+      ================================================== */}
+
+      {questions.length === 0 && !loading && (
+        <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-slate-400">
+            <Brain size={32} />
+          </div>
+          <h3 className="mt-4 text-lg font-black text-slate-900">No verified questions available</h3>
+          <p className="mt-2 text-sm text-slate-500">
+            We are currently updating our question bank with authentic NEET PYQs. Please check back soon.
+          </p>
+        </div>
+      )}
+
+      {/* ==================================================
           HERO
       ================================================== */}
 
-      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-7 text-white shadow-xl md:p-10">
+      {questions.length > 0 && (
+        <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-7 text-white shadow-xl md:p-10">
         <div className="relative z-10">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
@@ -776,51 +793,50 @@ const SubjectPractice = () => {
 
         <div className="pointer-events-none absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
       </section>
+    )}
 
       {/* ==================================================
           STATS
       ================================================== */}
 
-      <section className="grid gap-4 md:grid-cols-4">
-        <StatCard
-          icon={<BookOpen size={21} />}
-          label="Available"
-          value={availableNow}
-          subtext="Questions loaded"
-          iconClass="bg-emerald-50 text-emerald-600"
-        />
+      {questions.length > 0 && (
+        <div className="space-y-4">
+          <section className="grid gap-4 md:grid-cols-4">
+            <StatCard
+              icon={<BookOpen size={21} />}
+              label="Available"
+              value={availableNow}
+              subtext="Questions loaded"
+              iconClass="bg-emerald-50 text-emerald-600"
+            />
 
-        <StatCard
-          icon={<Unlock size={21} />}
-          label="Unlocked"
-          value={unlockedQuestions}
-          subtext="Questions accessible"
-          iconClass="bg-blue-50 text-blue-600"
-        />
+            <StatCard
+              icon={<Unlock size={21} />}
+              label="Unlocked"
+              value={unlockedQuestions}
+              subtext="Questions accessible"
+              iconClass="bg-blue-50 text-blue-600"
+            />
 
-        <StatCard
-          icon={<CheckCircle2 size={21} />}
-          label="Solved"
-          value={solvedCount}
-          subtext="Questions completed"
-          iconClass="bg-purple-50 text-purple-600"
-        />
+            <StatCard
+              icon={<CheckCircle2 size={21} />}
+              label="Solved"
+              value={solvedCount}
+              subtext="Questions completed"
+              iconClass="bg-purple-50 text-purple-600"
+            />
 
-        <StatCard
-          icon={<Clock3 size={21} />}
-          label="Estimated Time"
-          value={`${estimatedMinutes}m`}
-          subtext="Average solving pace"
-          iconClass="bg-amber-50 text-amber-600"
-        />
-      </section>
+            <StatCard
+              icon={<Clock3 size={21} />}
+              label="Estimated Time"
+              value={`${estimatedMinutes}m`}
+              subtext="Average solving pace"
+              iconClass="bg-amber-50 text-amber-600"
+            />
+          </section>
 
-      {/* ==================================================
-          ACCESS
-      ================================================== */}
-
-      <section className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
-        <div className="p-6 md:p-7">
+          <section className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
+            <div className="p-6 md:p-7">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
@@ -964,7 +980,9 @@ const SubjectPractice = () => {
               </div>
             </div>
           )}
-      </section>
+        </section>
+        </div>
+      )}
 
       {/* ==================================================
           MAIN PRACTICE CTA
