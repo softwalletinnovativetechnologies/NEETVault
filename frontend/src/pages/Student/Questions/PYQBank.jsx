@@ -79,7 +79,7 @@ const PYQBank = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [totalQuestions, setTotalQuestions] = useState(0);
 
-  const QUESTIONS_PER_PAGE = 20;
+  const QUESTIONS_PER_PAGE = 200;
 
   // ==========================================
   // LOADING

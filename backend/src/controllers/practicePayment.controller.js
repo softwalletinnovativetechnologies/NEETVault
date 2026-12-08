@@ -27,7 +27,7 @@ export const createPracticePaymentOrder = asyncHandler(async (req, res) => {
   // VALIDATE SUBJECT
   // --------------------------------------------------
 
-  const allowedSubjects = ["Biology", "Physics", "Chemistry"];
+  const allowedSubjects = ["Biology", "Physics", "Chemistry", "Mathematics"];
 
   if (!allowedSubjects.includes(subject)) {
     throw new ApiError(400, "Invalid practice subject.");

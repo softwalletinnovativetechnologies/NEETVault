@@ -113,7 +113,7 @@ export const createPracticePack = async (req, res, next) => {
     // VALIDATE SUBJECT
     // --------------------------------------------------
 
-    const allowedSubjects = ["Biology", "Physics", "Chemistry"];
+    const allowedSubjects = ["Biology", "Physics", "Chemistry", "Mathematics"];
 
     if (!allowedSubjects.includes(subject)) {
       throw new ApiError(400, "Invalid subject.");
@@ -292,7 +292,7 @@ export const updatePracticePack = async (req, res, next) => {
     // VALIDATE SUBJECT
     // --------------------------------------------------
 
-    const allowedSubjects = ["Biology", "Physics", "Chemistry"];
+    const allowedSubjects = ["Biology", "Physics", "Chemistry", "Mathematics"];
 
     if (!allowedSubjects.includes(pack.subject)) {
       throw new ApiError(400, "Invalid subject.");

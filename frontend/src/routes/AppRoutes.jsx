@@ -1,5 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 
+import StudyPlannerPage from "../pages/Student/StudyPlanner/StudyPlannerPage";
+import StudyNotesPage from "../pages/Student/StudyPlanner/StudyNotesPage";
 import UPSCPage from "../pages/Student/UPSC/UPSCPage";
 import CurrentAffairsPage from "../pages/Student/CurrentAffairs/CurrentAffairsPage";
 import MyEvaluations from "../pages/Student/UPSC/MyEvaluations";
@@ -119,6 +121,8 @@ const AppRoutes = () => {
           <Route path="/upsc/current-affairs" element={<CurrentAffairsPage />} />
           <Route path="/current-affairs" element={<CurrentAffairsPage />} />
           <Route path="/syllabus" element={<StudentSyllabus />} />
+          <Route path="/study-planner" element={<StudyPlannerPage />} />
+          <Route path="/study-planner/notes" element={<StudyNotesPage />} />
           <Route path="/mock-tests" element={<MockTests />} />
           <Route path="/upsc/prelims/mock-tests" element={<MockTests />} />
           <Route path="/mock-tests/:mockTestId/take" element={<ExamInterface />} />

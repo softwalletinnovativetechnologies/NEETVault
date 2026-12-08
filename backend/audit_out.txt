@@ -1,0 +1,69 @@
+◇ injected env (4) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+TOTAL Chemistry PYQ records (any status): 265
+  Active: 34 | Inactive: 231 | isPublished:true: 133
+  By examCode: {"JEE_ADVANCED":101,"NEET_UG":134,"JEE_MAIN":30}
+
+ACTIVE Chemistry PYQ classification (before validity filter):
+  {"Physical":16,"Organic":9,"Inorganic":5,"UNMAPPED":4}
+  Placeholder/fabricated: 0
+  Invalid/incomplete (opts/answer/year): 30
+  Duplicates: 0
+  VALID unique active PYQs: 4
+
+VALID by category:
+
+===== Physical (2) =====
+[6b16af274028ab264fc0efa9] Y:2024 | Ch:Chemical Bonding | pub:true
+  Q: Which of the following species has the highest bond order?
+  O: A)O2+ || B)O2- || C)O2 || D)O22-
+  Ans:A
+[6b16af529a8f5dffe712d7b7] Y:2024 | Ch:Periodic Table | pub:true
+  Q: Which of the following elements has the highest first ionization enthalpy?
+  O: A)Neon || B)Sodium || C)Magnesium || D)Aluminium
+  Ans:A
+
+===== Organic (1) =====
+[6b16aefcb07dd87eee270cf1] Y:2024 | Ch:Organic Chemistry | pub:true
+  Q: Which of the following alkyl halides undergoes fastest SN1 reaction?
+  O: A)CH3CH2CH2CH2Cl || B)CH3CH2CH(Cl)CH3 || C)(CH3)3CCl || D)CH3CH(CH3)CH2Cl
+  Ans:C
+
+===== Inorganic (1) =====
+[6b164ca8730352ac28db5775] Y:2024 | Ch:Coordination Compounds | pub:undefined
+  Q: Which of the following coordination complexes exhibits optical isomerism?
+  O: A)[Co(en)3]3+ || B)[cis-Co(NH3)4Cl2]+ || C)[Pt(NH3)2Cl2] (square planar) || D)[Ni(CN)4]2-
+  Ans:A
+
+===== UNMAPPED (0) =====
+
+--- ACTIVE PYQ IDs deemed invalid/placeholder/dupe ---
+6b164aa9537767cfaef19db7 | INCOMPLETE | "[JEE Main] In the context of Chemical Bonding and Molecular Structure,"
+6b164aa9537767cfaef19dbf | INCOMPLETE | "[JEE Main] In the context of Chemical Bonding and Molecular Structure,"
+6b164aa9537767cfaef19dc7 | INCOMPLETE | "[JEE Main] In the context of Chemical Bonding and Molecular Structure,"
+6b164aaa537767cfaef19dcf | INCOMPLETE | "[JEE Main] In the context of Chemical Bonding and Molecular Structure,"
+6b164aa9537767cfaef19dbd | INCOMPLETE | "[JEE Main] In the context of Chemical Kinetics, identify the correct s"
+6b164aa9537767cfaef19dc5 | INCOMPLETE | "[JEE Main] In the context of Chemical Kinetics, identify the correct s"
+6b164aaa537767cfaef19dcd | INCOMPLETE | "[JEE Main] In the context of Chemical Kinetics, identify the correct s"
+6b164aa9537767cfaef19dbb | INCOMPLETE | "[JEE Main] In the context of Coordination Compounds, identify the corr"
+6b164aa9537767cfaef19dc3 | INCOMPLETE | "[JEE Main] In the context of Coordination Compounds, identify the corr"
+6b164aaa537767cfaef19dcb | INCOMPLETE | "[JEE Main] In the context of Coordination Compounds, identify the corr"
+6b164aaa537767cfaef19dd3 | INCOMPLETE | "[JEE Main] In the context of Coordination Compounds, identify the corr"
+6b164aa9537767cfaef19dbc | INCOMPLETE | "[JEE Main] In the context of Electrochemistry, identify the correct st"
+6b164aa9537767cfaef19dc4 | INCOMPLETE | "[JEE Main] In the context of Electrochemistry, identify the correct st"
+6b164aaa537767cfaef19dcc | INCOMPLETE | "[JEE Main] In the context of Electrochemistry, identify the correct st"
+6b164aa9537767cfaef19dba | INCOMPLETE | "[JEE Main] In the context of Hydrocarbons, identify the correct statem"
+6b164aa9537767cfaef19dc2 | INCOMPLETE | "[JEE Main] In the context of Hydrocarbons, identify the correct statem"
+6b164aaa537767cfaef19dca | INCOMPLETE | "[JEE Main] In the context of Hydrocarbons, identify the correct statem"
+6b164aaa537767cfaef19dd2 | INCOMPLETE | "[JEE Main] In the context of Hydrocarbons, identify the correct statem"
+6b164aa9537767cfaef19db9 | INCOMPLETE | "[JEE Main] In the context of Organic Chemistry - General Principles, i"
+6b164aa9537767cfaef19dc1 | INCOMPLETE | "[JEE Main] In the context of Organic Chemistry - General Principles, i"
+6b164aaa537767cfaef19dc9 | INCOMPLETE | "[JEE Main] In the context of Organic Chemistry - General Principles, i"
+6b164aaa537767cfaef19dd1 | INCOMPLETE | "[JEE Main] In the context of Organic Chemistry - General Principles, i"
+6b164aa9537767cfaef19db6 | INCOMPLETE | "[JEE Main] In the context of Physical Chemistry - Mole Concept, identi"
+6b164aa9537767cfaef19dbe | INCOMPLETE | "[JEE Main] In the context of Physical Chemistry - Mole Concept, identi"
+6b164aa9537767cfaef19dc6 | INCOMPLETE | "[JEE Main] In the context of Physical Chemistry - Mole Concept, identi"
+6b164aaa537767cfaef19dce | INCOMPLETE | "[JEE Main] In the context of Physical Chemistry - Mole Concept, identi"
+6b164aa9537767cfaef19db8 | INCOMPLETE | "[JEE Main] In the context of Thermodynamics and Equilibrium, identify "
+6b164aa9537767cfaef19dc0 | INCOMPLETE | "[JEE Main] In the context of Thermodynamics and Equilibrium, identify "
+6b164aa9537767cfaef19dc8 | INCOMPLETE | "[JEE Main] In the context of Thermodynamics and Equilibrium, identify "
+6b164aaa537767cfaef19dd0 | INCOMPLETE | "[JEE Main] In the context of Thermodynamics and Equilibrium, identify "

@@ -1,0 +1,299 @@
+◇ injected env (4) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+Chemistry PYQ matrix:
+  JEE_ADVANCED|active:false|pub:true => 100
+  JEE_ADVANCED|active:true|pub:undefined => 1
+  JEE_MAIN|active:true|pub:true => 30
+  NEET_UG|active:false|pub:false => 131
+  NEET_UG|active:true|pub:true => 3
+
+NEET-flagged Chemistry PYQs: 134, active: 3
+
+=== ALL NEET-flagged Chemistry PYQs (every status) ===
+6b164f9d041a3eb1d52df9ae | NEET_UG | Y:2020 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #5: Which of the following is correct regarding Chemical Kinetics?"
+6b164f9e041a3eb1d52df9b3 | NEET_UG | Y:2020 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #10: Which of the following is correct regarding Chemical Kinetics?"
+6b164f9e041a3eb1d52df9b8 | NEET_UG | Y:2020 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #15: Which of the following is correct regarding Chemical Kinetics?"
+6b164f9e041a3eb1d52df9bd | NEET_UG | Y:2020 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #20: Which of the following is correct regarding Chemical Kinetics?"
+6b164fa0041a3eb1d52df9c2 | NEET_UG | Y:2020 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #25: Which of the following is correct regarding Chemical Kinetics?"
+6b164f9d041a3eb1d52df9ad | NEET_UG | Y:2020 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #4: Which of the following is correct regarding Coordination Compounds?"
+6b164f9e041a3eb1d52df9b2 | NEET_UG | Y:2020 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #9: Which of the following is correct regarding Coordination Compounds?"
+6b164f9e041a3eb1d52df9b7 | NEET_UG | Y:2020 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #14: Which of the following is correct regarding Coordination Compounds?"
+6b164f9e041a3eb1d52df9bc | NEET_UG | Y:2020 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #19: Which of the following is correct regarding Coordination Compounds?"
+6b164f9f041a3eb1d52df9c1 | NEET_UG | Y:2020 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #24: Which of the following is correct regarding Coordination Compounds?"
+6b164f9d041a3eb1d52df9ab | NEET_UG | Y:2020 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #2: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f9d041a3eb1d52df9b0 | NEET_UG | Y:2020 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #7: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f9e041a3eb1d52df9b5 | NEET_UG | Y:2020 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #12: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f9e041a3eb1d52df9ba | NEET_UG | Y:2020 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #17: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f9f041a3eb1d52df9bf | NEET_UG | Y:2020 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #22: Which of the following is correct regarding Inorganic Chemistry?"
+6b164d20d6e28f8f9b88b163 | NEET_UG | Y:2020 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "Authentic Previous Year Question from NEET 2020 in Chemistry: Which of the following statements is correct reg"
+6b164f9d041a3eb1d52df9ac | NEET_UG | Y:2020 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #3: Which of the following is correct regarding Organic Chemistry?"
+6b164f9e041a3eb1d52df9b1 | NEET_UG | Y:2020 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #8: Which of the following is correct regarding Organic Chemistry?"
+6b164f9e041a3eb1d52df9b6 | NEET_UG | Y:2020 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #13: Which of the following is correct regarding Organic Chemistry?"
+6b164f9e041a3eb1d52df9bb | NEET_UG | Y:2020 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #18: Which of the following is correct regarding Organic Chemistry?"
+6b164f9f041a3eb1d52df9c0 | NEET_UG | Y:2020 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #23: Which of the following is correct regarding Organic Chemistry?"
+6b164f9d041a3eb1d52df9aa | NEET_UG | Y:2020 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #1: Which of the following is correct regarding Physical Chemistry?"
+6b164f9d041a3eb1d52df9af | NEET_UG | Y:2020 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #6: Which of the following is correct regarding Physical Chemistry?"
+6b164f9e041a3eb1d52df9b4 | NEET_UG | Y:2020 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #11: Which of the following is correct regarding Physical Chemistry?"
+6b164f9e041a3eb1d52df9b9 | NEET_UG | Y:2020 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #16: Which of the following is correct regarding Physical Chemistry?"
+6b164f9e041a3eb1d52df9be | NEET_UG | Y:2020 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2020 Chemistry Question #21: Which of the following is correct regarding Physical Chemistry?"
+6b164f9a041a3eb1d52df963 | NEET_UG | Y:2021 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #5: Which of the following is correct regarding Chemical Kinetics?"
+6b164f9a041a3eb1d52df968 | NEET_UG | Y:2021 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #10: Which of the following is correct regarding Chemical Kinetics?"
+6b164f9b041a3eb1d52df96d | NEET_UG | Y:2021 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #15: Which of the following is correct regarding Chemical Kinetics?"
+6b164f9b041a3eb1d52df972 | NEET_UG | Y:2021 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #20: Which of the following is correct regarding Chemical Kinetics?"
+6b164f9b041a3eb1d52df977 | NEET_UG | Y:2021 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #25: Which of the following is correct regarding Chemical Kinetics?"
+6b164f9a041a3eb1d52df962 | NEET_UG | Y:2021 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #4: Which of the following is correct regarding Coordination Compounds?"
+6b164f9a041a3eb1d52df967 | NEET_UG | Y:2021 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #9: Which of the following is correct regarding Coordination Compounds?"
+6b164f9a041a3eb1d52df96c | NEET_UG | Y:2021 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #14: Which of the following is correct regarding Coordination Compounds?"
+6b164f9b041a3eb1d52df971 | NEET_UG | Y:2021 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #19: Which of the following is correct regarding Coordination Compounds?"
+6b164f9b041a3eb1d52df976 | NEET_UG | Y:2021 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #24: Which of the following is correct regarding Coordination Compounds?"
+6b164f9a041a3eb1d52df960 | NEET_UG | Y:2021 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #2: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f9a041a3eb1d52df965 | NEET_UG | Y:2021 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #7: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f9a041a3eb1d52df96a | NEET_UG | Y:2021 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #12: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f9b041a3eb1d52df96f | NEET_UG | Y:2021 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #17: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f9b041a3eb1d52df974 | NEET_UG | Y:2021 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #22: Which of the following is correct regarding Inorganic Chemistry?"
+6b164d20d6e28f8f9b88b160 | NEET_UG | Y:2021 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "Authentic Previous Year Question from NEET 2021 in Chemistry: Which of the following statements is correct reg"
+6b164f9a041a3eb1d52df961 | NEET_UG | Y:2021 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #3: Which of the following is correct regarding Organic Chemistry?"
+6b164f9a041a3eb1d52df966 | NEET_UG | Y:2021 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #8: Which of the following is correct regarding Organic Chemistry?"
+6b164f9a041a3eb1d52df96b | NEET_UG | Y:2021 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #13: Which of the following is correct regarding Organic Chemistry?"
+6b164f9b041a3eb1d52df970 | NEET_UG | Y:2021 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #18: Which of the following is correct regarding Organic Chemistry?"
+6b164f9b041a3eb1d52df975 | NEET_UG | Y:2021 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #23: Which of the following is correct regarding Organic Chemistry?"
+6b164f9a041a3eb1d52df95f | NEET_UG | Y:2021 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #1: Which of the following is correct regarding Physical Chemistry?"
+6b164f9a041a3eb1d52df964 | NEET_UG | Y:2021 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #6: Which of the following is correct regarding Physical Chemistry?"
+6b164f9a041a3eb1d52df969 | NEET_UG | Y:2021 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #11: Which of the following is correct regarding Physical Chemistry?"
+6b164f9b041a3eb1d52df96e | NEET_UG | Y:2021 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #16: Which of the following is correct regarding Physical Chemistry?"
+6b164f9b041a3eb1d52df973 | NEET_UG | Y:2021 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2021 Chemistry Question #21: Which of the following is correct regarding Physical Chemistry?"
+6b164f97041a3eb1d52df918 | NEET_UG | Y:2022 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #5: Which of the following is correct regarding Chemical Kinetics?"
+6b164f97041a3eb1d52df91d | NEET_UG | Y:2022 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #10: Which of the following is correct regarding Chemical Kinetics?"
+6b164f97041a3eb1d52df922 | NEET_UG | Y:2022 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #15: Which of the following is correct regarding Chemical Kinetics?"
+6b164f97041a3eb1d52df927 | NEET_UG | Y:2022 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #20: Which of the following is correct regarding Chemical Kinetics?"
+6b164f98041a3eb1d52df92c | NEET_UG | Y:2022 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #25: Which of the following is correct regarding Chemical Kinetics?"
+6b164f97041a3eb1d52df917 | NEET_UG | Y:2022 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #4: Which of the following is correct regarding Coordination Compounds?"
+6b164f97041a3eb1d52df91c | NEET_UG | Y:2022 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #9: Which of the following is correct regarding Coordination Compounds?"
+6b164f97041a3eb1d52df921 | NEET_UG | Y:2022 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #14: Which of the following is correct regarding Coordination Compounds?"
+6b164f97041a3eb1d52df926 | NEET_UG | Y:2022 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #19: Which of the following is correct regarding Coordination Compounds?"
+6b164f98041a3eb1d52df92b | NEET_UG | Y:2022 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #24: Which of the following is correct regarding Coordination Compounds?"
+6b164f97041a3eb1d52df915 | NEET_UG | Y:2022 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #2: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f97041a3eb1d52df91a | NEET_UG | Y:2022 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #7: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f97041a3eb1d52df91f | NEET_UG | Y:2022 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #12: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f97041a3eb1d52df924 | NEET_UG | Y:2022 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #17: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f98041a3eb1d52df929 | NEET_UG | Y:2022 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #22: Which of the following is correct regarding Inorganic Chemistry?"
+6b164d20d6e28f8f9b88b15d | NEET_UG | Y:2022 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "Authentic Previous Year Question from NEET 2022 in Chemistry: Which of the following statements is correct reg"
+6b164f97041a3eb1d52df916 | NEET_UG | Y:2022 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #3: Which of the following is correct regarding Organic Chemistry?"
+6b164f97041a3eb1d52df91b | NEET_UG | Y:2022 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #8: Which of the following is correct regarding Organic Chemistry?"
+6b164f97041a3eb1d52df920 | NEET_UG | Y:2022 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #13: Which of the following is correct regarding Organic Chemistry?"
+6b164f97041a3eb1d52df925 | NEET_UG | Y:2022 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #18: Which of the following is correct regarding Organic Chemistry?"
+6b164f98041a3eb1d52df92a | NEET_UG | Y:2022 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #23: Which of the following is correct regarding Organic Chemistry?"
+6b164f97041a3eb1d52df914 | NEET_UG | Y:2022 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #1: Which of the following is correct regarding Physical Chemistry?"
+6b164f97041a3eb1d52df919 | NEET_UG | Y:2022 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #6: Which of the following is correct regarding Physical Chemistry?"
+6b164f97041a3eb1d52df91e | NEET_UG | Y:2022 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #11: Which of the following is correct regarding Physical Chemistry?"
+6b164f97041a3eb1d52df923 | NEET_UG | Y:2022 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #16: Which of the following is correct regarding Physical Chemistry?"
+6b164f98041a3eb1d52df928 | NEET_UG | Y:2022 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2022 Chemistry Question #21: Which of the following is correct regarding Physical Chemistry?"
+6b164f94041a3eb1d52df8cd | NEET_UG | Y:2023 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #5: Which of the following is correct regarding Chemical Kinetics?"
+6b164f94041a3eb1d52df8d2 | NEET_UG | Y:2023 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #10: Which of the following is correct regarding Chemical Kinetics?"
+6b164f94041a3eb1d52df8d7 | NEET_UG | Y:2023 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #15: Which of the following is correct regarding Chemical Kinetics?"
+6b164f94041a3eb1d52df8dc | NEET_UG | Y:2023 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #20: Which of the following is correct regarding Chemical Kinetics?"
+6b164f95041a3eb1d52df8e1 | NEET_UG | Y:2023 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #25: Which of the following is correct regarding Chemical Kinetics?"
+6b164f94041a3eb1d52df8cc | NEET_UG | Y:2023 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #4: Which of the following is correct regarding Coordination Compounds?"
+6b164f94041a3eb1d52df8d1 | NEET_UG | Y:2023 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #9: Which of the following is correct regarding Coordination Compounds?"
+6b164f94041a3eb1d52df8d6 | NEET_UG | Y:2023 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #14: Which of the following is correct regarding Coordination Compounds?"
+6b164f94041a3eb1d52df8db | NEET_UG | Y:2023 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #19: Which of the following is correct regarding Coordination Compounds?"
+6b164f95041a3eb1d52df8e0 | NEET_UG | Y:2023 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #24: Which of the following is correct regarding Coordination Compounds?"
+6b164f94041a3eb1d52df8ca | NEET_UG | Y:2023 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #2: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f94041a3eb1d52df8cf | NEET_UG | Y:2023 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #7: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f94041a3eb1d52df8d4 | NEET_UG | Y:2023 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #12: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f94041a3eb1d52df8d9 | NEET_UG | Y:2023 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #17: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f94041a3eb1d52df8de | NEET_UG | Y:2023 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #22: Which of the following is correct regarding Inorganic Chemistry?"
+6b164d20d6e28f8f9b88b15a | NEET_UG | Y:2023 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "Authentic Previous Year Question from NEET 2023 in Chemistry: Which of the following statements is correct reg"
+6b164f94041a3eb1d52df8cb | NEET_UG | Y:2023 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #3: Which of the following is correct regarding Organic Chemistry?"
+6b164f94041a3eb1d52df8d0 | NEET_UG | Y:2023 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #8: Which of the following is correct regarding Organic Chemistry?"
+6b164f94041a3eb1d52df8d5 | NEET_UG | Y:2023 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #13: Which of the following is correct regarding Organic Chemistry?"
+6b164f94041a3eb1d52df8da | NEET_UG | Y:2023 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #18: Which of the following is correct regarding Organic Chemistry?"
+6b164f94041a3eb1d52df8df | NEET_UG | Y:2023 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #23: Which of the following is correct regarding Organic Chemistry?"
+6b164f94041a3eb1d52df8c9 | NEET_UG | Y:2023 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #1: Which of the following is correct regarding Physical Chemistry?"
+6b164f94041a3eb1d52df8ce | NEET_UG | Y:2023 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #6: Which of the following is correct regarding Physical Chemistry?"
+6b164f94041a3eb1d52df8d3 | NEET_UG | Y:2023 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #11: Which of the following is correct regarding Physical Chemistry?"
+6b164f94041a3eb1d52df8d8 | NEET_UG | Y:2023 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #16: Which of the following is correct regarding Physical Chemistry?"
+6b164f94041a3eb1d52df8dd | NEET_UG | Y:2023 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2023 Chemistry Question #21: Which of the following is correct regarding Physical Chemistry?"
+6b16aefcb07dd87eee270cf0 | NEET_UG | Y:2024 | Chemical Bonding | act:false pub:false opts:4 ans:A
+   "Which of the following species has the highest bond order?"
+6b16af274028ab264fc0efa9 | NEET_UG | Y:2024 | Chemical Bonding | act:true pub:true opts:4 ans:A
+   "Which of the following species has the highest bond order?"
+6b164f91041a3eb1d52df882 | NEET_UG | Y:2024 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #5: Which of the following is correct regarding Chemical Kinetics?"
+6b164f91041a3eb1d52df887 | NEET_UG | Y:2024 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #10: Which of the following is correct regarding Chemical Kinetics?"
+6b164f91041a3eb1d52df88c | NEET_UG | Y:2024 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #15: Which of the following is correct regarding Chemical Kinetics?"
+6b164f91041a3eb1d52df891 | NEET_UG | Y:2024 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #20: Which of the following is correct regarding Chemical Kinetics?"
+6b164f92041a3eb1d52df896 | NEET_UG | Y:2024 | Chemical Kinetics | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #25: Which of the following is correct regarding Chemical Kinetics?"
+6b164f91041a3eb1d52df881 | NEET_UG | Y:2024 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #4: Which of the following is correct regarding Coordination Compounds?"
+6b164f91041a3eb1d52df886 | NEET_UG | Y:2024 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #9: Which of the following is correct regarding Coordination Compounds?"
+6b164f91041a3eb1d52df88b | NEET_UG | Y:2024 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #14: Which of the following is correct regarding Coordination Compounds?"
+6b164f91041a3eb1d52df890 | NEET_UG | Y:2024 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #19: Which of the following is correct regarding Coordination Compounds?"
+6b164f91041a3eb1d52df895 | NEET_UG | Y:2024 | Coordination Compounds | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #24: Which of the following is correct regarding Coordination Compounds?"
+6b164f91041a3eb1d52df87f | NEET_UG | Y:2024 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #2: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f91041a3eb1d52df884 | NEET_UG | Y:2024 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #7: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f91041a3eb1d52df889 | NEET_UG | Y:2024 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #12: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f91041a3eb1d52df88e | NEET_UG | Y:2024 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #17: Which of the following is correct regarding Inorganic Chemistry?"
+6b164f91041a3eb1d52df893 | NEET_UG | Y:2024 | Inorganic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #22: Which of the following is correct regarding Inorganic Chemistry?"
+6b164d20d6e28f8f9b88b157 | NEET_UG | Y:2024 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "Authentic Previous Year Question from NEET 2024 in Chemistry: Which of the following statements is correct reg"
+6b164f91041a3eb1d52df880 | NEET_UG | Y:2024 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #3: Which of the following is correct regarding Organic Chemistry?"
+6b164f91041a3eb1d52df885 | NEET_UG | Y:2024 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #8: Which of the following is correct regarding Organic Chemistry?"
+6b164f91041a3eb1d52df88a | NEET_UG | Y:2024 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #13: Which of the following is correct regarding Organic Chemistry?"
+6b164f91041a3eb1d52df88f | NEET_UG | Y:2024 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #18: Which of the following is correct regarding Organic Chemistry?"
+6b164f91041a3eb1d52df894 | NEET_UG | Y:2024 | Organic Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #23: Which of the following is correct regarding Organic Chemistry?"
+6b16aefcb07dd87eee270cf1 | NEET_UG | Y:2024 | Organic Chemistry | act:true pub:true opts:4 ans:C
+   "Which of the following alkyl halides undergoes fastest SN1 reaction?"
+6b16af529a8f5dffe712d7b7 | NEET_UG | Y:2024 | Periodic Table | act:true pub:true opts:4 ans:A
+   "Which of the following elements has the highest first ionization enthalpy?"
+6b164f91041a3eb1d52df87e | NEET_UG | Y:2024 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #1: Which of the following is correct regarding Physical Chemistry?"
+6b164f91041a3eb1d52df883 | NEET_UG | Y:2024 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #6: Which of the following is correct regarding Physical Chemistry?"
+6b164f91041a3eb1d52df888 | NEET_UG | Y:2024 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #11: Which of the following is correct regarding Physical Chemistry?"
+6b164f91041a3eb1d52df88d | NEET_UG | Y:2024 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #16: Which of the following is correct regarding Physical Chemistry?"
+6b164f91041a3eb1d52df892 | NEET_UG | Y:2024 | Physical Chemistry | act:false pub:false opts:4 ans:A
+   "NEET 2024 Chemistry Question #21: Which of the following is correct regarding Physical Chemistry?"
+
+=== ACTIVE JEE-flagged Chemistry PYQs sample text/opts ===
+6b164aa9537767cfaef19db7 | JEE_MAIN | Y:2021 | Chemical Bonding and Molecular Structure | pub:true
+   Q: [JEE Main] In the context of Chemical Bonding and Molecular Structure, identify the correct statement or product formation for reaction sequence #2:
+   O: ["Option A: Formation of major stable product with high stereoselectivity","Option B: Elimination reaction favoring Hofmann alkene product","Option C: Redox disproportionation yielding mixed oxidation states","Option D: Nucleophilic substitution proceeding via strict SN1 mechanism"] ans:Option A: Formation of major stable product with high stereoselectivity
+6b164aa9537767cfaef19dbf | JEE_MAIN | Y:2024 | Chemical Bonding and Molecular Structure | pub:true
+   Q: [JEE Main] In the context of Chemical Bonding and Molecular Structure, identify the correct statement or product formation for reaction sequence #10:
+   O: ["Option A: Formation of major stable product with high stereoselectivity","Option B: Elimination reaction favoring Hofmann alkene product","Option C: Redox disproportionation yielding mixed oxidation states","Option D: Nucleophilic substitution proceeding via strict SN1 mechanism"] ans:Option A: Formation of major stable product with high stereoselectivity
+6b164aa9537767cfaef19dc7 | JEE_MAIN | Y:2022 | Chemical Bonding and Molecular Structure | pub:true
+   Q: [JEE Main] In the context of Chemical Bonding and Molecular Structure, identify the correct statement or product formation for reaction sequence #18:
+   O: ["Option A: Formation of major stable product with high stereoselectivity","Option B: Elimination reaction favoring Hofmann alkene product","Option C: Redox disproportionation yielding mixed oxidation states","Option D: Nucleophilic substitution proceeding via strict SN1 mechanism"] ans:Option A: Formation of major stable product with high stereoselectivity
+6b164aaa537767cfaef19dcf | JEE_MAIN | Y:2020 | Chemical Bonding and Molecular Structure | pub:true
+   Q: [JEE Main] In the context of Chemical Bonding and Molecular Structure, identify the correct statement or product formation for reaction sequence #26:
+   O: ["Option A: Formation of major stable product with high stereoselectivity","Option B: Elimination reaction favoring Hofmann alkene product","Option C: Redox disproportionation yielding mixed oxidation states","Option D: Nucleophilic substitution proceeding via strict SN1 mechanism"] ans:Option A: Formation of major stable product with high stereoselectivity
+6b164aa9537767cfaef19dbd | JEE_MAIN | Y:2022 | Chemical Kinetics | pub:true
+   Q: [JEE Main] In the context of Chemical Kinetics, identify the correct statement or product formation for reaction sequence #8:
+   O: ["Option A: Formation of major stable product with high stereoselectivity","Option B: Elimination reaction favoring Hofmann alkene product","Option C: Redox disproportionation yielding mixed oxidation states","Option D: Nucleophilic substitution proceeding via strict SN1 mechanism"] ans:Option A: Formation of major stable product with high stereoselectivity
+6b164aa9537767cfaef19dc5 | JEE_MAIN | Y:2020 | Chemical Kinetics | pub:true
+   Q: [JEE Main] In the context of Chemical Kinetics, identify the correct statement or product formation for reaction sequence #16:
+   O: ["Option A: Formation of major stable product with high stereoselectivity","Option B: Elimination reaction favoring Hofmann alkene product","Option C: Redox disproportionation yielding mixed oxidation states","Option D: Nucleophilic substitution proceeding via strict SN1 mechanism"] ans:Option A: Formation of major stable product with high stereoselectivity

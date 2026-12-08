@@ -28,6 +28,7 @@ import upscAnswerWritingRoutes from "./upscAnswerWriting.routes.js";
 import upscPYQRoutes from "./upscPYQ.routes.js";
 import upscCurrentAffairsRoutes from "./upscCurrentAffairs.routes.js";
 import upscDashboardRoutes from "./upscDashboard.routes.js";
+import studyPlannerRoutes from "./studyPlanner.routes.js";
 
 const router = Router();
 
@@ -99,6 +100,7 @@ router.use("/upsc/mains", upscMainsRoutes);
 router.use("/upsc/mains/essay", upscEssayRoutes);
 router.use("/upsc/mains/answer-writing", upscAnswerWritingRoutes);
 router.use("/upsc/optional", upscOptionalRoutes);
+router.use("/study-planner", studyPlannerRoutes);
 router.use("/upsc/pyq", upscPYQRoutes);
 router.use("/upsc/admin", upscAdminRoutes);
 router.use("/upsc/current-affairs", upscCurrentAffairsRoutes);
