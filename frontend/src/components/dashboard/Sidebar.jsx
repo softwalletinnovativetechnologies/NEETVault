@@ -10,6 +10,8 @@ import {
   BarChart3,
   BookOpenText,
   CheckSquare,
+  Bell,
+  Sparkles,
 } from "lucide-react";
 
 import { NavLink, useNavigate } from "react-router-dom";
@@ -84,6 +86,14 @@ const getMenus = (activeExamCode) => {
     ],
   };
 
+  const notificationsAndAI = {
+    section: "NOTIFICATIONS & AI",
+    items: [
+      { title: "Notifications", icon: Bell, path: "/notifications" },
+      { title: "AI Assistant", icon: Sparkles, path: "/ai-assistant" },
+    ],
+  };
+
   const account = {
     section: "ACCOUNT",
     items: [{ title: "Profile", icon: UserRound, path: "/profile" }],
@@ -92,10 +102,9 @@ const getMenus = (activeExamCode) => {
   const menus = [overview];
   if (upscPrelims) menus.push(upscPrelims);
   if (upscMains) menus.push(upscMains);
-  menus.push(preparation, progress, account);
+  menus.push(preparation, progress, notificationsAndAI, account);
   menus.push(studyPlannerMenu);
   return menus;
-  menus.push(preparation, progress, account);
 };
 
 const Sidebar = () => {

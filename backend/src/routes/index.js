@@ -101,7 +101,13 @@ router.use("/upsc/mains/essay", upscEssayRoutes);
 router.use("/upsc/mains/answer-writing", upscAnswerWritingRoutes);
 router.use("/upsc/optional", upscOptionalRoutes);
 router.use("/study-planner", studyPlannerRoutes);
+import notificationRoutes from "./notification.routes.js";
+import aiAssistantRoutes from "./aiAssistant.routes.js";
+
 router.use("/upsc/pyq", upscPYQRoutes);
+router.use("/notifications", notificationRoutes);
+router.use("/ai-assistant", aiAssistantRoutes);
+
 router.use("/upsc/admin", upscAdminRoutes);
 router.use("/upsc/current-affairs", upscCurrentAffairsRoutes);
 router.use("/upsc/dashboard", upscDashboardRoutes);

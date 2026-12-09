@@ -25,6 +25,9 @@ import PYQBank from "../pages/Student/Questions/PYQBank";
 import Analytics from "../pages/Student/Analytics/Analytics";
 import Progress from "../pages/Student/Progress/Progress";
 import Profile from "../pages/Student/Profile/Profile";
+import NotificationsPage from "../pages/Student/Notifications/NotificationsPage";
+import AiAssistantPage from "../pages/Student/AI/AiAssistantPage";
+
 
 import ProtectedRoute from "../components/auth/ProtectedRoutes";
 import AdminLayout from "../layouts/AdminLayout";
@@ -125,6 +128,9 @@ const AppRoutes = () => {
           <Route path="/study-planner/notes" element={<StudyNotesPage />} />
           <Route path="/mock-tests" element={<MockTests />} />
           <Route path="/upsc/prelims/mock-tests" element={<MockTests />} />
+          <Route path="/notifications" element={<NotificationsPage />} />
+          <Route path="/ai-assistant" element={<AiAssistantPage />} />
+
           <Route path="/mock-tests/:mockTestId/take" element={<ExamInterface />} />
           <Route path="/mock-tests/:mockTestId/result" element={<TestResult />} />
         </Route>
