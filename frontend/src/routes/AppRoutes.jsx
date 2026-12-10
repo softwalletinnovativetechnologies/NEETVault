@@ -113,6 +113,7 @@ const AppRoutes = () => {
           <Route path="/upsc/prelims/gs1" element={<UPSCPage title="GS Paper I" paperCode="PRELIMS_GS1" />} />
           <Route path="/upsc/prelims/csat" element={<UPSCPage title="CSAT Paper II" paperCode="PRELIMS_CSAT" />} />
           <Route path="/upsc/prelims/practice" element={<UPSCPrelimsPractice />} />
+          <Route path="/upsc/prelims/practice/gs1" element={<UPSCPrelimsPractice />} />
           <Route path="/upsc/mains/essay" element={<UPSCPage title="Essay Writing" paperCode="MAINS_ESSAY" />} />
           <Route path="/upsc/mains/gs1" element={<UPSCPage title="General Studies I" paperCode="MAINS_GS1" />} />
           <Route path="/upsc/mains/gs2" element={<UPSCPage title="General Studies II" paperCode="MAINS_GS2" />} />

@@ -13,10 +13,15 @@ import {
 } from "lucide-react";
 
 import questionService from "../../../services/questionService";
-
-const SUBJECTS = ["Biology", "Physics", "Chemistry"];
+import { useAuth } from "../../../contexts/AuthContext";
+import { EXAM_CONFIG } from "../../../config/examConfig";
 
 const Progress = () => {
+  const { user } = useAuth();
+  const activeExamCode = user?.activeExam?.code || "NEET_UG";
+  const config = EXAM_CONFIG[activeExamCode] || EXAM_CONFIG.NEET_UG;
+  const subjects = config.subjects;
+  const SUBJECTS = subjects.map((s) => s.name);
   const [attempts, setAttempts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

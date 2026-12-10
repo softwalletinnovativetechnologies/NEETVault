@@ -12,8 +12,15 @@ import {
 } from "lucide-react";
 
 import questionService from "../../../services/questionService";
+import { useAuth } from "../../../contexts/AuthContext";
+import { EXAM_CONFIG } from "../../../config/examConfig";
 
 const Analytics = () => {
+  const { user } = useAuth();
+  const activeExamCode = user?.activeExam?.code || "NEET_UG";
+  const config = EXAM_CONFIG[activeExamCode] || (activeExamCode === "UPSC_CSE" ? { subjects: [] } : EXAM_CONFIG.NEET_UG);
+  const subjectNames = useMemo(() => config.subjects.map((s) => s.name), [config]);
+
   const [attempts, setAttempts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -49,7 +56,7 @@ const Analytics = () => {
 
   useEffect(() => {
     loadAnalytics();
-  }, []);
+  }, [activeExamCode]);
 
   // ==========================================
   // ANALYTICS CALCULATION
@@ -94,22 +101,13 @@ const Analytics = () => {
   // ==========================================
 
   const subjectStats = useMemo(() => {
-    const subjects = {
-      Biology: {
+    const subjects = {};
+    subjectNames.forEach((subj) => {
+      subjects[subj] = {
         total: 0,
         correct: 0,
-      },
-
-      Physics: {
-        total: 0,
-        correct: 0,
-      },
-
-      Chemistry: {
-        total: 0,
-        correct: 0,
-      },
-    };
+      };
+    });
 
     attempts.forEach((attempt) => {
       const subject = attempt?.question?.subject || attempt?.subject;
@@ -135,7 +133,7 @@ const Analytics = () => {
       accuracy:
         data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0,
     }));
-  }, [attempts]);
+  }, [attempts, subjectNames]);
 
   // ==========================================
   // FORMAT TIME
