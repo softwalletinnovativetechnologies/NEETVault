@@ -9,6 +9,8 @@ import {
   BookOpen,
   RefreshCw,
   Award,
+  AlertTriangle,
+  Zap,
 } from "lucide-react";
 
 import questionService from "../../../services/questionService";
@@ -22,11 +24,12 @@ const Analytics = () => {
   const subjectNames = useMemo(() => config.subjects.map((s) => s.name), [config]);
 
   const [attempts, setAttempts] = useState([]);
+  const [analyticsData, setAnalyticsData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   // ==========================================
-  // LOAD ATTEMPTS
+  // LOAD ATTEMPTS & ANALYTICS
   // ==========================================
 
   const loadAnalytics = async () => {
@@ -34,15 +37,21 @@ const Analytics = () => {
       setLoading(true);
       setError("");
 
-      const response = await questionService.getMyAttempts();
+      const [attemptsRes, analyticsRes] = await Promise.all([
+        questionService.getMyAttempts(),
+        questionService.getMyAnalytics(),
+      ]);
 
-      const data =
-        response?.data?.attempts ||
-        response?.data?.results ||
-        response?.data ||
+      const attData =
+        attemptsRes?.data?.attempts ||
+        attemptsRes?.data?.results ||
+        attemptsRes?.data ||
         [];
 
-      setAttempts(Array.isArray(data) ? data : []);
+      setAttempts(Array.isArray(attData) ? attData : []);
+
+      const anaData = analyticsRes?.data || analyticsRes;
+      setAnalyticsData(anaData);
     } catch (err) {
       console.error("Analytics loading failed:", err);
 
@@ -63,6 +72,18 @@ const Analytics = () => {
   // ==========================================
 
   const stats = useMemo(() => {
+    if (analyticsData?.overall) {
+      return {
+        total: analyticsData.overall.totalAttempts || 0,
+        correct: analyticsData.overall.correctAnswers || 0,
+        incorrect: analyticsData.overall.wrongAnswers || 0,
+        skipped: 0,
+        accuracy: analyticsData.overall.accuracy || 0,
+        totalTime: analyticsData.overall.totalTime || 0,
+        averageTime: analyticsData.overall.totalAttempts > 0 ? Math.round((analyticsData.overall.totalTime || 0) / analyticsData.overall.totalAttempts) : 0,
+      };
+    }
+
     const total = attempts.length;
 
     const correct = attempts.filter(
@@ -94,13 +115,22 @@ const Analytics = () => {
       totalTime,
       averageTime,
     };
-  }, [attempts]);
+  }, [attempts, analyticsData]);
 
   // ==========================================
   // SUBJECT ANALYTICS
   // ==========================================
 
   const subjectStats = useMemo(() => {
+    if (analyticsData?.subjects && Array.isArray(analyticsData.subjects) && analyticsData.subjects.length > 0) {
+      return analyticsData.subjects.map(s => ({
+        subject: s.subject,
+        total: s.totalAttempts,
+        correct: s.correctAnswers,
+        accuracy: s.accuracy,
+      }));
+    }
+
     const subjects = {};
     subjectNames.forEach((subj) => {
       subjects[subj] = {
@@ -113,7 +143,7 @@ const Analytics = () => {
       const subject = attempt?.question?.subject || attempt?.subject;
 
       if (!subjects[subject]) {
-        return;
+        subjects[subject] = { total: 0, correct: 0 };
       }
 
       subjects[subject].total += 1;
@@ -125,15 +155,57 @@ const Analytics = () => {
 
     return Object.entries(subjects).map(([subject, data]) => ({
       subject,
-
       total: data.total,
-
       correct: data.correct,
-
       accuracy:
         data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0,
     }));
-  }, [attempts, subjectNames]);
+  }, [attempts, subjectNames, analyticsData]);
+
+  // ==========================================
+  // TOPIC-WISE STRENGTH & WEAKNESS ANALYSIS
+  // ==========================================
+
+  const topicAnalysis = useMemo(() => {
+    if (analyticsData?.topics) {
+      return analyticsData.topics;
+    }
+
+    const topicMap = {};
+    attempts.forEach((a) => {
+      const subj = a.subject || "General";
+      const top = a.question?.topic || a.topic || a.chapter || "General Topic";
+      const isCorr = a.isCorrect === true || a.correct === true;
+
+      const key = `${subj}___${top}`;
+      if (!topicMap[key]) {
+        topicMap[key] = { subject: subj, topic: top, totalAttempts: 0, correctAnswers: 0, wrongAnswers: 0 };
+      }
+      topicMap[key].totalAttempts++;
+      if (isCorr) topicMap[key].correctAnswers++; else topicMap[key].wrongAnswers++;
+    });
+
+    const all = Object.values(topicMap).map((item) => {
+      const accuracy = item.totalAttempts > 0 ? Math.round((item.correctAnswers / item.totalAttempts) * 100) : 0;
+      let status = "MODERATE";
+      if (accuracy >= 75) status = "STRONG";
+      else if (accuracy < 65) status = "WEAK";
+      else status = "NEEDS_REVISION";
+
+      return {
+        ...item,
+        accuracy,
+        status,
+      };
+    });
+
+    return {
+      all,
+      strong: all.filter(t => t.status === "STRONG"),
+      weak: all.filter(t => t.status === "WEAK"),
+      revision: all.filter(t => t.status === "NEEDS_REVISION" || t.status === "WEAK"),
+    };
+  }, [attempts, analyticsData]);
 
   // ==========================================
   // FORMAT TIME
@@ -495,6 +567,183 @@ const Analytics = () => {
           ))}
         </div>
       </section>
+      {/* ========================================
+          TOPIC-WISE STRENGTH & WEAKNESS ANALYSIS
+      ======================================== */}
+
+      <section className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-sm">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-50 text-purple-600">
+              <Zap size={22} />
+            </div>
+
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.15em] text-purple-600">
+                Topic Analysis
+              </p>
+
+              <h2 className="mt-1 text-2xl font-black text-slate-900">
+                Topic-wise Strength & Weakness Breakdown
+              </h2>
+            </div>
+          </div>
+        </div>
+
+        {/* Categories Grid */}
+        <div className="mt-8 grid gap-6 lg:grid-cols-3">
+          {/* Strong Topics */}
+          <div className="rounded-3xl border border-emerald-100 bg-emerald-50/50 p-6">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-emerald-700">
+                <Award size={20} />
+                <h3 className="font-black text-emerald-900">Strong Topics</h3>
+              </div>
+              <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+                {topicAnalysis?.strong?.length || 0}
+              </span>
+            </div>
+            <p className="mt-1 text-xs text-emerald-600">Accuracy ≥ 75%</p>
+
+            <div className="mt-5 space-y-3">
+              {topicAnalysis?.strong && topicAnalysis.strong.length > 0 ? (
+                topicAnalysis.strong.map((t, idx) => (
+                  <div key={idx} className="rounded-2xl bg-white p-4 shadow-sm border border-emerald-100">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-bold text-slate-800">{t.topic}</span>
+                      <span className="text-sm font-black text-emerald-600">{t.accuracy}%</span>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-500">{t.subject} • {t.correctAnswers} / {t.totalAttempts} correct</p>
+                  </div>
+                ))
+              ) : (
+                <p className="text-xs text-slate-500 italic py-4 text-center">No strong topics recorded yet.</p>
+              )}
+            </div>
+          </div>
+
+          {/* Revision Topics */}
+          <div className="rounded-3xl border border-amber-100 bg-amber-50/50 p-6">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-amber-700">
+                <RefreshCw size={20} />
+                <h3 className="font-black text-amber-900">Needs Revision</h3>
+              </div>
+              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
+                {topicAnalysis?.revision?.filter(t => t.status === "NEEDS_REVISION").length || 0}
+              </span>
+            </div>
+            <p className="mt-1 text-xs text-amber-600">Accuracy 65% - 74%</p>
+
+            <div className="mt-5 space-y-3">
+              {topicAnalysis?.revision && topicAnalysis.revision.filter(t => t.status === "NEEDS_REVISION").length > 0 ? (
+                topicAnalysis.revision.filter(t => t.status === "NEEDS_REVISION").map((t, idx) => (
+                  <div key={idx} className="rounded-2xl bg-white p-4 shadow-sm border border-amber-100">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-bold text-slate-800">{t.topic}</span>
+                      <span className="text-sm font-black text-amber-600">{t.accuracy}%</span>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-500">{t.subject} • {t.correctAnswers} / {t.totalAttempts} correct</p>
+                  </div>
+                ))
+              ) : (
+                <p className="text-xs text-slate-500 italic py-4 text-center">No topics needing revision.</p>
+              )}
+            </div>
+          </div>
+
+          {/* Weak Topics */}
+          <div className="rounded-3xl border border-red-100 bg-red-50/50 p-6">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-red-700">
+                <AlertTriangle size={20} />
+                <h3 className="font-black text-red-900">Weak Topics</h3>
+              </div>
+              <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-800">
+                {topicAnalysis?.weak?.length || 0}
+              </span>
+            </div>
+            <p className="mt-1 text-xs text-red-600">Accuracy &lt; 65%</p>
+
+            <div className="mt-5 space-y-3">
+              {topicAnalysis?.weak && topicAnalysis.weak.length > 0 ? (
+                topicAnalysis.weak.map((t, idx) => (
+                  <div key={idx} className="rounded-2xl bg-white p-4 shadow-sm border border-red-100">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-bold text-slate-800">{t.topic}</span>
+                      <span className="text-sm font-black text-red-600">{t.accuracy}%</span>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-500">{t.subject} • {t.correctAnswers} / {t.totalAttempts} correct</p>
+                  </div>
+                ))
+              ) : (
+                <p className="text-xs text-slate-500 italic py-4 text-center">No weak topics recorded.</p>
+              )}
+            </div>
+          </div>
+        </div>
+        {/* All Topics Table */}
+        <div className="mt-10">
+          <h3 className="text-lg font-black text-slate-900 mb-4">All Attempted Topics Performance</h3>
+          {topicAnalysis?.all && topicAnalysis.all.length > 0 ? (
+            <div className="overflow-x-auto rounded-2xl border border-slate-100">
+              <table className="w-full text-left text-sm text-slate-600">
+                <thead className="bg-slate-50 text-xs uppercase font-bold text-slate-700">
+                  <tr>
+                    <th className="p-4">Topic</th>
+                    <th className="p-4">Subject</th>
+                    <th className="p-4">Attempted</th>
+                    <th className="p-4">Correct</th>
+                    <th className="p-4">Incorrect</th>
+                    <th className="p-4">Accuracy</th>
+                    <th className="p-4">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {topicAnalysis.all.map((t, idx) => (
+                    <tr key={idx} className="hover:bg-slate-50/50">
+                      <td className="p-4 font-bold text-slate-900">{t.topic}</td>
+                      <td className="p-4 text-slate-600">{t.subject}</td>
+                      <td className="p-4 font-semibold text-slate-900">{t.totalAttempts}</td>
+                      <td className="p-4 font-semibold text-emerald-600">{t.correctAnswers}</td>
+                      <td className="p-4 font-semibold text-red-600">{t.wrongAnswers}</td>
+                      <td className="p-4">
+                        <div className="flex items-center gap-3">
+                          <span className="font-black text-slate-900">{t.accuracy}%</span>
+                          <div className="h-2 w-24 overflow-hidden rounded-full bg-slate-200">
+                            <div
+                              className={`h-full rounded-full ${
+                                t.accuracy >= 75 ? "bg-emerald-500" : t.accuracy >= 65 ? "bg-amber-500" : "bg-red-500"
+                              }`}
+                              style={{ width: `${t.accuracy}%` }}
+                            />
+                          </div>
+                        </div>
+                      </td>
+                      <td className="p-4">
+                        <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${
+                          t.status === "STRONG" ? "bg-emerald-100 text-emerald-800" :
+                          t.status === "NEEDS_REVISION" ? "bg-amber-100 text-amber-800" : "bg-red-100 text-red-800"
+                        }`}>
+                          {t.status === "STRONG" ? "Strong" : t.status === "NEEDS_REVISION" ? "Needs Revision" : "Weak"}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-slate-200 p-8 text-center">
+              <p className="text-sm font-semibold text-slate-500">
+                Topic-wise performance breakdown will appear after you solve questions.
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
+
+
 
       {/* ========================================
           EMPTY STATE
