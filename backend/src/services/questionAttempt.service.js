@@ -310,6 +310,7 @@ class QuestionAttemptService {
 
     const subjectMap = {};
     const chapterMap = {};
+    const topicMap = {};
 
     filteredAttempts.forEach((a) => {
       const isCorr = a.isCorrect === true;
@@ -335,6 +336,16 @@ class QuestionAttemptService {
       if (isCorr) chapterMap[chapKey].correctAnswers++; else chapterMap[chapKey].wrongAnswers++;
       chapterMap[chapKey].score += Number(a.marksObtained || 0);
       chapterMap[chapKey].totalTime += Number(a.timeTaken || 0);
+
+      const top = a.question?.topic || a.topic || a.chapter || "General Topic";
+      const topKey = `${subj}___${top}`;
+      if (!topicMap[topKey]) {
+        topicMap[topKey] = { subject: subj, topic: top, chapter: chap, totalAttempts: 0, correctAnswers: 0, wrongAnswers: 0, score: 0, totalTime: 0 };
+      }
+      topicMap[topKey].totalAttempts++;
+      if (isCorr) topicMap[topKey].correctAnswers++; else topicMap[topKey].wrongAnswers++;
+      topicMap[topKey].score += Number(a.marksObtained || 0);
+      topicMap[topKey].totalTime += Number(a.timeTaken || 0);
     });
 
     const calculateAccuracy = (correct, total) => {
@@ -366,6 +377,35 @@ class QuestionAttemptService {
       accuracy: calculateAccuracy(item.correctAnswers, item.totalAttempts),
     }));
 
+    const topicsAll = Object.values(topicMap).sort((a, b) => b.totalAttempts - a.totalAttempts).map((item) => {
+      const accuracy = calculateAccuracy(item.correctAnswers, item.totalAttempts);
+      let status = "MODERATE";
+      if (accuracy >= 75 && item.totalAttempts >= 3) {
+        status = "STRONG";
+      } else if (accuracy < 50) {
+        status = "WEAK";
+      } else if (accuracy >= 50 && accuracy < 75) {
+        status = "NEEDS_REVISION";
+      }
+
+      return {
+        subject: item.subject,
+        topic: item.topic,
+        chapter: item.chapter,
+        totalAttempts: item.totalAttempts,
+        correctAnswers: item.correctAnswers,
+        wrongAnswers: item.wrongAnswers,
+        score: item.score,
+        totalTime: item.totalTime,
+        accuracy,
+        status,
+      };
+    });
+
+    const strongTopics = topicsAll.filter(t => t.status === "STRONG");
+    const weakTopics = topicsAll.filter(t => t.status === "WEAK");
+    const revisionTopics = topicsAll.filter(t => t.status === "NEEDS_REVISION");
+
     return {
       overall: {
         totalAttempts,
@@ -380,6 +420,12 @@ class QuestionAttemptService {
       },
       subjects,
       chapters,
+      topics: {
+        all: topicsAll,
+        strong: strongTopics,
+        weak: weakTopics,
+        revision: revisionTopics,
+      },
     };
   }
 }

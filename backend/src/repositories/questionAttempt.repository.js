@@ -22,7 +22,7 @@ class QuestionAttemptRepository {
     })
       .populate(
         "question",
-        "questionText options subject chapter difficulty explanation correctAnswer questionType examYear examCode",
+        "questionText options subject chapter topic difficulty explanation correctAnswer questionType examYear examCode",
       )
       .populate(
         "exam",
