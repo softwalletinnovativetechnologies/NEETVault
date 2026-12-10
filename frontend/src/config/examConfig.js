@@ -1,4 +1,4 @@
-import { Leaf, Atom, FlaskConical, Sigma } from "lucide-react";
+import { Leaf, Atom, FlaskConical, Sigma, BookOpen } from "lucide-react";
 
 export const EXAM_CONFIG = {
   NEET_UG: {
@@ -91,4 +91,43 @@ export const EXAM_CONFIG = {
       },
     ],
   },
+  UPSC_CSE: {
+    title: "UPSC CSE",
+    description: "Build your UPSC Civil Services preparation through practice.",
+    subjects: [
+      {
+        name: "General Studies Paper I",
+        short: "GS-1",
+        icon: BookOpen,
+        description: "History, Geography, Society, and Art & Culture.",
+        gradient: "from-[#F59E0B] to-[#D97706]",
+        paperCode: "UPSC_MAINS_GS1",
+      },
+      {
+        name: "General Studies Paper II",
+        short: "GS-2",
+        icon: BookOpen,
+        description: "Polity, Governance, Constitution, Social Justice, and International Relations.",
+        gradient: "from-[#3B82F6] to-[#1D4ED8]",
+        paperCode: "UPSC_MAINS_GS2",
+      },
+      {
+        name: "General Studies Paper III",
+        short: "GS-3",
+        icon: BookOpen,
+        description: "Economy, Science & Technology, Environment, Security, and Disaster Management.",
+        gradient: "from-[#10B981] to-[#047857]",
+        paperCode: "UPSC_MAINS_GS3",
+      },
+      {
+        name: "General Studies Paper IV",
+        short: "GS-4",
+        icon: BookOpen,
+        description: "Ethics, Integrity, and Aptitude.",
+        gradient: "from-[#8B5CF6] to-[#6D28D9]",
+        paperCode: "UPSC_MAINS_GS4",
+      },
+    ],
+  },
+
 };

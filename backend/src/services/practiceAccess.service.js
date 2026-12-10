@@ -24,12 +24,6 @@ class PracticeAccessService {
       throw new ApiError(401, "Student authentication required.");
     }
 
-    const allowedSubjects = ["Biology", "Physics", "Chemistry", "Mathematics"];
-
-    if (!allowedSubjects.includes(subject)) {
-      throw new ApiError(400, "Invalid subject.");
-    }
-
     // ==================================================
     // FIND EXISTING SUBJECT ACCESS
     // ==================================================

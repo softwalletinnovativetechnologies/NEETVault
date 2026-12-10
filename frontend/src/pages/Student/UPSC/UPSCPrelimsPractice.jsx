@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import api from "../../../services/api";
 import { 
   BrainCircuit, 
@@ -13,10 +14,15 @@ import {
   Award,
   BookOpen,
   Target,
-  Zap
+  Zap,
+  ArrowLeft
 } from "lucide-react";
 
 const UPSCPrelimsPractice = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isGS1PracticeRoute = location.pathname === "/upsc/prelims/practice/gs1";
+
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -38,9 +44,12 @@ const UPSCPrelimsPractice = () => {
     try {
       setLoading(true);
       setError(null);
-      // Students only see published, active questions for their exam
-      const res = await api.get(`/upsc/prelims/practice?paperCode=PRELIMS_PRACTICE&limit=100&isPublished=true&isActive=true`);
-      const rawData = res.data.data?.questions || res.data.questions || [];
+      let endpoint = `/upsc/prelims/practice?paperCode=PRELIMS_PRACTICE&limit=100&isPublished=true&isActive=true`;
+      if (isGS1PracticeRoute) {
+        endpoint = `/upsc/prelims/practice?paperCode=PRELIMS_GS1&limit=100&isPublished=true&isActive=true`;
+      }
+      const res = await api.get(endpoint);
+      const rawData = res.data.data?.questions || res.data.questions || res.data.data || [];
       const fetchedQuestions = Array.isArray(rawData) ? rawData.map(q => {
         let normalizedOptions = q.options;
         if (Array.isArray(q.options)) {
@@ -66,7 +75,7 @@ const UPSCPrelimsPractice = () => {
 
   useEffect(() => {
     fetchPracticeQuestions();
-  }, []);
+  }, [location.pathname]);
 
   const filteredQuestions = questions.filter(q => {
     if (selectedSubject !== "ALL" && q.subject !== selectedSubject) return false;
@@ -102,7 +111,7 @@ const UPSCPrelimsPractice = () => {
     setAttemptHistory(prev => [newAttempt, ...prev.filter(a => a.questionId !== qId)]);
 
     try {
-      await api.post(`/questions/attempt`, {
+      await api.post(`/questions/attempts`, {
         questionId: qId,
         selectedAnswer: selected,
         timeTaken: 15,
@@ -158,6 +167,175 @@ const UPSCPrelimsPractice = () => {
     );
   }
 
+  if (isGS1PracticeRoute) {
+    const activeQ = filteredQuestions.length > 0 ? filteredQuestions[currentIndex] : questions[currentIndex];
+    const qList = filteredQuestions.length > 0 ? filteredQuestions : questions;
+
+    return (
+      <div className="mx-auto max-w-5xl p-4 sm:p-8">
+        <div className="mb-8 flex items-center justify-between">
+          <button
+            onClick={() => navigate("/upsc/prelims/practice")}
+            className="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-200"
+          >
+            <ArrowLeft size={18} /> Back to Practice Hub
+          </button>
+          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-4 py-1.5 text-xs font-black text-emerald-800 uppercase tracking-wider">
+            <BookOpen size={14} /> GS Paper I Practice ({qList.length} Questions)
+          </div>
+        </div>
+
+        {qList.length === 0 ? (
+          <div className="rounded-3xl border border-slate-200 bg-white p-12 text-center shadow-sm">
+            <Target className="mx-auto h-12 w-12 text-slate-400" />
+            <h3 className="mt-4 text-xl font-black text-slate-900">No GS Paper I Questions Found</h3>
+            <p className="mt-2 text-slate-600">Published and active GS1 practice questions will appear here.</p>
+            <button
+              onClick={() => navigate("/upsc/prelims/practice")}
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-bold text-white transition hover:bg-emerald-600"
+            >
+              Return to Practice Hub
+            </button>
+          </div>
+        ) : activeQ ? (
+          <div className="rounded-[2.5rem] border border-slate-200 bg-white p-6 sm:p-10 shadow-xl">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-6 mb-6">
+              <div className="flex items-center gap-3">
+                <span className="rounded-xl bg-emerald-50 px-3.5 py-1.5 text-xs font-black text-emerald-700 uppercase tracking-widest">
+                  Q {currentIndex + 1} of {qList.length}
+                </span>
+                {activeQ.subject && (
+                  <span className="rounded-xl bg-slate-100 px-3.5 py-1.5 text-xs font-bold text-slate-700">
+                    {activeQ.subject}
+                  </span>
+                )}
+              </div>
+              <button
+                onClick={() => handleToggleBookmark(activeQ._id)}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+                  bookmarks[activeQ._id] ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
+              >
+                {bookmarks[activeQ._id] ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
+                {bookmarks[activeQ._id] ? 'Bookmarked' : 'Bookmark'}
+              </button>
+            </div>
+            <div className="text-lg font-medium text-slate-900 leading-relaxed mb-8 whitespace-pre-wrap">
+              {activeQ.questionText}
+            </div>
+            <div className="space-y-4 mb-8">
+              {(() => {
+                const opts = activeQ.options;
+                let optEntries = [];
+                if (Array.isArray(opts)) {
+                  optEntries = opts.map((o, idx) => ({
+                    key: o.label || String.fromCharCode(65 + idx),
+                    text: o.text || o
+                  }));
+                } else if (opts && typeof opts === 'object') {
+                  optEntries = Object.entries(opts).map(([k, v]) => ({
+                    key: k.toUpperCase(),
+                    text: v
+                  }));
+                }
+                return optEntries.map(opt => {
+                  const isSelected = answers[activeQ._id] === opt.key;
+                  const isSub = submitted[activeQ._id];
+                  const isCorrectOpt = opt.key.toUpperCase() === (activeQ.correctAnswer || "").toUpperCase();
+
+                  let btnStyle = "border-slate-200 bg-white hover:border-emerald-500 text-slate-800";
+                  if (isSub) {
+                    if (isCorrectOpt) {
+                      btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold";
+                    } else if (isSelected && !isCorrectOpt) {
+                      btnStyle = "border-red-500 bg-red-50 text-red-900 font-bold";
+                    } else {
+                      btnStyle = "border-slate-200 bg-slate-50 text-slate-500 opacity-75";
+                    }
+                  } else if (isSelected) {
+                    btnStyle = "border-emerald-600 bg-emerald-50 text-emerald-900 font-bold ring-2 ring-emerald-600/20";
+                  }
+
+                  return (
+                    <button
+                      key={opt.key}
+                      onClick={() => handleSelectOption(activeQ._id, opt.key)}
+                      disabled={isSub}
+                      className={`w-full flex items-start gap-4 rounded-2xl border-2 p-5 text-left transition-all ${btnStyle}`}
+                    >
+                      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-black uppercase ${
+                        isSelected || (isSub && isCorrectOpt) ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'
+                      }`}>
+                        {opt.key}
+                      </span>
+                      <span className="flex-1 text-base leading-relaxed">{opt.text}</span>
+                      {isSub && isCorrectOpt && <CheckCircle2 className="h-6 w-6 text-emerald-600 shrink-0" />}
+                      {isSub && isSelected && !isCorrectOpt && <XCircle className="h-6 w-6 text-red-600 shrink-0" />}
+                    </button>
+                  );
+                });
+              })()}
+            </div>
+
+            {!submitted[activeQ._id] ? (
+              <div className="flex justify-end">
+                <button
+                  onClick={() => handleSubmitAnswer(activeQ)}
+                  disabled={!answers[activeQ._id]}
+                  className="inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-8 py-4 text-sm font-black text-white shadow-xl shadow-emerald-600/20 transition hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Submit Answer
+                </button>
+              </div>
+            ) : (
+              <div className={`rounded-2xl p-6 mb-8 ${
+                (answers[activeQ._id] || "").toUpperCase() === (activeQ.correctAnswer || "").toUpperCase()
+                  ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
+                  : 'bg-red-50 border border-red-200 text-red-900'
+              }`}>
+                <div className="flex items-center gap-2 font-black text-base mb-2">
+                  {(answers[activeQ._id] || "").toUpperCase() === (activeQ.correctAnswer || "").toUpperCase() ? (
+                    <>
+                      <CheckCircle2 className="h-6 w-6 text-emerald-600" /> Correct Answer!
+                    </>
+                  ) : (
+                    <>
+                      <XCircle className="h-6 w-6 text-red-600" /> Incorrect. Correct Answer is Option {activeQ.correctAnswer}
+                    </>
+                  )}
+                </div>
+                {activeQ.explanation && (
+                  <p className="mt-2 text-sm leading-relaxed opacity-90 whitespace-pre-wrap">
+                    <strong className="font-bold">Explanation: </strong> {activeQ.explanation}
+                  </p>
+                )}
+              </div>
+            )}
+
+            <div className="flex items-center justify-between border-t border-slate-100 pt-6 mt-8">
+              <button
+                onClick={() => setCurrentIndex(prev => Math.max(0, prev - 1))}
+                disabled={currentIndex === 0}
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-5 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-200 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <ChevronLeft size={18} /> Previous Question
+              </button>
+              <button
+                onClick={() => setCurrentIndex(prev => Math.min(qList.length - 1, prev + 1))}
+                disabled={currentIndex === qList.length - 1}
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-bold text-white transition hover:bg-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Next Question <ChevronRight size={18} />
+              </button>
+            </div>
+
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
+
   return (
     <div className="mx-auto max-w-7xl p-4 sm:p-8">
       {/* Hero Section */}
@@ -203,7 +381,7 @@ const UPSCPrelimsPractice = () => {
         <div className="grid gap-8 lg:grid-cols-2">
           {/* GS1 Card */}
           <button
-            onClick={() => window.location.href = "/upsc/prelims/gs1"}
+            onClick={() => navigate("/upsc/prelims/practice/gs1")}
             className="group relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-8 text-left shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
           >
             <div className="mb-6 flex items-center justify-between">

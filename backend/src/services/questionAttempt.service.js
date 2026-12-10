@@ -9,6 +9,7 @@ import QuestionAttemptRepository from "../repositories/questionAttempt.repositor
 import PracticeAccessService from "./practiceAccess.service.js";
 
 import ApiError from "../utils/ApiError.js";
+import { filterAttemptsByActiveExam } from "../utils/examResolver.js";
 
 class QuestionAttemptService {
   // ==========================================
@@ -202,7 +203,11 @@ class QuestionAttemptService {
       throw new ApiError(401, "Student authentication required.");
     }
 
-    return QuestionAttemptRepository.findByStudent(studentId);
+    const studentProfile = await StudentProfile.findOne({ user: studentId }).populate("activeExam");
+    const activeExamCode = studentProfile?.activeExam?.code;
+
+    const attempts = await QuestionAttemptRepository.findByStudent(studentId);
+    return filterAttemptsByActiveExam(attempts, activeExamCode);
   }
 
   // ==========================================
@@ -291,16 +296,46 @@ class QuestionAttemptService {
       throw new ApiError(401, "Student authentication required.");
     }
 
-    const analytics =
-      await QuestionAttemptRepository.getStudentAnalytics(studentId);
+    const studentProfile = await StudentProfile.findOne({ user: studentId }).populate("activeExam");
+    const activeExamCode = studentProfile?.activeExam?.code;
 
-    const overall = analytics.overall?.[0] || {
-      totalAttempts: 0,
-      correctAnswers: 0,
-      wrongAnswers: 0,
-      totalScore: 0,
-      totalTime: 0,
-    };
+    const attempts = await QuestionAttemptRepository.findByStudent(studentId);
+    const filteredAttempts = filterAttemptsByActiveExam(attempts, activeExamCode).filter(a => a.isAttempted !== false);
+
+    let totalAttempts = filteredAttempts.length;
+    let correctAnswers = 0;
+    let wrongAnswers = 0;
+    let totalScore = 0;
+    let totalTime = 0;
+
+    const subjectMap = {};
+    const chapterMap = {};
+
+    filteredAttempts.forEach((a) => {
+      const isCorr = a.isCorrect === true;
+      if (isCorr) correctAnswers++; else wrongAnswers++;
+      totalScore += Number(a.marksObtained || 0);
+      totalTime += Number(a.timeTaken || 0);
+
+      const subj = a.subject || "General";
+      if (!subjectMap[subj]) {
+        subjectMap[subj] = { subject: subj, totalAttempts: 0, correctAnswers: 0, wrongAnswers: 0, score: 0, totalTime: 0 };
+      }
+      subjectMap[subj].totalAttempts++;
+      if (isCorr) subjectMap[subj].correctAnswers++; else subjectMap[subj].wrongAnswers++;
+      subjectMap[subj].score += Number(a.marksObtained || 0);
+      subjectMap[subj].totalTime += Number(a.timeTaken || 0);
+
+      const chap = a.chapter || "General";
+      const chapKey = `${subj}___${chap}`;
+      if (!chapterMap[chapKey]) {
+        chapterMap[chapKey] = { subject: subj, chapter: chap, totalAttempts: 0, correctAnswers: 0, wrongAnswers: 0, score: 0, totalTime: 0 };
+      }
+      chapterMap[chapKey].totalAttempts++;
+      if (isCorr) chapterMap[chapKey].correctAnswers++; else chapterMap[chapKey].wrongAnswers++;
+      chapterMap[chapKey].score += Number(a.marksObtained || 0);
+      chapterMap[chapKey].totalTime += Number(a.timeTaken || 0);
+    });
 
     const calculateAccuracy = (correct, total) => {
       if (!total) {
@@ -310,60 +345,40 @@ class QuestionAttemptService {
       return Number(((correct / total) * 100).toFixed(1));
     };
 
-    const subjects = analytics.subjects.map((item) => ({
-      subject: item._id,
-
+    const subjects = Object.values(subjectMap).sort((a, b) => b.totalAttempts - a.totalAttempts).map((item) => ({
+      subject: item.subject,
       totalAttempts: item.totalAttempts,
-
       correctAnswers: item.correctAnswers,
-
       wrongAnswers: item.wrongAnswers,
-
       score: item.score,
-
       totalTime: item.totalTime,
-
       accuracy: calculateAccuracy(item.correctAnswers, item.totalAttempts),
     }));
 
-    const chapters = analytics.chapters.map((item) => ({
-      subject: item._id.subject,
-
-      chapter: item._id.chapter,
-
+    const chapters = Object.values(chapterMap).sort((a, b) => b.totalAttempts - a.totalAttempts).slice(0, 50).map((item) => ({
+      subject: item.subject,
+      chapter: item.chapter,
       totalAttempts: item.totalAttempts,
-
       correctAnswers: item.correctAnswers,
-
       wrongAnswers: item.wrongAnswers,
-
       score: item.score,
-
       totalTime: item.totalTime,
-
       accuracy: calculateAccuracy(item.correctAnswers, item.totalAttempts),
     }));
 
     return {
       overall: {
-        totalAttempts: overall.totalAttempts,
-
-        correctAnswers: overall.correctAnswers,
-
-        wrongAnswers: overall.wrongAnswers,
-
-        totalScore: overall.totalScore,
-
-        totalTime: overall.totalTime,
-
+        totalAttempts,
+        correctAnswers,
+        wrongAnswers,
+        totalScore,
+        totalTime,
         accuracy: calculateAccuracy(
-          overall.correctAnswers,
-          overall.totalAttempts,
+          correctAnswers,
+          totalAttempts,
         ),
       },
-
       subjects,
-
       chapters,
     };
   }

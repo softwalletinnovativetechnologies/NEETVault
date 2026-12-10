@@ -22,7 +22,6 @@ const practiceAccessSchema = new mongoose.Schema(
 
     subject: {
       type: String,
-      enum: ["Biology", "Physics", "Chemistry"],
       required: true,
       index: true,
     },

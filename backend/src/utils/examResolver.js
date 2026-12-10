@@ -36,3 +36,38 @@ export const resolveExamIdAndCode = async (incomingExam) => {
     examCode: examDoc ? examDoc.code : "NEET_UG",
   };
 };
+
+/**
+ * Helper to filter question attempts by active exam strict isolation rules.
+ */
+export const filterAttemptsByActiveExam = (attempts, activeExamCode) => {
+  if (!activeExamCode) return attempts;
+  const upperActive = activeExamCode.toUpperCase();
+
+  return attempts.filter((a) => {
+    const attExamCode = a.examCode || a.exam?.code;
+    const qExamCode = a.question?.examCode || a.question?.exam?.code;
+
+    // If attempt has an explicit examCode, it must match activeExamCode
+    if (attExamCode) {
+      if (attExamCode.toUpperCase() !== upperActive) return false;
+    }
+
+    // If question has an explicit examCode, it must match activeExamCode
+    if (qExamCode) {
+      if (qExamCode.toUpperCase() !== upperActive) return false;
+    }
+
+    // Exclude missing/conflicting legacy associations for UPSC or other distinct exams
+    if (!attExamCode && !qExamCode) {
+      if (upperActive === "UPSC_CSE") {
+        if (["BIOLOGY", "PHYSICS", "CHEMISTRY"].includes((a.subject || "").toUpperCase())) {
+          return false;
+        }
+      }
+    }
+
+    return true;
+  });
+};
+

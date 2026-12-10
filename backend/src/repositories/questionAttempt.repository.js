@@ -22,7 +22,11 @@ class QuestionAttemptRepository {
     })
       .populate(
         "question",
-        "questionText options subject chapter difficulty explanation correctAnswer questionType examYear",
+        "questionText options subject chapter difficulty explanation correctAnswer questionType examYear examCode",
+      )
+      .populate(
+        "exam",
+        "code name",
       )
       .sort({ attemptedAt: -1 });
   }
@@ -92,14 +96,79 @@ class QuestionAttemptRepository {
   // STUDENT ANALYTICS
   // ==========================================
 
-  async getStudentAnalytics(studentId) {
+  async getStudentAnalytics(studentId, activeExamCode = null) {
+    const matchQuery = {
+      student: studentId,
+      isAttempted: true,
+    };
+
     const result = await QuestionAttempt.aggregate([
       {
-        $match: {
-          student: studentId,
-          isAttempted: true,
+        $match: matchQuery,
+      },
+
+      {
+        $lookup: {
+          from: "questions",
+          localField: "question",
+          foreignField: "_id",
+          as: "questionObj",
         },
       },
+
+      {
+        $unwind: {
+          path: "$questionObj",
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+
+      {
+        $lookup: {
+          from: "exams",
+          localField: "exam",
+          foreignField: "_id",
+          as: "examObj",
+        },
+      },
+
+      {
+        $unwind: {
+          path: "$examObj",
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+
+      ...(activeExamCode ? [{
+        $match: {
+          $expr: {
+            $cond: {
+              if: { $ne: [{ $ifNull: ["$examCode", ""] }, ""] },
+              then: { $eq: [{ $toUpper: "$examCode" }, activeExamCode.toUpperCase()] },
+              else: {
+                $cond: {
+                  if: { $ne: [{ $ifNull: ["$examObj.code", ""] }, ""] },
+                  then: { $eq: [{ $toUpper: "$examObj.code" }, activeExamCode.toUpperCase()] },
+                  else: {
+                    $cond: {
+                      if: { $ne: [{ $ifNull: ["$questionObj.examCode", ""] }, ""] },
+                      then: { $eq: [{ $toUpper: "$questionObj.examCode" }, activeExamCode.toUpperCase()] },
+                      else: {
+                        $not: {
+                          $and: [
+                            { $eq: [activeExamCode.toUpperCase(), "UPSC_CSE"] },
+                            { $in: [{ $toUpper: "$subject" }, ["BIOLOGY", "PHYSICS", "CHEMISTRY"]] }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }] : []),
 
       {
         $facet: {
