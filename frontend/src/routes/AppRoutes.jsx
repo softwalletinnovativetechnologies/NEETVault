@@ -45,6 +45,10 @@ import AdminDashboard from "../pages/Admin/AdminDashboard/AdminDashboard";
 import ExamManagement from "../pages/Admin/ExamManagement/ExamManagement";
 import AdminSyllabusManagement from "../pages/Admin/Syllabus/AdminSyllabusManagement";
 import StudentSyllabus from "../pages/Student/Syllabus/StudentSyllabus";
+import AnnouncementsManagement from "../pages/Admin/Announcements/AnnouncementsManagement";
+import ReportsDashboard from "../pages/Admin/Reports/ReportsDashboard";
+import ActivityLogsPage from "../pages/Admin/ActivityLogs/ActivityLogsPage";
+
 
 import Questions from "../pages/Admin/Questions/Questions";
 import MockTestManagement from "../pages/Admin/MockTest/MockTestManagement";
@@ -166,6 +170,9 @@ const AppRoutes = () => {
           <Route path="/admin/mock-tests/attempts" element={<TestAttempts />} />
           <Route path="/admin/mock-tests/results" element={<StudentTestResults />} />
           <Route path="/admin/syllabus" element={<AdminSyllabusManagement />} />
+          <Route path="/admin/announcements" element={<AnnouncementsManagement />} />
+          <Route path="/admin/reports" element={<ReportsDashboard />} />
+          <Route path="/admin/activity-logs" element={<ActivityLogsPage />} />
         </Route>
       </Route>
 

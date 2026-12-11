@@ -29,6 +29,12 @@ import upscPYQRoutes from "./upscPYQ.routes.js";
 import upscCurrentAffairsRoutes from "./upscCurrentAffairs.routes.js";
 import upscDashboardRoutes from "./upscDashboard.routes.js";
 import studyPlannerRoutes from "./studyPlanner.routes.js";
+import notificationRoutes from "./notification.routes.js";
+import aiAssistantRoutes from "./aiAssistant.routes.js";
+import announcementRoutes from "./announcement.routes.js";
+import activityRoutes from "./activity.routes.js";
+import reportRoutes from "./report.routes.js";
+
 
 const router = Router();
 
@@ -101,12 +107,13 @@ router.use("/upsc/mains/essay", upscEssayRoutes);
 router.use("/upsc/mains/answer-writing", upscAnswerWritingRoutes);
 router.use("/upsc/optional", upscOptionalRoutes);
 router.use("/study-planner", studyPlannerRoutes);
-import notificationRoutes from "./notification.routes.js";
-import aiAssistantRoutes from "./aiAssistant.routes.js";
-
 router.use("/upsc/pyq", upscPYQRoutes);
 router.use("/notifications", notificationRoutes);
 router.use("/ai-assistant", aiAssistantRoutes);
+router.use("/announcements", announcementRoutes);
+router.use("/admin/activity-logs", activityRoutes);
+router.use("/admin/reports", reportRoutes);
+
 
 router.use("/upsc/admin", upscAdminRoutes);
 router.use("/upsc/current-affairs", upscCurrentAffairsRoutes);
