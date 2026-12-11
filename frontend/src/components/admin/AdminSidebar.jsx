@@ -16,6 +16,8 @@ import {
   X,
   Settings,
   BookCheck,
+  Megaphone,
+  Activity,
 } from "lucide-react";
 
 import { NavLink, useNavigate } from "react-router-dom";
@@ -142,6 +144,21 @@ const navigation = [
         label: "Syllabus Management",
         path: "/admin/syllabus",
         icon: BookCheck,
+      },
+      {
+        label: "Announcements",
+        path: "/admin/announcements",
+        icon: Megaphone,
+      },
+      {
+        label: "Reports",
+        path: "/admin/reports",
+        icon: BarChart3,
+      },
+      {
+        label: "Activity Logs",
+        path: "/admin/activity-logs",
+        icon: Activity,
       },
     ],
   },
