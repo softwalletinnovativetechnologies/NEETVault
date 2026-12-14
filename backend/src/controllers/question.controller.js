@@ -621,7 +621,15 @@ export const getPYQs = asyncHandler(async (req, res) => {
   if (req.user.role !== "admin") {
     // Exclude contaminated question text patterns, generated mock placeholders, and generic option templates (allowing mathematical expression for JEE Mathematics)
     filter.$and = filter.$and || [];
-    if (resolvedExamCode !== "UPSC_CSE") {
+    if (resolvedExamCode === "JEE_ADVANCED") {
+      filter.$and.push(
+        { questionText: { $exists: true, $nin: ["", null] } },
+        { questionText: { $not: /UPSC|reaction sequence|physical scenario|Mock Question/i } },
+        { questionText: { $not: /^NEET \d{4} (Chemistry|Physics|Biology) Question #\d+$/i } },
+        { questionText: { $regex: /^.{5,}$/ } },
+        { source: { $not: /UPSC/i } }
+      );
+    } else if (resolvedExamCode !== "UPSC_CSE") {
       filter.$and.push(
         { questionText: { $exists: true, $nin: ["", null] } },
         { questionText: { $not: /JEE Advanced|UPSC|reaction sequence|physical scenario|Mock Question/i } },
@@ -944,7 +952,15 @@ export const getPYQSubjects = asyncHandler(async (req, res) => {
 
     // Apply strict contamination blocker for subjects calculation as well (excluding 'mathematical expression' for engineering exams)
     filter.$and = filter.$and || [];
-    if (examCode !== "UPSC_CSE") {
+    if (examCode === "JEE_ADVANCED") {
+      filter.$and.push(
+        { questionText: { $exists: true, $nin: ["", null] } },
+        { questionText: { $not: /UPSC|reaction sequence|physical scenario|Mock Question/i } },
+        { questionText: { $not: /^NEET \d{4} (Chemistry|Physics|Biology) Question #\d+$/i } },
+        { questionText: { $regex: /^.{5,}$/ } },
+        { source: { $not: /UPSC/i } }
+      );
+    } else if (examCode !== "UPSC_CSE") {
       filter.$and.push(
         { questionText: { $exists: true, $nin: ["", null] } },
         { questionText: { $not: /JEE Advanced|UPSC|reaction sequence|physical scenario|Mock Question/i } },
@@ -1153,11 +1169,70 @@ export const getPYQFullPaper = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Invalid exam year.");
   }
 
-  const questions = await Question.find({
+  let examCode = req.query.examCode || req.user.activeExamCode || (req.user.activeExam && typeof req.user.activeExam === 'object' ? req.user.activeExam.code : null);
+  let examId = req.query.exam || req.user.activeExam;
+
+  if ((!examCode || !examId) && req.user && req.user.role !== "admin") {
+    const studentProfile = await StudentProfile.findOne({ user: req.user._id }).populate("activeExam");
+    if (studentProfile?.activeExam) {
+      if (!req.query.examCode) {
+        examCode = studentProfile.activeExam.code;
+      }
+      if (!req.query.exam) {
+        examId = studentProfile.activeExam._id;
+      }
+    }
+  }
+
+  if (req.query.examCode && req.query.examCode !== "ALL") {
+    const resolved = await resolveExamIdAndCode(req.query.examCode);
+    examCode = resolved.examCode;
+    examId = resolved.examId;
+  } else if (req.query.exam) {
+    const resolved = await resolveExamIdAndCode(req.query.exam);
+    examCode = resolved.examCode;
+    examId = resolved.examId;
+  } else if (!examCode && !examId && req.user && req.user.role !== "admin") {
+    const resolved = await resolveExamIdAndCode("NEET_UG");
+    examCode = resolved.examCode;
+    examId = resolved.examId;
+  }
+
+  const filter = {
     questionType: "PYQ",
     examYear,
     isActive: true,
-  })
+  };
+
+  if (req.user && req.user.role !== "admin") {
+    filter.isPublished = true;
+    if (examId) {
+      const rawExamId = typeof examId === 'object' && examId._id ? examId._id : examId;
+      filter.exam = rawExamId;
+    }
+    if (examCode) {
+      filter.examCode = examCode;
+    }
+
+    // Apply strict contamination blocker
+    filter.$and = filter.$and || [];
+    filter.$and.push(
+      { questionText: { $exists: true, $nin: ["", null] } },
+      { questionText: { $not: /JEE Advanced|JEE Main|UPSC|mathematical expression|reaction sequence|physical scenario|Mock Question/i } },
+      { questionText: { $not: /^NEET \d{4} (Chemistry|Physics|Biology) Question #\d+$/i } },
+      { questionText: { $regex: /^.{5,}$/ } },
+      { source: { $not: /JEE Advanced|JEE Main|UPSC/i } }
+    );
+  } else {
+    if (req.query.exam) {
+      filter.exam = req.query.exam;
+    }
+    if (req.query.examCode && req.query.examCode !== "ALL") {
+      filter.examCode = req.query.examCode;
+    }
+  }
+
+  const questions = await Question.find(filter)
     .select("-createdBy -__v")
     .sort({
       questionNumber: 1,
@@ -1165,7 +1240,7 @@ export const getPYQFullPaper = asyncHandler(async (req, res) => {
     .lean();
 
   if (!questions.length) {
-    throw new ApiError(404, `No PYQs found for NEET ${examYear}.`);
+    throw new ApiError(404, `No PYQs found for ${examCode || 'NEET'} ${examYear}.`);
   }
 
   const subjectCounts = questions.reduce((result, question) => {
@@ -1176,7 +1251,7 @@ export const getPYQFullPaper = asyncHandler(async (req, res) => {
 
   return res.status(200).json(
     new ApiResponse(200, "Full PYQ paper fetched successfully.", {
-      exam: "NEET",
+      exam: examCode || "NEET",
 
       year: examYear,
 

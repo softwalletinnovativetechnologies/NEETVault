@@ -114,9 +114,10 @@ const PYQBank = () => {
     : (user?.activeExam?.code && user.activeExam.code !== "UPSC_CSE" ? user.activeExam.code : "NEET_UG");
   const config = EXAM_CONFIG[activeExamCode] || EXAM_CONFIG.NEET_UG;
 
+  const isJeeAdvancedRoute = activeExamCode === "JEE_ADVANCED";
   const isJeemainRoute = activeExamCode === "JEE_MAIN";
-  const examTitlePrefix = isJeemainRoute ? "JEE Main" : (isUpscRoute ? "UPSC CSE" : "NEET");
-  const fullPapersHeading = isJeemainRoute ? "Full JEE Main Papers" : (isUpscRoute ? "Full UPSC Papers" : "Full NEET Papers");
+  const examTitlePrefix = isJeeAdvancedRoute ? "JEE Advanced" : (isJeemainRoute ? "JEE Main" : (isUpscRoute ? "UPSC CSE" : "NEET"));
+  const fullPapersHeading = isJeeAdvancedRoute ? "Full JEE Advanced Papers" : (isJeemainRoute ? "Full JEE Main Papers" : (isUpscRoute ? "Full UPSC Papers" : "Full NEET Papers"));
 
   // Diagnostic logging
   console.log("=== PROMPT 49 PYQ DIAGNOSTIC ===", {
@@ -636,11 +637,13 @@ const PYQBank = () => {
               </h1>
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 md:text-base">
-                {isJeemainRoute
-                  ? "Practice authentic JEE Main previous year questions by subject, year and chapter, or attempt an entire paper in exam mode."
-                  : isUpscRoute
-                    ? "Practice authentic UPSC CSE previous year questions by subject, year and chapter, or attempt an entire paper in exam mode."
-                    : "Practice authentic NEET previous year questions by subject, year and chapter, or attempt an entire paper in exam mode."}
+                {isJeeAdvancedRoute
+                  ? "Practice authentic JEE Advanced previous year questions by subject, year and chapter, or attempt an entire paper in exam mode."
+                  : isJeemainRoute
+                    ? "Practice authentic JEE Main previous year questions by subject, year and chapter, or attempt an entire paper in exam mode."
+                    : isUpscRoute
+                      ? "Practice authentic UPSC CSE previous year questions by subject, year and chapter, or attempt an entire paper in exam mode."
+                      : "Practice authentic NEET previous year questions by subject, year and chapter, or attempt an entire paper in exam mode."}
               </p>
             </div>
 
@@ -749,8 +752,12 @@ const PYQBank = () => {
                       </h3>
 
                       <p className="mt-2 text-sm leading-6 text-slate-500">
-                        {config?.description ||
-                          "Practice previous year questions."}
+                        {subject === "Mathematics"
+                          ? (isJeeAdvancedRoute
+                              ? "Practice JEE Advanced Mathematics previous year questions."
+                              : "Practice JEE Main Mathematics previous year questions.")
+                          : (config?.description ||
+                              "Practice previous year questions.")}
                       </p>
 
                       <div className="mt-6 inline-flex items-center gap-2 text-sm font-black text-emerald-600">
