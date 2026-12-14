@@ -902,6 +902,31 @@ export const getPYQSubjects = asyncHandler(async (req, res) => {
     }));
   }
 
+  if (examCode === "JEE_MAIN" || examCode === "JEE_ADVANCED") {
+    const canonicalJEESubjects = ["Physics", "Chemistry", "Mathematics"];
+    const subjectCounts = {};
+    for (const sub of canonicalJEESubjects) {
+      const subFilter = {
+        questionType: "PYQ",
+        isActive: true,
+        isPublished: true,
+        examCode: examCode,
+        subject: sub
+      };
+      if (examId) {
+        const rawExamId = typeof examId === 'object' && examId._id ? examId._id : examId;
+        subFilter.exam = rawExamId;
+      }
+      const count = await Question.countDocuments(subFilter);
+      subjectCounts[sub] = count;
+    }
+
+    return res.status(200).json(new ApiResponse(200, "PYQ subjects fetched successfully.", {
+      subjects: canonicalJEESubjects,
+      counts: subjectCounts
+    }));
+  }
+
   const filter = {
     questionType: "PYQ",
     isActive: true,

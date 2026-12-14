@@ -114,6 +114,10 @@ const PYQBank = () => {
     : (user?.activeExam?.code && user.activeExam.code !== "UPSC_CSE" ? user.activeExam.code : "NEET_UG");
   const config = EXAM_CONFIG[activeExamCode] || EXAM_CONFIG.NEET_UG;
 
+  const isJeemainRoute = activeExamCode === "JEE_MAIN";
+  const examTitlePrefix = isJeemainRoute ? "JEE Main" : (isUpscRoute ? "UPSC CSE" : "NEET");
+  const fullPapersHeading = isJeemainRoute ? "Full JEE Main Papers" : (isUpscRoute ? "Full UPSC Papers" : "Full NEET Papers");
+
   // Diagnostic logging
   console.log("=== PROMPT 49 PYQ DIAGNOSTIC ===", {
     pathname: location.pathname,
@@ -474,7 +478,7 @@ const PYQBank = () => {
       console.error("FULL PAPER ERROR:", err);
 
       setError(
-        err?.response?.data?.message || `Unable to load NEET ${year} paper.`,
+        err?.response?.data?.message || `Unable to load ${examTitlePrefix} ${year} paper.`,
       );
     } finally {
       setQuestionsLoading(false);
@@ -632,8 +636,11 @@ const PYQBank = () => {
               </h1>
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 md:text-base">
-                Practice authentic NEET previous year questions by subject, year
-                and chapter, or attempt an entire paper in exam mode.
+                {isJeemainRoute
+                  ? "Practice authentic JEE Main previous year questions by subject, year and chapter, or attempt an entire paper in exam mode."
+                  : isUpscRoute
+                    ? "Practice authentic UPSC CSE previous year questions by subject, year and chapter, or attempt an entire paper in exam mode."
+                    : "Practice authentic NEET previous year questions by subject, year and chapter, or attempt an entire paper in exam mode."}
               </p>
             </div>
 
@@ -762,7 +769,7 @@ const PYQBank = () => {
           <section>
             <div className="mb-5">
               <h2 className="text-2xl font-black text-slate-900">
-                Full NEET Papers
+                {fullPapersHeading}
               </h2>
 
               <p className="mt-1 text-sm text-slate-500">
@@ -791,7 +798,7 @@ const PYQBank = () => {
 
                       <div>
                         <p className="text-lg font-black text-slate-900">
-                          NEET {year}
+                          {examTitlePrefix} {year}
                         </p>
 
                         <p className="mt-0.5 text-xs font-semibold text-slate-400">
@@ -833,7 +840,7 @@ const PYQBank = () => {
 
                 <div>
                   <h2 className="text-xl font-black text-slate-900">
-                    {selectedSubject ? selectedSubject : `NEET ${selectedYear}`}
+                    {selectedSubject ? selectedSubject : `${examTitlePrefix} ${selectedYear}`}
                   </h2>
 
                   <p className="mt-1 text-xs font-semibold text-slate-400">
@@ -841,7 +848,7 @@ const PYQBank = () => {
                       ? selectedChapter
                       : selectedSubject
                         ? selectedYear
-                          ? `NEET ${selectedYear} • Subject-wise PYQs`
+                          ? `${examTitlePrefix} ${selectedYear} • Subject-wise PYQs`
                           : "Subject-wise PYQs"
                         : "Complete Previous Year Paper"}
                   </p>
