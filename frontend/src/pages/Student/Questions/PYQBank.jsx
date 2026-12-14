@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams, useNavigate, useLocation } from "react-router-dom";
+
 import {
   ArrowLeft,
   Atom,
@@ -10,13 +12,24 @@ import {
   FileText,
   FlaskConical,
   Leaf,
+  Sigma,
   Play,
   RefreshCw,
   Search,
   Sparkles,
+  Landmark,
+  Globe,
+  TrendingUp,
+  ShieldCheck,
+  Cpu,
+  Users,
+  Trees,
+  CloudRain,
 } from "lucide-react";
 
 import questionService from "../../../services/questionService";
+import { useAuth } from "../../../contexts/AuthContext";
+import { EXAM_CONFIG } from "../../../config/examConfig";
 import QuestionSolver from "./QuestionSolver";
 
 // ==========================================
@@ -39,6 +52,44 @@ const subjectConfig = {
     icon: FlaskConical,
     description: "Practice Physical, Organic and Inorganic Chemistry PYQs.",
   },
+
+  Mathematics: {
+    icon: Sigma,
+    description: "Practice JEE Main Mathematics previous year questions.",
+  },
+
+  History: {
+    icon: Landmark,
+    description: "Ancient, Medieval, Modern Indian History and Art & Culture PYQs.",
+  },
+  Geography: {
+    icon: Globe,
+    description: "Physical, Indian, and World Geography PYQs.",
+  },
+  Economy: {
+    icon: TrendingUp,
+    description: "Indian Economy, Growth, Budget, and Banking PYQs.",
+  },
+  Polity: {
+    icon: ShieldCheck,
+    description: "Indian Constitution, Governance, Polity, and IR PYQs.",
+  },
+  "General Science": {
+    icon: Cpu,
+    description: "Science & Technology, Space, Biotech, and General Science PYQs.",
+  },
+  "Social Development": {
+    icon: Users,
+    description: "Society, Social Justice, Ethics, and Governance PYQs.",
+  },
+  Biodiversity: {
+    icon: Trees,
+    description: "Ecology, Environment, Biodiversity, and Wildlife PYQs.",
+  },
+  "Climate Change": {
+    icon: CloudRain,
+    description: "Climate Change, Global Warming, and Disaster Management PYQs.",
+  },
 };
 
 // ==========================================
@@ -46,6 +97,32 @@ const subjectConfig = {
 // ==========================================
 
 const PYQBank = () => {
+  // ==========================================
+  // ROUTER & AUTH
+  // ==========================================
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const urlSubject = searchParams.get("subject") || "";
+  const urlYear = searchParams.get("year") || "";
+
+  const { user } = useAuth();
+  const isUpscRoute = location.pathname.startsWith("/upsc");
+  const activeExamCode = isUpscRoute 
+    ? "UPSC_CSE" 
+    : (user?.activeExam?.code && user.activeExam.code !== "UPSC_CSE" ? user.activeExam.code : "NEET_UG");
+  const config = EXAM_CONFIG[activeExamCode] || EXAM_CONFIG.NEET_UG;
+
+  // Diagnostic logging
+  console.log("=== PROMPT 49 PYQ DIAGNOSTIC ===", {
+    pathname: location.pathname,
+    search: location.search,
+    urlSubject,
+    urlYear,
+    examCode: activeExamCode,
+  });
+
   // ==========================================
   // DATA
   // ==========================================
@@ -59,8 +136,8 @@ const PYQBank = () => {
   // FILTERS
   // ==========================================
 
-  const [selectedSubject, setSelectedSubject] = useState("");
-  const [selectedYear, setSelectedYear] = useState("");
+  const [selectedSubject, setSelectedSubject] = useState(urlSubject);
+  const [selectedYear, setSelectedYear] = useState(urlYear);
   const [selectedChapter, setSelectedChapter] = useState("");
   const [search, setSearch] = useState("");
 
@@ -68,7 +145,7 @@ const PYQBank = () => {
   // VIEW
   // ==========================================
 
-  const [view, setView] = useState("home");
+  const [view, setView] = useState(urlSubject || urlYear ? "questions" : "home");
   const [solverOpen, setSolverOpen] = useState(false);
 
   // ==========================================
@@ -102,20 +179,37 @@ const PYQBank = () => {
         setError("");
 
         const [subjectsResponse, yearsResponse] = await Promise.all([
-          questionService.getPYQSubjects(),
-          questionService.getPYQYears(),
+          questionService.getPYQSubjects({ examCode: activeExamCode }),
+          questionService.getPYQYears({ examCode: activeExamCode }),
         ]);
 
         const subjectsData = subjectsResponse?.data ?? [];
         const yearsData = yearsResponse?.data ?? [];
 
-        setSubjects(
-          Array.isArray(subjectsData)
-            ? subjectsData
-            : Array.isArray(subjectsData?.subjects)
-              ? subjectsData.subjects
-              : [],
-        );
+        let subjectsArray = [];
+        let countsMap = {};
+
+        if (Array.isArray(subjectsData)) {
+          subjectsArray = subjectsData;
+        } else if (subjectsData && typeof subjectsData === 'object') {
+          if (Array.isArray(subjectsData.subjects)) {
+            subjectsArray = subjectsData.subjects;
+          }
+          if (subjectsData.counts && typeof subjectsData.counts === 'object') {
+            countsMap = subjectsData.counts;
+          }
+        }
+
+        const defaultSubjects = config.subjects.map((s) => s.name);
+        const sourceSubjects = subjectsArray.length > 0 ? subjectsArray : defaultSubjects;
+        const mergedSubjects = defaultSubjects.map(sub => {
+          return {
+            name: sub,
+            count: countsMap[sub] !== undefined ? countsMap[sub] : (sourceSubjects.includes(sub) ? 1 : 0)
+          };
+        });
+
+        setSubjects(mergedSubjects);
 
         setYears(
           Array.isArray(yearsData)
@@ -127,6 +221,9 @@ const PYQBank = () => {
       } catch (err) {
         console.error("PYQ FILTER ERROR:", err);
 
+        const defaultSubjects = config.subjects.map((s) => s.name);
+        setSubjects(defaultSubjects);
+
         setError(
           err?.response?.data?.message ||
             "Unable to load Previous Year Question data.",
@@ -137,10 +234,36 @@ const PYQBank = () => {
     };
 
     loadFilters();
-  }, []);
+  }, [activeExamCode, config]);
 
   // ==========================================
   // LOAD CHAPTERS
+  // ==========================================
+  // SYNCHRONIZE URL WITH STATE & FETCH
+  // ==========================================
+
+  useEffect(() => {
+    const sub = searchParams.get("subject") || "";
+    const yr = searchParams.get("year") || "";
+
+    const decodedSub = decodeURIComponent(sub).trim();
+
+    setSelectedSubject(decodedSub);
+    setSelectedYear(yr);
+
+    if (decodedSub) {
+      setView("questions");
+      loadChapters({ subject: decodedSub, year: yr });
+      loadQuestions({ subject: decodedSub, year: yr, chapter: "", pageNumber: 1 });
+    } else if (yr) {
+      setView("questions");
+      openFullPaper(yr, false);
+    } else {
+      setView("home");
+      setQuestions([]);
+      setChapters([]);
+    }
+  }, [searchParams]);
   // ==========================================
 
   const loadChapters = async ({ subject = "", year = "" } = {}) => {
@@ -155,6 +278,7 @@ const PYQBank = () => {
       const response = await questionService.getPYQChapters({
         subject,
         year,
+        examCode: activeExamCode,
       });
 
       const data = response?.data ?? [];
@@ -196,6 +320,7 @@ const PYQBank = () => {
         chapter,
         page: pageNumber,
         limit: QUESTIONS_PER_PAGE,
+        examCode: activeExamCode,
       });
 
       const data = response?.data ?? {};
@@ -252,84 +377,42 @@ const PYQBank = () => {
   };
 
   // ==========================================
-  // SUBJECT CHANGE
+  // SUBJECT CHANGE (URL NAVIGATION)
   // ==========================================
 
-  const handleSubjectChange = async (subject) => {
-    setSelectedSubject(subject);
-    setSelectedYear("");
+  const handleSubjectChange = (subject) => {
     setSelectedChapter("");
     setPage(1);
     setSearch("");
     setError("");
 
     if (!subject) {
-      setChapters([]);
-      setQuestions([]);
-      setView("home");
-      setTotalPages(1);
-      setTotalQuestions(0);
+      setSearchParams({});
       return;
     }
 
-    // Load chapters
-    await loadChapters({
-      subject,
-      year: "",
-    });
-
-    // IMPORTANT:
-    // Directly open subject questions.
-    await loadQuestions({
-      subject,
-      year: "",
-      chapter: "",
-      pageNumber: 1,
-    });
+    setSearchParams({ subject });
   };
 
   // ==========================================
-  // YEAR CHANGE
+  // YEAR CHANGE (URL NAVIGATION)
   // ==========================================
 
-  const handleYearChange = async (year) => {
-    setSelectedYear(year);
+  const handleYearChange = (year) => {
     setSelectedChapter("");
     setPage(1);
     setSearch("");
     setError("");
 
-    if (!selectedSubject) {
-      // If no subject is selected,
-      // year means complete paper/filter.
-      if (year) {
-        await loadQuestions({
-          subject: "",
-          year,
-          chapter: "",
-          pageNumber: 1,
-        });
-      } else {
-        setView("home");
-        setQuestions([]);
-      }
+    const params = {};
+    if (selectedSubject) params.subject = selectedSubject;
+    if (year) params.year = year;
 
-      return;
+    if (Object.keys(params).length === 0) {
+      setSearchParams({});
+    } else {
+      setSearchParams(params);
     }
-
-    // Reload chapters according to subject + year
-    await loadChapters({
-      subject: selectedSubject,
-      year,
-    });
-
-    // Reload questions
-    await loadQuestions({
-      subject: selectedSubject,
-      year,
-      chapter: "",
-      pageNumber: 1,
-    });
   };
 
   // ==========================================
@@ -353,7 +436,12 @@ const PYQBank = () => {
   // FULL PAPER
   // ==========================================
 
-  const openFullPaper = async (year) => {
+  const openFullPaper = async (year, updateUrl = true) => {
+    if (updateUrl) {
+      setSearchParams({ year });
+      return;
+    }
+
     try {
       setQuestionsLoading(true);
       setError("");
@@ -374,7 +462,6 @@ const PYQBank = () => {
       }
 
       setQuestions(loadedQuestions);
-
       setSelectedSubject("");
       setSelectedYear(year);
       setSelectedChapter("");
@@ -382,7 +469,6 @@ const PYQBank = () => {
       setTotalQuestions(loadedQuestions.length);
       setTotalPages(1);
       setPage(1);
-
       setView("questions");
     } catch (err) {
       console.error("FULL PAPER ERROR:", err);
@@ -422,6 +508,7 @@ const PYQBank = () => {
   // ==========================================
 
   const goBack = () => {
+    setSearchParams({});
     setView("home");
     setSolverOpen(false);
 
@@ -507,6 +594,25 @@ const PYQBank = () => {
 
   return (
     <div className="space-y-7">
+      {/* ========================================
+          TEMPORARY VISIBLE DEBUG SECTION (Prompt 50 Requirement 4)
+      ======================================== */}
+      <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4 text-xs font-mono text-amber-900 shadow-sm">
+        <div className="font-bold uppercase tracking-wider text-amber-800 mb-1 flex items-center justify-between">
+          <span>🔍 PYQ Forensic Debugger (Prompt 50)</span>
+          <span className="bg-amber-200 px-2 py-0.5 rounded text-[10px]">Active Runtime Diagnostic</span>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-2">
+          <div><span className="text-amber-700">Pathname:</span> {location.pathname}</div>
+          <div><span className="text-amber-700">Search:</span> {location.search || "(none)"}</div>
+          <div><span className="text-amber-700">Resolved Subject:</span> {selectedSubject || "(None)"}</div>
+          <div><span className="text-amber-700">Exam Code:</span> {activeExamCode}</div>
+          <div><span className="text-amber-700">Selected View:</span> {view}</div>
+          <div><span className="text-amber-700">Loading Status:</span> {questionsLoading ? "Loading..." : (loading ? "Filter Loading..." : "Idle")}</div>
+          <div><span className="text-amber-700">Question Count:</span> {questions.length} (Total: {totalQuestions})</div>
+          <div><span className="text-amber-700">API/Render Error:</span> {error || "None"}</div>
+        </div>
+      </div>
       {/* ========================================
           HERO
       ======================================== */}
@@ -600,7 +706,9 @@ const PYQBank = () => {
               />
             ) : (
               <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-                {subjects.map((subject) => {
+                {subjects.map((item) => {
+                  const subject = typeof item === 'object' ? item.name : item;
+                  const count = typeof item === 'object' ? (item.count || 0) : null;
                   const config = subjectConfig[subject];
 
                   const Icon = config?.icon || BookOpen;
@@ -616,6 +724,12 @@ const PYQBank = () => {
                         <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 transition group-hover:bg-emerald-600 group-hover:text-white">
                           <Icon size={27} />
                         </div>
+
+                        {count !== null && (
+                          <span className="rounded-xl bg-emerald-50 px-3 py-1 text-xs font-black text-emerald-700">
+                            {count} {count === 1 ? 'Question' : 'Questions'}
+                          </span>
+                        )}
 
                         <ChevronRight
                           size={21}
@@ -870,12 +984,16 @@ const PYQBank = () => {
                   className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-200 hover:shadow-lg md:p-7"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap gap-2">
-                      <span className="rounded-lg bg-slate-100 px-3 py-1.5 text-[11px] font-black text-slate-600">
-                        Q
-                        {question.questionNumber ||
-                          (page - 1) * QUESTIONS_PER_PAGE + index + 1}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-black text-white">
+                        #{ (page - 1) * QUESTIONS_PER_PAGE + index + 1 }
                       </span>
+
+                      {question.examYear && (
+                        <span className="rounded-lg bg-purple-50 px-3 py-1.5 text-[11px] font-black text-purple-700">
+                          NEET {question.examYear} · Q{question.questionNumber || '—'}
+                        </span>
+                      )}
 
                       <span className="rounded-lg bg-emerald-50 px-3 py-1.5 text-[11px] font-black text-emerald-700">
                         {question.subject}
@@ -884,12 +1002,6 @@ const PYQBank = () => {
                       {question.chapter && (
                         <span className="rounded-lg bg-blue-50 px-3 py-1.5 text-[11px] font-black text-blue-700">
                           {question.chapter}
-                        </span>
-                      )}
-
-                      {question.examYear && (
-                        <span className="rounded-lg bg-purple-50 px-3 py-1.5 text-[11px] font-black text-purple-700">
-                          NEET {question.examYear}
                         </span>
                       )}
                     </div>
@@ -1014,6 +1126,8 @@ const PYQBank = () => {
 // ==========================================
 
 const SelectBox = ({ value, options, placeholder, onChange }) => {
+  const safeOptions = Array.isArray(options) ? options : [];
+
   return (
     <div className="relative">
       <select
@@ -1023,11 +1137,20 @@ const SelectBox = ({ value, options, placeholder, onChange }) => {
       >
         <option value="">{placeholder}</option>
 
-        {options.map((option) => (
-          <option key={option} value={option}>
-            {option}
-          </option>
-        ))}
+        {safeOptions.map((option, index) => {
+          if (option === null || option === undefined) return null;
+
+          const optionValue = typeof option === "string" ? option : (option?.name ?? String(option));
+          const optionLabel = typeof option === "string" ? option : (option?.name ?? String(option));
+          const optionCount = typeof option === "object" && option !== null && option.count !== undefined ? ` (${option.count})` : "";
+          const uniqueKey = typeof option === "string" ? option : (option?.name ?? `option-${index}`);
+
+          return (
+            <option key={uniqueKey} value={optionValue}>
+              {optionLabel}{optionCount}
+            </option>
+          );
+        })}
       </select>
 
       <ChevronDown

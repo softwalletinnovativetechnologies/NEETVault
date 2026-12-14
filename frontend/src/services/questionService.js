@@ -101,8 +101,10 @@ const questionService = {
   // PYQ SUBJECTS
   // =========================================================
 
-  getPYQSubjects: async () => {
-    const response = await api.get("/questions/pyq/subjects");
+  getPYQSubjects: async (params = {}) => {
+    const response = await api.get("/questions/pyq/subjects", {
+      params,
+    });
 
     return response.data;
   },
@@ -111,8 +113,10 @@ const questionService = {
   // PYQ YEARS
   // =========================================================
 
-  getPYQYears: async () => {
-    const response = await api.get("/questions/pyq/years");
+  getPYQYears: async (params = {}) => {
+    const response = await api.get("/questions/pyq/years", {
+      params,
+    });
 
     return response.data;
   },
