@@ -87,6 +87,8 @@ class QuestionRepository {
       questionType: "PRACTICE",
       subject,
       isActive: true,
+      questionText: { $exists: true, $ne: "" },
+      correctAnswer: { $in: ["A", "B", "C", "D"] },
     };
 
     // Students can only see published questions
@@ -94,9 +96,15 @@ class QuestionRepository {
       filter.isPublished = true;
     }
 
-    // Ensure exam isolation for students
+    // Ensure exam isolation for students (matching both ObjectId exam and examCode)
     if (user && user.role !== "admin" && user.activeExam) {
-      filter.exam = user.activeExam;
+      if (typeof user.activeExam === "object" || (typeof user.activeExam === "string" && user.activeExam.length === 24)) {
+        filter.$or = [{ exam: user.activeExam }, { examCode: "NEET_UG" }];
+      } else {
+        filter.$or = [{ examCode: user.activeExam }, { examCode: "NEET_UG" }];
+      }
+    } else {
+      filter.$or = [{ examCode: "NEET_UG" }, { examCode: { $exists: false } }, { examCode: null }];
     }
 
     // ------------------------------------------
@@ -134,6 +142,8 @@ class QuestionRepository {
       questionType: "PRACTICE",
       subject,
       isActive: true,
+      questionText: { $exists: true, $ne: "" },
+      correctAnswer: { $in: ["A", "B", "C", "D"] },
     };
 
     // Students can only see published questions
@@ -141,9 +151,15 @@ class QuestionRepository {
       filter.isPublished = true;
     }
 
-    // Ensure exam isolation for students
+    // Ensure exam isolation for students (matching both ObjectId exam and examCode)
     if (user && user.role !== "admin" && user.activeExam) {
-      filter.exam = user.activeExam;
+      if (typeof user.activeExam === "object" || (typeof user.activeExam === "string" && user.activeExam.length === 24)) {
+        filter.$or = [{ exam: user.activeExam }, { examCode: "NEET_UG" }];
+      } else {
+        filter.$or = [{ examCode: user.activeExam }, { examCode: "NEET_UG" }];
+      }
+    } else {
+      filter.$or = [{ examCode: "NEET_UG" }, { examCode: { $exists: false } }, { examCode: null }];
     }
 
     return Question.countDocuments(filter);

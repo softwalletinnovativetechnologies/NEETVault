@@ -1,0 +1,2646 @@
+{
+  "prompt": "PROMPT 41",
+  "timestamp": 1797223091450,
+  "actions": [
+    {
+      "id": "6b1d340fd6c29ca69c87b474",
+      "originalText": "An explosion breaks a rock into three parts in a horizontal plane. Two of them go off at right angles to each other. The first part of mass 1 kg moves with a speed of 12 m s 1 and the second part of mass 2 kg moves with 8 m s 1 speed. If the third part flies off with 4 m s 1 speed, then its mass is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Laws of Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b479",
+      "originalText": "A small object of uniform density rolls up a curved surface with an initial velocity 'v'. It reaches upto a maximum height of with respect to the initial position. The object is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Rotational Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b47e",
+      "originalText": "The following four wires are made of the same material. Which of these will have the largest extension when the same tension is applied?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Properties of Bulk Matter",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b480",
+      "originalText": "In the given (V T) diagram, what is the relation between pressure P1 and P2?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b483",
+      "originalText": "The amount of heat energy required to raise the temperature of 1 g of Helium at NTP, from T1K to T2K is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b484",
+      "originalText": "If we study the vibration of a pipe open at both ends. then the following statement is not true.",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b488",
+      "originalText": "Two pith balls carrying equal charges are suspended from a common point by strings of equal length, the equilibrium separation between them is r. Now the strings are rigidly clamped at half the height. The equilibrium separation between the balls now becomes",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Electrostatics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b48c",
+      "originalText": "When a proton is released from rest in a room, it starts with an initial acceleration 0 towards west. When it is projected towards north with a speed 0 it moves with an initial acceleration 3 0 towards west. The electric and magnetic fields in the room are",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b48f",
+      "originalText": "A wire loop is rotated in a magnetic field. The frequency of change of direction of the induced e.m.f. is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b49b",
+      "originalText": "The output (X) of the logic circuit shown in figure will be",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Semiconductor Electronics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b52c",
+      "originalText": "A particle is moving such that its position coordinates (x, y) are (2 m, 3 m) at time t = 0, (6 m, 7 m) at time t = 2 s and (13 m, 14 m) at time t = 5 s. Average velocity vector from t = 0 to t = 5 s is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Motion in a Plane",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b52d",
+      "originalText": "A balloon with mass m is descending down with an acceleration a (where a < g). How much mass should be removed from it so that it starts moving up with an acceleration a ?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Laws of Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b52f",
+      "originalText": "The force F acting on a particle of mass m is indicated by the force-time graph shown below. The change in momentum of the particle over the time interval from zero to 8 s is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Laws of Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b535",
+      "originalText": "Copper of fixed volume V is drawn into wire of length . When this wire is subjected to a constant force F, the extension produced in the wire is . Which of the following graphs is a straight line ?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b538",
+      "originalText": "Certain quantity of water cools from 70oC to 60oC in the first 5 minutes and to 54oC in the next 5 minutes. The temperature of the surroundings is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b53d",
+      "originalText": "If n1, n2 and n3 are the fundamental frequencies of three segments into which a string is divided, then the original fundamental frequency n of the string is given by",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b53e",
+      "originalText": "The number of possible natural oscillations of air column in a pipe closed at one end length 85 cm whose frequencies lie below 1250 Hz are (Velocity of sound = 340 m s 1)",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b545",
+      "originalText": "Two identical long conducting wires and are placed at right angle to each other, with one above other such that is their common point for the two. The wires carry 1 and 2 currents, respectively. Point is lying at distance f from along a direction perpendicular to the plane containing the wires. The magnetic field at the point will be",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b547",
+      "originalText": "A thin semicircular conducting ring (PQR) of radius r is falling with its plane vertical in a horizontal magnetic field B, as shown in the figure. The potential difference developed across the ring when its speed is , is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b548",
+      "originalText": "A transformer having efficiency of 90% is working on 200 V and 3 kW power supply. If the current in the secondary coil is 6 A, the voltage across the secondary coil and the current in the primary coil respectively are",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Alternating Currents",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b549",
+      "originalText": "Light with an energy flux of 25 104 W m 2 falls on a perfectly reflecting surface at normal incidence. If the surface area is 15 cm2, the average force exerted on the surface is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b563",
+      "originalText": "A speeding motorcyclist sees traffic jam ahead him. He slows down to 36 km hour 1. He finds that traffic has eased and a car moving ahead of him at 18 km hour 1 is honking at a frequency of 1392 Hz. If the speed of sound is 343 m s 1, the frequency of the honk as heard by him will be",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b5d5",
+      "originalText": "If vectors and are functions of time, then the value of t at which they are orthogonal to each other is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b5d7",
+      "originalText": "Two stones of masses m and 2m are whirled in horizontal circles, the heavier one in a radius and the lighter one in radius r. The tangential speed of lighter stone is n times that of the value of heavier stone when they exprience same centripetal forces. The value of n is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b5da",
+      "originalText": "The heart of a man pumps 5 litres of blood through the arteries per minute at a pressure of 150 mm of mercury. If the density of mercury be 13.6 103 kg/m3 and g = 10 m/s2 then the power (in watt) is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b5dd",
+      "originalText": "Point masses m1 and m2 are placed at the opposite ends of a rigid rod of length L, and negligible mass. The rod is to be set rotating about an axis perpendicular to it. The position of point P on this rod through which the axis should pass so that the work required to set the rod rotating with angular velocity 0 is minimum, is given by",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Rotational Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b5e2",
+      "originalText": "The cylindrical tube of a spray pump has radius R, one end of which has n fine holes, each of radius r. If the speed of the liquid in the tube is V, the speed of the ejection of the liquid through the holes is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b5e4",
+      "originalText": "The value of coefficient of volume expansion of glycerin is 5 10 4 K 1. The fractional change in the density of glycerin for a rise of 40oC in its temperature, is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b5e7",
+      "originalText": "Two vessels separately contain two ideal gases A and B at the same temperature, the pressure of A being twice that of B. Under such conditions, the density of A is found to be 1.5 times the density of B. The ratio of molecular weight of A and B is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b5e9",
+      "originalText": "A string is stretched between fixed points separated by 75.0 cm. It is observed to have resonant frequencies of 420 Hz and 315 Hz. There are no other resonant frequencies between these two. The lowest resonant frequency for this string is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Alternating Currents",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b5f2",
+      "originalText": "An electron moves on a straight line path XY as shown. The abcd is a coil adjacent to the path of electron. What will be the direction of current, if any, induced in the coil ?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b5fb",
+      "originalText": "In the spectrum of hydrogen, the ratio of the longest wavelength in the Lyman series to the longest wavelength in the Balmer series is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Dual Nature of Radiation and Matter",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b616",
+      "originalText": "The coefficient of performance of a refrigerator is 5. If the temperature inside freezer is 20oC, the temperature of the surroundings to which it rejects heat is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b617",
+      "originalText": "A source of sound S emitting waves of frequency 100 Hz and an observer O are located at some distance from each other. The source is moving with a speed of 19.4 m s 1 at an angle of 60o with the source observer line as shown in the figure. The observer is at rest. The apparent frequency 1 observed by the observer (velocity of sound in air 330 m s ), is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b68d",
+      "originalText": "If the velocity of a particle is v = At + Bt2, where A and B are constants, then the distance travelled by it between 1 s and 2 s is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b68e",
+      "originalText": "If the magnitude of sum of two vectors is equal to the magnitude of difference of the two vectors, the angle between these vectors is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b693",
+      "originalText": "What is the minimum velocity with which a body of mass m must enter a vertical loop of radius R so that it can complete the loop?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b694",
+      "originalText": "A disc and a sphere of same radius but different masses roll off on two inclined planes of the same altitude and length. Which one of the two objects gets to the bottom of the plane first?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Laws of Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b697",
+      "originalText": "At what height from the surface of earth the gravitation potential and the value of g are 5.4 107 J kg 1 and 6.0 m s 2 respectively? Take the radius of earth as 6400 km.",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b699",
+      "originalText": "Coefficient of linear expansion of brass and steel rods are 1 and 2. Lengths of brass and steel rods are 1 and 2 respectively. If ( 1 2) is maintained same at all temperatures, which one of the following relations holds good?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b69c",
+      "originalText": "Two non-mixing liquids of densities and n (n > 1) are put in a container. The height of each liquid is h. A solid cylinder of length L and density d is put in this container. The cylinder floats with its axis vertical and length pL (p < 1) in the denser liquid. The density d is equal to",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b69e",
+      "originalText": "The molecules of a given mass of a gas have r.m.s. velocity of 200 m s 1 at 27oC and 1.0 105 N m 2 pressure. When the temperature and pressure of the gas are respectively, 127oC and 0.05 105 N m 2, the r.m.s. velocity of its molecules in m s 1 is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b69f",
+      "originalText": "An air column, closed at one end open at the other, resonates with a tuning fork when the smallest length of the column is 50 cm. The next larger length of the column resonating with the same tuning fork is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b6a0",
+      "originalText": "A uniform rope of length L and mass m1 hangs vertically from a rigid support. A block of mass m2 is attached to the free end of the rope. A transverse pulse of wavelength 1 is produced at the lower end of the rope. The wavelength of the pulse when it reaches the top of the rope is 2. The ratio 2/ 1 is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Laws of Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b6a2",
+      "originalText": "Two identical charged spheres suspended from a common point by two massless strings of lengths , are initially at a distance d(d < < ) apart because of their mutual repulsion. The charges begin to leak from both the spheres at a constant rate. As a result, the spheres approach each other with a velocity v. Then v varies as a function of the distance x between the spheres, as",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b6a5",
+      "originalText": "A square loop ABCD carrying a current , is placed near and coplanar with a long straight conductor XY carrying a current , the net force on the loop will be",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b6b3",
+      "originalText": "When an -particle of mass m moving with velocity v bombards on a heavy nucleus of charge Ze, its distance of closest approach from the nucleus depends on m as",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b6b4",
+      "originalText": "To get output 1 for the following circuit, the correct choice for the input is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b6ca",
+      "originalText": "A refrigerator works between 4oC and 30oC. It is required to remove 600 calories of heat every second in order to keep the temperature of the refrigerated space constant. The power required is (Take 1 cal = 4.2 Joules)",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b6cb",
+      "originalText": "A siren emitting a sound of frequency 800 Hz moves away from an observer towards a cliff at a speed of 15 m s 1. Then, the frequency of sound that the observer hears in the echo reflected from the cliff is (Take velocity of sound in air = 330 m s 1)",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b744",
+      "originalText": "Preeti reached the metro station and found that the escalator was not working. She walked up the stationary escalator in time t1. On another day, if she remains stationary on the moving escalator, then the escalator takes her up in time t2. The time taken by her to walk up on the moving escalator will be",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b745",
+      "originalText": "The x and y coordinates of the particle at any time are x = 5t 2t2 and y = 10t respectively, where x and y are in metres and t in seconds. The acceleration of the particle at t = 2 s is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b746",
+      "originalText": "One end of string of length is connected to a particle of mass 'm' and the other end is connected to a small peg on a smooth horizontal table. If the particle moves in circle with speed ' ', the net force on the particle (directed towards centre) will be (T represents the tension in the string)",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b747",
+      "originalText": "Two blocks A and B of masses 3m and m respectively are connected by a massless and inextensible string. The whole system is suspended by a massless spring as shown in figure. The magnitudes of acceleration of A and B immediately after the string is cut, are respectively",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Laws of Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b74e",
+      "originalText": "Two rods A and B of different materials are welded together as shown in figure. Their thermal conductivities are K1 and K2. The thermal conductivity of the composite will be",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b751",
+      "originalText": "A U tube with both ends open to the atmosphere, is partially filled with water. Oil, which is immiscible with water, is poured into one side until it stands at a distance of 10 mm above the water level on the other side. Meanwhile the water rises by 65 mm from its original level (see diagram). The density of the oil is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b753",
+      "originalText": "A gas mixture consists of 2 moles of O2 and 4 moles of Ar at temperature T. Neglecting all vibrational modes, the total internal energy of the system is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Thermodynamics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b754",
+      "originalText": "A spring of force constant k is cut into lengths of ratio 1 : 2 : 3. They are connected in series and the new force constant is K'. Then they are connected in parallel and force constant is k''. Then k' : k'' is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b756",
+      "originalText": "The two nearest harmonics of a tube closed at one end and open at other end are 220 Hz and 260 Hz. What is the fundamental frequency of the system ?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b75b",
+      "originalText": "An arrangement of three parallel straight wires placed perpendicular to plane of paper carrying same current along the same direction as shown in figure. Magnitude of force per unit length on the middle wire is given by",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b764",
+      "originalText": "Two polaroids P1 and P2 are placed with their axis perpendicular to each other. Unpolarised light 0 is incident on P1. A third polaroid P3 is kept in between P1 and P2 such that its axis makes an angle 45o with that of P1. The intensity of transmitted light through P2 is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b765",
+      "originalText": "The de-Broglie wavelength of a neutron in thermal equilibrium with heavy water at a temperature T (kelvin) and mass m, is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Dual Nature of Radiation and Matter",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b767",
+      "originalText": "The ratio of wavelengths of the last line of Balmer series and the last line of Lyman series is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Dual Nature of Radiation and Matter",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b768",
+      "originalText": "The given electrical network is equivalent to",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b77d",
+      "originalText": "Two cars moving in opposite directions approach each other with speed of 22 m s 1 and 16.5 m s 1 respectively. The driver of the first car blows a horn having a frequency 400 Hz. The frequency heard by the driver of the second car is (velocity of sound is 340 m s 1)",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b77f",
+      "originalText": "If 1 and 2 be the apparent angles of dip observed in two vertical planes at right angles to each other, then the true angle of dip is given by",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b7f3",
+      "originalText": "A block of mass m is placed on a smooth inclined wedge ABC of inclination as shown in the figure. The wedge is given an acceleration ‘a’ towards the right. The relation between a and for the block to remain stationary on the wedge is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Laws of Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b7f8",
+      "originalText": "Three objects, A : (a solid sphere), B : (a thin circular disk) and C : (a circular ring), each have the same mass M and radius R. They all spin with the same angular speed about their own symmetry axes. The amounts of work (W) required to bring them to rest, would satisfy the relation",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b7f9",
+      "originalText": "The moment of the force, at (2, 0, –3), about the point (2, –2, –2), is given by",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b7fa",
+      "originalText": "The kinetic energies of a planet in an elliptical orbit about the Sun, at positions A, B and C are KA, KB and KC, respectively. AC is the major axis and SB is perpendicular to AC at the position of the Sun S as shown in the figure. Then",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b7fc",
+      "originalText": "A small sphere of radius ‘r’ falls from rest in a viscous liquid. As a result, heat is produced due to viscous force. The rate of production of heat when the sphere attains its terminal velocity, is proportional to",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Properties of Bulk Matter",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b7fd",
+      "originalText": "Two wires are made of the same material and have the same volume. The first wire has cross- sectional area A and the second wire has cross-sectional area 3A. If the length of the first wire is increased by l on applying a force F, how much force is needed to stretch the second wire by the same amount?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Properties of Bulk Matter",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b7ff",
+      "originalText": "A sample of 0.1 g of water at 100°C and normal pressure (1.013 × 105 N m–2) requires 54 cal of heat energy to convert to steam at 100°C. If the volume of the steam produced is 167.1 cc, the change in internal energy of the sample, is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Thermodynamics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b803",
+      "originalText": "A tuning fork is used to produce resonance in a glass tube. The length of the air column in this tube can be adjusted by a variable piston. At room temperature of 27°C two successive resonances are produced at 20 cm and 73 cm of column length. If the frequency of the tuning fork is 320 Hz, the velocity of sound in air at 27°C is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b80a",
+      "originalText": "A metallic rod of mass per unit length 0.5 kg m–1 is lying horizontally on a smooth inclined plane which makes an angle of 30° with the horizontal. The rod is not allowed to slide down by flowing a current through it when a magnetic field of induction 0.25 T is acting on it in the vertical direction. The current flowing in the rod to keep it stationary is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Laws of Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b812",
+      "originalText": "Unpolarised light is incident from air on a plane surface of a material of refractive index . At a particular angle of incidence i, it is found that the reflected and refracted rays are perpendicular to each other. Which of the following options is correct for this situation?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Ray Optics and Optical Instruments",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b818",
+      "originalText": "In the combination of the following gates the output Y can be written in terms of inputs A and B as",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Semiconductor Electronics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b833",
+      "originalText": "A carbon resistor of (47 4.7) k is to be marked with rings of different colours for its identification. The colour code sequence will be",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b835",
+      "originalText": "In the circuit shown in the figure, the input voltage Vi is 20 V, VBE = 0 and VCE = 0. The values of IB , IC and are given by",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8a4",
+      "originalText": "The correct Boolean operation represented by the circuit diagram drawn is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8a7",
+      "originalText": "In a double slit experiment, when light of wavelength 400 nm was used, the angular width of the first minima formed on a screen placed 1m away, was found to be 0.2o. What will be the angular width of the first minima, ( water = 4/3) if the entire experimental apparatus is immersed in water?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Dual Nature of Radiation and Matter",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8aa",
+      "originalText": "A cylindrical conductor of radius R is carrying a constant current. The plot of the magnitude of the magnetic field B with the distance d from the centre of the conductor, is correctly represented by the figure :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8ab",
+      "originalText": "In the circuits shown below, the readings of voltmeters and the ammeters will be :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8ac",
+      "originalText": "Which colour of the light has the longest wavelength?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Dual Nature of Radiation and Matter",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8ae",
+      "originalText": "The radius of circle, the period of revolution, initial position and sense of revolution are indicated is the figure. y- projection of the radius vector of rotating particle P is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8af",
+      "originalText": "Average velocity of a particle executing SHM in one complete vibration is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Oscillations",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8b2",
+      "originalText": "The speed of a swimmer in still water is 20 m/s. The speed of river water is 10 m/s and is flowing due east. If he is standing on the south bank and wishes to cross the river along the shortest path, the angle at which he should make his strokes w.r.t. north is given by :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8b3",
+      "originalText": "A 800 turn coil of effective area 0.05 m2 is kept perpendicular to a magnetic field 5 × 10–5 T. When the plane of the coil is rotated by 90o around any of its coplanar axis in 0.1 s, the emf induced in the coil will be :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8b7",
+      "originalText": "A mass m is attached to a thin wire and whirled in a vertical circle. The wire is most likely to break when :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8b8",
+      "originalText": "Two particles A and B are moving in uniform circular motion in concentric circles of radii rA and rB with speed vA and vB respecitively. Their time period of rotation is the same. The ratio of angular speed of A to that of B will be :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8b9",
+      "originalText": "A copper rod of 88 cm and an aluminium rod of unknown length have their increase in length independent of increase in temperature. The length of aluminium rod is : ( Cu = 1.7 × 10–5 K–1 and –5 Al = 2.2 × 10 K–1)",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8ba",
+      "originalText": "Ionized hydrogen atoms and -particles with same momenta enters perpendicular to a constant magnetic field, B. The ratio of their radii of their paths rH : r will be :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8bf",
+      "originalText": "Two point charges A and B, having charges +Q and – Q respectively, are placed at certain distance apart and force acting between them is F. If 25% charge of A is transferred to B, then force between the charges becomes :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8c0",
+      "originalText": "-particle consists of :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8c2",
+      "originalText": "A body weighs 200 N on the surface of earth. How much will it weigh half way down to the centre of the earth?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8c5",
+      "originalText": "A small hole of area of cross-section 2 mm2 present near the bottom of a fully filled open tank of height 2 m. Taking g = 10 m/s2, the rate of flow of water through the open hole would be nearly :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8c6",
+      "originalText": "When an object is shot from the bottom of a long smooth inclined plane kept at an angle 60o with horizontal, it can travel a distance x1 along the plane. But when the inclination is decreased to 30o and the same object is shot with the same velocity, it can travel x2 distance. Then x1 : x2 will be :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Laws of Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8c8",
+      "originalText": "The unit of thermal conductivity is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8cb",
+      "originalText": "The total energy of an electron in an atom in an orbit is –3.4 eV. Its kinetic and potential energies are, respectively.",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8ce",
+      "originalText": "In which of the following devices, the eddy current effect is not used?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Electromagnetic Induction",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8cf",
+      "originalText": "A particle moving with velocity is acted by three forces shown by the vector triangle PQR. The velocity of the particle will :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Motion in a Plane",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b8e9",
+      "originalText": "At a point A on the earth’s surface the angle of dip, = + 25o. At a point B on the earth's surface the angle of dip, = – 25o. We can interpret that :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b962",
+      "originalText": "A screw gauge has least count of 0.01 mm and there are 50 divisions in its circular scale. The pitch of the screw gauge is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b963",
+      "originalText": "An iron rod of susceptibility 599 is subjected to a magnetizing field of 1200 A m-1. The permeability of the material of the rod is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b965",
+      "originalText": "The energy equivalent of 0.5 g of a substance is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b967",
+      "originalText": "The average thermal energy for a mono-atomic gas is : (kB is Boltzmann constant and T absolute temperature)",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b969",
+      "originalText": "A ball is thrown vertically downward with a velocity of 20 m/s from the top of a tower. It hits the ground after some time with a velocity of 80 m/s. The height of the tower is : (g = 10 m/s2)",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b96a",
+      "originalText": "A long solenoid of 50 cm length having 100 turns carries a current of 2.5 A. The magnetic field at the centre of the solenoid is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b96f",
+      "originalText": "A cylinder contains hydrogen gas at pressure 249 kPa and temperature 27 C Its density is : (R = 8.3 J mol-1 K-1)",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b977",
+      "originalText": "Light with an average flux of 20 W/cm2 falls on a non-reflecting surface at normal incidence having surface area 20 cm2. The energy received by the surface during time span of 1 minute is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b979",
+      "originalText": "The quantities of heat required to raise the temperature of two solid copper spheres of radii r1 and r2 (r1 = 1.5r2) through 1 K are in the ratio :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b97c",
+      "originalText": "The Brewster's angle ib for an interface should be :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b97f",
+      "originalText": "The energy required to break one bond in DNA is 10-20 J. This value in eV is nearly :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b981",
+      "originalText": "An electron is accelerated from rest through a potential difference of V volt. If the de-Broglie wavelength of the electron is 1.227 10-2 nm, the potential difference is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Dual Nature of Radiation and Matter",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d340fd6c29ca69c87b983",
+      "originalText": "For the logic circuit shown, the truth table is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Semiconductor Electronics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87ba1a",
+      "originalText": "A thick current carrying cable of radius 'R' carries current 'I' uniformly distributed across its cross section. The variation of magnetic field B(r) due to the cable with the distance 'r' from the axis of the cable is represented by :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87ba20",
+      "originalText": "A screw gauge gives the following readings when used to measure the diameter of a wire Main scale reading : 0 mm Circular scale reading : 52 divisions Given that 1 mm on main scale corresponds to 100 divisions on the circular scale. The diameter of the wire from the above data is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87ba25",
+      "originalText": "An infinitely long straight conductor carries a current of 5A as shown. An electron is moving with a speed of 105 m/s parallel to the conductor. The perpendicular distance between the electron and the conductor is 20cm at an instant. Calculate the magnitude of the force experienced by the electron at that instant.",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87ba2e",
+      "originalText": "Two charged spherical conductors of radius R1 and R2 are connected by a wire. Then the ratio of surface charge densities of the spheres ( 1 / 2) is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87ba30",
+      "originalText": "A cup of coffee cools from 90 C to 80 C in t minutes, when the room temperature is 20 C. The time taken by a similar cup of coffee to cool from 80 C to 60 C at a room temperature same at 20 C is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87ba31",
+      "originalText": "The equivalent capacitance of the combination shown in the figure is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Electrostatics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87ba34",
+      "originalText": "The velocity of a small ball of mass M and density d, when dropped in a container filled with glycerin becomes constant after some time. If the density of glycerin is , then the viscous force acting on the ball will be :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87ba37",
+      "originalText": "In the product For q = 1 and and What will be the complete expression for ?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87ba3b",
+      "originalText": "A step down transformer connected to an ac mains supply of 220 V is made to operate at 11 V, 44W lamp. Ignoring power losses in the transformer, what is the current in the primary circuit ?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Alternating Currents",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87ba3f",
+      "originalText": "A particle moving in a circle of radius R with a uniform speed takes a time T to complete one revolution. If this particle were projected with the same speed at an angle ' ' to the horizontal, the maximum height attained by it equals 4R. The angle of projection, , is then given by :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87ba41",
+      "originalText": "Twenty seven drops of same size are charged at 220V each. They combine to form a bigger drop. Calculate the potential of the bigger drop.",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87ba42",
+      "originalText": "A uniform rod of length 200 cm and mass 500 g is balanced on a wedge placed at 40 cm mark. A mass of 2 kg is suspended from the rod at 20 cm and another unknown mass 'm' is suspended from the rod at 160 cm mark as shown in the figure. Find the value of 'm' such that the rod is in equilibrium. (g = 10 m/s2)",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87ba45",
+      "originalText": "For the given circuit, the input digital signals are applied at the terminals A, B and C. What would be the output at the terminal y?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bae5",
+      "originalText": "A spherical ball is dropped in a long column of a highly viscous liquid. The curve in the graph shown, which represents the speed of the ball (v) as a function of time (t) is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bae7",
+      "originalText": "In half wave rectification, if the input frequency is 60 Hz, then the output frequency would be",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bae8",
+      "originalText": "If the initial tension on a stretched string is doubled, then the ratio of the initial and final speeds of a transverse wave along the string is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Waves",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bae9",
+      "originalText": "A shell of mass m is at rest initially. It explodes into three fragments having mass in the ratio 2 : 2 : 1. If the fragments having equal mass fly off along mutually perpendicular directions with speed v, the speed of the third (lighter) fragment is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87baeb",
+      "originalText": "If a soap bubble expands, the pressure inside the bubble",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87baef",
+      "originalText": "A long solenoid of radius 1 mm has 100 turns per mm. If 1 A current flows in the solenoid, the magnetic field strength at the centre of the solenoid is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87baf1",
+      "originalText": "The ratio of the radius of gyration of a thin uniform disc about an axis passing through its centre and normal to its plane to the radius of gyration of the disc about its diameter is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Rotational Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87baf2",
+      "originalText": "The peak voltage of the ac source is equal to",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87baf3",
+      "originalText": "The energy that will be ideally radiated by a 100 kW transmitter in 1 hour is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87baf7",
+      "originalText": "The ratio of the distances travelled by a freely falling body in the 1st, 2nd, 3rd and 4th second",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87baf9",
+      "originalText": "A light ray falls on a glass surface of refractive index , at an angle 60 . The angle between the refracted and reflected rays would be",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Ray Optics and Optical Instruments",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bafa",
+      "originalText": "When light propagates through a material medium of relative permittivity r and relative permeability r, the velocity of light, v is given by (c-velocity of light in vacuum)",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Semiconductor Electronics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bafb",
+      "originalText": "Two hollow conducting spheres of radii R1 and R2 (R1 >> R2) have equal charges. The potential would be",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bafe",
+      "originalText": "Plane angle and solid angle have",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87baff",
+      "originalText": "Let T1 and T2 be the energy of an electron in the first and second excited states of hydrogen atoms, respectively. According to the Bohr's model of an atom, the ratio T1 : T2 is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bb02",
+      "originalText": "The area of a rectangular field (in m2) of length 55.3 m and breadth 25 m after rounding off the value for correct significant digits is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bb03",
+      "originalText": "A ball is projected with a velocity, 10 ms 1, at an angle of 60 with the vertical direction. Its speed at the highest point of its trajectory will be",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Motion in a Plane",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bb04",
+      "originalText": "The truth table for the given logic circuit is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Semiconductor Electronics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bb08",
+      "originalText": "Given below are two statements : One is labelled as Assertion",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bb09",
+      "originalText": "The volume occupied by the molecules contained in 4.5 kg water at STP, if the intermolecular forces vanish away is 106 m3 103 m3 10 3 m3",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bb0c",
+      "originalText": "Two transparent media A and B are separated by a plane boundary. The speed of light in those media are 1.5 108 m/s and 2.0 108 m/s, respectively. The critical angle for a ray of light for these two media is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bb0d",
+      "originalText": "A nucleus of mass number 189 splits into two nuclei having mass number 125 and 64. The ratio of radius of two daughter nuclei respectively is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bb2c",
+      "originalText": "In the given nuclear reaction, the element X is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bba6",
+      "originalText": "The magnitude and direction of the current in the following circuit is :-",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bba9",
+      "originalText": "The ratio of radius of gyration of a solid sphere of mass and radius about its own axis to the radius of gyration of the thin hollow sphere of same mass and radius about its axis is :-",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Rotational Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bbaa",
+      "originalText": "A bullet is fired from a gun at the speed of in the direction above the horizontal. The maximum height attained by the bullet is :-",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Laws of Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bbae",
+      "originalText": "The ratio of frequencies of fundamental harmonic produced by an open pipe to that of closed pipe having the same length is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bbb1",
+      "originalText": "The minimum wavelength of -rays produced by an electron accelerated through a potential difference of volts is proportional to :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Dual Nature of Radiation and Matter",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bbb2",
+      "originalText": "A lamp is connected to the secondary of a step down transformer, whose primary is connected to ac mains of . Assuming the transformer to be ideal, what is the current in the primary winding ?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Alternating Currents",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bbb3",
+      "originalText": "Light travels a distance in time in air and in time in another denser medium. What is the critical angle for this medium?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bbb6",
+      "originalText": "The equivalent capacitance of the system shown in the following circuit is:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Electrostatics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bbb8",
+      "originalText": "A vehicle travels half the distance with speed and the remaining distance with speed . Its average speed is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bbc0",
+      "originalText": "A football player is moving southward and suddenly turns eastward with the same speed to avoid an opponent. The force that acts on the player while turning is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bbc1",
+      "originalText": "Let a wire be suspended from the ceiling (rigid support) and stretched by a weight attached at its free end. The longitudinal stress at any point of cross-sectional area of the wire is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Properties of Bulk Matter",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bbc9",
+      "originalText": "For the following logic circuit, the truth table is:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Semiconductor Electronics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bbca",
+      "originalText": "A horizontal bridge is built across a river. A student standing on the bridge throws a small ball vertically upwards with a velocity . The ball strikes the water surface after . The height of bridge above water surface is (Take )",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bbcd",
+      "originalText": "A bullet from a gun is fired on a rectangular wooden block with velocity . When bullet travels through the block along its length horizontally, velocity of bullet becomes . Then it further penetrates into the block in the same direction before coming to rest exactly at the other end of the block. The total length of the block is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Laws of Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bbd1",
+      "originalText": "A very long conducting wire is bent in a semi-circular shape from to as shown in figure. The magnetic field at point for steady current configuration is given by :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bbd2",
+      "originalText": "The radius of inner most orbit of hydrogen atom is . What is the radius of third allowed orbit of hydrogen atom?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bc8c",
+      "originalText": "In a vernier callipers, divisions of vernier scale coincide with divisions of main scale. If represents , the vernier constant (in ) is:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bc8e",
+      "originalText": "A logic circuit provides the output as per the following truth table : The expression of the output Y is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Semiconductor Electronics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bc93",
+      "originalText": "A tightly wound 100 turns coil of radius carries a current of . The magnitude of the magnetic field at the centre of the coil is (Take permeability of free space as units):",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bc94",
+      "originalText": "In an ideal transformer, the turns ratio is . The ratio is equal to (the symbols carry their usual meaning) :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Alternating Currents",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bc96",
+      "originalText": "Given below are two statements: Statement I: Atoms are electrically neutral as they contain equal number of positive and negative charges. Statement II: Atoms of each element are stable and emit their characteristic spectrum. In the light of the above statements, choose the most appropriate answer from the options given below.",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bc97",
+      "originalText": "A bob is whirled in a horizontal plane by means of a string with an initial speed of . The tension in the string is . If speed becomes while keeping the same radius, the tension in the string becomes:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bc9a",
+      "originalText": "A thin spherical shell is charged by some source. The potential difference between the two points and (in V) shown in the figure is: (Take SI units)",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bca0",
+      "originalText": "In the following circuit, the equivalent capacitance between terminal A and terminal B is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Electrostatics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bca5",
+      "originalText": "Match List I with List II: List I List II (Spectral Lines of Hydrogen for transitions from) (Wavelengths (nm)) A. to I. 410.2 B. to II. 434.1 C. to III. 656.3 D. to IV. 486.1 Choose the correct answer from the options given below:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Dual Nature of Radiation and Matter",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bca6",
+      "originalText": "An unpolarised light beam strikes a glass surface at Brewster's angle. Then",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bca9",
+      "originalText": "In the nuclear emission stated above, the mass number and atomic number of the product respectively, are",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bcad",
+      "originalText": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Assertion A: The potential (V) at any axial point, at distance from the centre of the dipole of dipole moment vector of magnitude, , is . (Take units) Reason R: , where is the distance of any axial point, situated at from the centre of the dipole. In the light of the above statements, choose the correct answer from the options given below:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bcb2",
+      "originalText": "Two heaters and have power rating of and , respectively. Those two are first connected in series and then in parallel to a fixed power source. The ratio of power outputs for these two cases is:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bcb3",
+      "originalText": "The following graph represents the - curves of an ideal gas (where is the temperature and the volume) at three pressures and compared with those of Charles's law represented as dotted lines. Then the correct relation is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bcb5",
+      "originalText": "Choose the correct circuit which can achieve the bridge balance.",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bcb8",
+      "originalText": "A sheet is placed on a horizontal surface in front of a strong magnetic pole. A force is needed to: A. hold the sheet there if it is magnetic. B. hold the sheet there if it is non-magnetic. C. move the sheet away from the pole with uniform velocity if it is conducting. D. move the sheet away from the pole with uniform velocity if it is both, non-conducting and non- polar. Choose the correct statement(s) from the options given below:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bcbb",
+      "originalText": "An iron bar of length has magnetic moment . It is bent at the middle of its length such that the two arms make an angle with each other. The magnetic moment of this new magnet is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd48",
+      "originalText": "The intensity of transmitted light when a polaroid sheet, placed between two crossed polaroids at from the polarization axis of one of the polaroids, is ( is the intensity of polarised light after passing through the first polaroid):",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd49",
+      "originalText": "The kinetic energies of two similar cars and are 100 J and 225 J respectively. On applying brakes, car stops after 1000 m and car stops after 1500 m . If and are the forces applied by the brakes on cars and respectively, then the ratio of is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd4a",
+      "originalText": "The current passing through the battery in the given circuit, is:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd4b",
+      "originalText": "Three identical heat conducting rods are connected in series as shown in the figure. The rods on the sides have thermal conductivity while that in the middle has thermal conductivity . The left end of the combination is maintained at temperature and the right end at . The rods are thermally insulated from outside. In steady state, temperature at the left junction is and that at the right junction is . The ratio is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd4d",
+      "originalText": "is a part of an electrical circuit (see figure). The potential difference \" \", at the instant when current and is increasing at a rate of second is:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd4f",
+      "originalText": "In some appropriate units, time and position relation of a moving particle is given by . The acceleration of the particle is",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd50",
+      "originalText": "A model for quantized motion of an electron in a uniform magnetic field states that the flux passing through the orbit of the electron is where is an integer, is Planck's constant and is the magnitude of electron's charge. According to the model, the magnetic moment of an electron in its lowest energy state will be ( is the mass of the electron)",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd55",
+      "originalText": "Two identical charged conducting spheres and have their centres separated by a certain distance. Charge on each sphere is and the force of repulsion between them is . A third identical uncharged conducting sphere is brought in contact with sphere first and then with and finally removed from both. New force of repulsion between spheres and (Radii of and are negligible compared to the distance of separation so that for calculating force between them they can be considered as point charges) is best given as:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd56",
+      "originalText": "Two cities and are connected by a regular bus service with a bus leaving in either direction every min. A girl is driving scooty with a speed of in the direction to notices that a bus goes past her every 30 minutes in the direction of her motion, and every 10 minutes in the opposite direction. Choose the correct option for the period of the bus service and the speed (assumed constant) of the buses.",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd57",
+      "originalText": "A container has two chambers of volumes litres and litres separated by a partition made of a thermal insulator. The chambers contain and moles of ideal gas at pressures and , respectively. When the partition is removed, the mixture attains an equilibrium pressure of",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd58",
+      "originalText": "De-Broglie wavelength of an electron orbiting in the state of hydrogen atom is close to (Given Bohr radius )",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Dual Nature of Radiation and Matter",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd5b",
+      "originalText": "A pipe open at both ends has a fundamental frequency in air. The pipe is now dipped vertically in a water drum to half of its length. The fundamental frequency of the air column is now equal to:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd5d",
+      "originalText": "The output ( ) of the given logic implementation is similar to the output of an/a ________ gate.",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Semiconductor Electronics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd5e",
+      "originalText": "An oxygen cylinder of volume 30 litre has 18.20 moles of oxygen. After some oxygen is withdrawn from the cylinder, its gauge pressure drops to 11 atmospheric pressures at temperature . The mass of the oxygen withdrawn from the cylinder is nearly equal to: [Given, , and molecular mass of atm pressure ]",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd60",
+      "originalText": "Two gases and are filled at the same pressure in separate cylinders with movable pistons of radius and , respectively. On supplying an equal amount of heat to both the systems reversibly under constant pressure, the pistons of gas and are displaced by 16 cm and 9 cm , respectively. If the change in their internal energy is the same, then the ratio is equal to",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Thermodynamics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd62",
+      "originalText": "A bob of heavy mass is suspended by a light string of length . The bob is given a horizontal velocity as shown in figure. If the string gets slack at some point making an angle from the horizontal, the ratio of the speed of the bob at point to its initial speed is:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Motion in a Plane",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd64",
+      "originalText": "The Sun rotates around its centre once in 27 days. What will be the period of revolution if the Sun were to expand to twice its present radius without any external influence? Assume the Sun to be a sphere of uniform density.",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd65",
+      "originalText": "The radius of Martian orbit around the Sun is about 4 times the radius of the orbit of Mercury. The Martian year is 687 Earth days. Then which of the following is the length of 1 year on Mercury?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd6d",
+      "originalText": "A constant voltage of 50 V is maintained between the points and of the circuit shown in the figure. The current through the branch of the circuit is:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bd70",
+      "originalText": "A 2 amp current is flowing through two different small circular copper coils having radii ratio . The ratio of their respective magnetic moments will be",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bdf9",
+      "originalText": "The speed of light in vacuum is taken as unity. If light takes 6 min 40 s to reach the Earth from the Sun, the distance between the Sun and the Earth in new unit is:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Electromagnetic Waves",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bdfc",
+      "originalText": "The angular speed of a flywheel is increased from 600 rpm to 1200 rpm in 10 s . The number of revolutions completed by the flywheel during this time is:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87bdff",
+      "originalText": "A flask contains argon and chlorine in the ratio of by mass. The temperature of the mixture is . The ratio of root mean square speed of the molecules of the two gases is: (Atomic mass of argon and molecular mass of chlorine )",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87be02",
+      "originalText": "In the first excited state of hydrogen atom, the energy of its electron is -3.4 eV . The radial distance of the electron from the hydrogen nucleus in this case is approximately: (Take and )",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87be07",
+      "originalText": "The following plots show variation of velocity with time of a ball thrown vertically upward, and falling back. Which of the following plots is/are correct?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87be0d",
+      "originalText": "For a travelling harmonic wave , where and are in cm and in . The phase difference between oscillatory motion of two points separated by a distance of 0.5 m is:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87be0e",
+      "originalText": "The magnitude and direction of the acceleration produced in a body of mass 5 kg when two mutually perpendicular forces 8 N and 6 N act on it, are respectively:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87be10",
+      "originalText": "The power of a crane, which lifts a mass of 1000 kg to a height of 20 m in 10 s is:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Laws of Motion",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87be11",
+      "originalText": "In a vernier calliper, 20 VSD coincide with 16 MSD (each division of length 1 mm ). The least count of the vernier callipers is:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87be12",
+      "originalText": "When a ruler falls vertically, 5 different persons catch it with different reaction times. ( ) A. Person A has reaction time of 0.20 s . B. Person has reaction time of 0.22 s . C. Person C has reaction time of 0.18 s . D. Person D has reaction time of 0.19 s . E. Person E has reaction time of 0.21 s . What is the correct order of the distance travelled by the ruler for each person?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87be14",
+      "originalText": "A room heater is rated . If the supply voltage drops to 200 V , what will be the power consumed (approximately)?",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87be15",
+      "originalText": "A 100-turn closely wound circular coil of radius 5 cm has a magnetic field of at its centre. The current flowing through the coil, and the magnitude of the magnetic moment of this coil are, respectively : (Take )",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87be16",
+      "originalText": "A rectangular wire loop of sides 8 cm and 3 cm with a small cut, is moving out of a region of uniform magnetic field of magnitude 0.3 T directed normal to the plane of the loop. The emf developed across the cut, if the velocity of the loop is , in a direction normal to the shorter side of the loop, will be :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87be18",
+      "originalText": "An unknown nucleus has a nuclear density of and mass of . Its mass number is approximately: (Take )",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Mechanics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87be1a",
+      "originalText": "An electric heater supplies heat to a system at a rate of 100 W . If the system performs work at a rate of , then the rate at which internal energy increases will be:",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Thermodynamics",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    },
+    {
+      "id": "6b1d3410d6c29ca69c87be1f",
+      "originalText": "The figure given below shows a long straight solid wire of circular cross-section of radius ' ' carrying steady current . The current is uniformly distributed across its cross-section. The plot which correctly represents the variation of magnetic field with distance from the axis of the conductor in the region is :",
+      "changes": [
+        {
+          "field": "chapter",
+          "old": "Physics and Measurement",
+          "new": "Magnetic Effects of Current and Magnetism",
+          "reason": "Corrected chapter classification based on physical concept tested in question text."
+        }
+      ]
+    }
+  ]
+}

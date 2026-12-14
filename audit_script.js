@@ -1,62 +1,45 @@
-import mongoose from "mongoose";
-import dotenv from "dotenv";
-import MockTest from "./backend/src/models/MockTest.model.js";
-import Question from "./backend/src/models/Question.model.js";
-import Exam from "./backend/src/models/Exam.model.js";
 
-dotenv.config({ path: "./backend/.env" });
+const mongoose = require('mongoose');
+async function run() {
+  await mongoose.connect('mongodb://localhost:27017/neetvault');
+  const db = mongoose.connection.db;
+  const all = await db.collection('questions').find({ subject: 'Biology', questionType: 'PYQ' }).toArray();
+  const activePub = all.filter(q => q.isActive === true && q.isPublished === true);
+  console.log('Active & Published count:', activePub.length);
 
-const run = async () => {
-  try {
-    const uri = process.env.MONGO_URI || process.env.MONGODB_URI || "mongodb://localhost:27017/neetvault";
-    console.log("Connecting to:", uri);
-    await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
-    console.log("Connected successfully.\n");
-
-    const tests = await MockTest.find({}).lean();
-    console.log(`Found ${tests.length} mock tests.`);
-
-    for (const test of tests) {
-      console.log(`\n==================================================`);
-      console.log(`Mock Test ID: ${test._id}`);
-      console.log(`Title: ${test.title}`);
-      console.log(`Exam ID: ${test.exam}`);
-      const questionIds = test.questions || [];
-      console.log(`Question references count: ${questionIds.length}`);
-
-      const questions = await Question.find({ _id: { $in: questionIds } }).lean();
-      console.log(`Retrieved questions from Question collection: ${questions.length}`);
-
-      let invalidCount = 0;
-      let missingOptionsCount = 0;
-
-      questionIds.forEach((qid, idx) => {
-        const q = questions.find(item => item._id.toString() === qid.toString());
-        if (!q) {
-          console.log(`  [${idx}] QID ${qid} NOT FOUND in Question collection!`);
-          invalidCount++;
-          missingOptionsCount++;
-          return;
-        }
-        const hasOptions = q.options && q.options.length >= 4;
-        const isDescriptive = q.type === 'descriptive' || q.questionType === 'descriptive' || !hasOptions;
-        
-        if (isDescriptive || !hasOptions || q.correctAnswer === undefined || q.correctAnswer === null) {
-          invalidCount++;
-          if (!hasOptions) missingOptionsCount++;
-          console.log(`  [${idx}] INVALID/UPSC Q: ${q._id}`);
-          console.log(`       Text: ${(q.questionText || '').substring(0, 80)}...`);
-          console.log(`       Type: ${q.type || q.questionType}, Options: ${q.options ? q.options.length : 0}, CorrectAns: ${q.correctAnswer}, ExamCode: ${q.examCode}`);
-        }
-      });
-
-      console.log(`Summary for ${test.title}: Invalid Removed: ${invalidCount}, Missing Options: ${missingOptionsCount}, Valid: ${questionIds.length - invalidCount}`);
+  const phIds = new Set();
+  activePub.forEach(q => {
+    if (q.questionText && (q.questionText.includes('NCERT PYQ') || q.questionText.includes('What is the primary characteristic'))) {
+      phIds.add(q._id.toString());
     }
+  });
+  console.log('Placeholder count in activePub:', phIds.size);
+  console.log('Remaining activePub:', remaining.length);
 
-    await mongoose.disconnect();
-  } catch (err) {
-    console.error("Error:", err);
-  }
-};
+  // Let's check duplicate groups in activePub
+  const textMap = {};
+  activePub.forEach(q => {
+    const t = (q.questionText || '').trim().toLowerCase();
+    textMap[t].push(q._id.toString());
+  });
 
+  let totalGroups = Object.keys(textMap).length;
+  let groupsWithDupes = 0;
+  let totalDupes = 0;
+  Object.values(textMap).forEach(ids => {
+    if (ids.length > 1) {
+      groupsWithDupes++;
+      totalDupes += (ids.length - 1);
+    }
+  });
+
+  console.log('Total unique normalized groups (activePub):', totalGroups);
+  console.log('Groups containing duplicates:', groupsWithDupes);
+  console.log('Number of duplicate documents:', totalDupes);
+
+  // Let's also check all documents in DB for Biology PYQ
+  console.log('Total Biology PYQ documents in DB:', all.length);
+
+  await mongoose.disconnect();
+}
 run();
