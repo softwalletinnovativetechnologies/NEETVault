@@ -1005,7 +1005,7 @@ const PYQBank = () => {
 
                       {question.examYear && (
                         <span className="rounded-lg bg-purple-50 px-3 py-1.5 text-[11px] font-black text-purple-700">
-                          NEET {question.examYear} · Q{question.questionNumber || '—'}
+                          {isUpscRoute ? "UPSC CSE" : (isJeeAdvancedRoute ? "JEE Advanced" : (isJeemainRoute ? "JEE Main" : "NEET"))} {question.examYear} · Q{question.questionNumber || '—'}
                         </span>
                       )}
 

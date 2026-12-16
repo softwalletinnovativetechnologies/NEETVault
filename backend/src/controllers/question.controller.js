@@ -629,21 +629,18 @@ export const getPYQs = asyncHandler(async (req, res) => {
         { questionText: { $regex: /^.{5,}$/ } },
         { source: { $not: /UPSC/i } }
       );
-    } else if (resolvedExamCode !== "UPSC_CSE") {
+    } else if (resolvedExamCode === "UPSC_CSE") {
+      filter.$and.push(
+        { questionText: { $exists: true, $nin: ["", null] } },
+        { questionText: { $not: /^.{0,4}$/ } }
+      );
+    } else {
       filter.$and.push(
         { questionText: { $exists: true, $nin: ["", null] } },
         { questionText: { $not: /JEE Advanced|UPSC|reaction sequence|physical scenario|Mock Question/i } },
         { questionText: { $not: /^NEET \d{4} (Chemistry|Physics|Biology) Question #\d+$/i } },
         { questionText: { $regex: /^.{5,}$/ } },
         { source: { $not: /JEE Advanced|UPSC/i } }
-      );
-    } else {
-      filter.$and.push(
-        { questionText: { $exists: true, $nin: ["", null] } },
-        { questionText: { $not: /JEE Advanced|reaction sequence|physical scenario|Mock Question/i } },
-        { questionText: { $not: /^NEET \d{4} (Chemistry|Physics|Biology) Question #\d+$/i } },
-        { questionText: { $regex: /^.{5,}$/ } },
-        { source: { $not: /JEE Advanced/i } }
       );
     }
   }
@@ -869,7 +866,7 @@ export const getPYQSubjects = asyncHandler(async (req, res) => {
         isActive: true,
         isPublished: true,
         examCode: "UPSC_CSE",
-        subject: sub
+        subject: sub,
       };
       if (examId) {
         const rawExamId = typeof examId === 'object' && examId._id ? examId._id : examId;
