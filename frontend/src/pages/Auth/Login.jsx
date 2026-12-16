@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 
@@ -31,12 +31,23 @@ const loginSchema = z.object({
 
 const Login = () => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const { login } = useAuth();
 
   const [loading, setLoading] = useState(false);
 
   const [showPassword, setShowPassword] = useState(false);
+
+  useEffect(() => {
+    console.log("====================================");
+    console.log("LOGIN PAGE LOADED");
+    console.log("location.pathname:", location.pathname);
+    console.log("location.state:", location.state);
+    console.log("location.state?.intendedDestination:", location.state?.intendedDestination);
+    console.log("location.state?.from:", location.state?.from);
+    console.log("====================================");
+  }, [location]);
 
   const {
     register,
@@ -115,29 +126,26 @@ const Login = () => {
       }
 
       // ==================================================
-      // STUDENT LOGIN
+      // STUDENT LOGIN & REDIRECT DECISION
       // ==================================================
 
-      console.log("✅ Student detected → /dashboard");
+      const intendedDestination =
+        location.state?.intendedDestination ||
+        (typeof location.state?.from === "string"
+          ? location.state.from
+          : location.state?.from?.pathname);
 
-      /*
-       * IMPORTANT:
-       *
-       * We are NOT checking:
-       *
-       * /student/profile
-       *
-       * and we are NOT redirecting to:
-       *
-       * /profile/setup
-       *
-       * anymore.
-       *
-       * Every authenticated student goes directly
-       * to the student dashboard.
-       */
+      const destination =
+        typeof intendedDestination === "string" &&
+        intendedDestination.startsWith("/") &&
+        !intendedDestination.startsWith("//") &&
+        intendedDestination !== "/login"
+          ? intendedDestination
+          : "/dashboard";
 
-      navigate("/dashboard", {
+      console.log("✅ Student detected → Navigating to destination:", destination);
+
+      navigate(destination, {
         replace: true,
       });
 

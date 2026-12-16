@@ -1,9 +1,10 @@
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 
 import { useAuth } from "../../contexts/AuthContext";
 
 const ProtectedRoute = () => {
   const { isAuthenticated, loading } = useAuth();
+  const location = useLocation();
 
   if (loading) {
     return (
@@ -14,7 +15,17 @@ const ProtectedRoute = () => {
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
+    console.log("[ProtectedRoute] Unauthenticated access to:", location.pathname, "-> Redirecting to /login with state");
+    return (
+      <Navigate
+        to="/login"
+        state={{
+          from: location,
+          intendedDestination: location.pathname + location.search,
+        }}
+        replace
+      />
+    );
   }
 
   return <Outlet />;
