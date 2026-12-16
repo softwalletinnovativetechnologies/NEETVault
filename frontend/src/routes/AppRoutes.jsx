@@ -58,6 +58,7 @@ import TestAttempts from "../pages/Admin/MockTest/TestAttempts";
 import StudentTestResults from "../pages/Admin/MockTest/StudentTestResults";
  
 import Landing from "../pages/Home/Home";
+import ExamLanding from "../pages/Home/ExamLanding";
 import Login from "../pages/Auth/Login";
 import Register from "../pages/Auth/Register";
 
@@ -72,6 +73,7 @@ const AppRoutes = () => {
 
       <Route element={<MainLayout />}>
         <Route path="/" element={<Landing />} />
+        <Route path="/exams/:examCode" element={<ExamLanding />} />
       </Route>
 
       {/* ================================

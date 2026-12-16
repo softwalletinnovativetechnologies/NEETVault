@@ -30,6 +30,7 @@ import {
   Crown,
   Zap,
   Users,
+  Landmark,
 } from "lucide-react";
 
 import { useEffect, useMemo, useState } from "react";
@@ -37,10 +38,66 @@ import { useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
 import { useAuth } from "../../contexts/AuthContext";
+import { EXAM_CONFIG } from "../../config/examConfig";
 
 // ======================================================
 // DATA
 // ======================================================
+
+const examinations = [
+  {
+    code: "NEET_UG",
+    name: "Prepare for NEET UG",
+    subtitle: "Medical Entrance",
+    description:
+      "Master Biology, Physics and Chemistry with NCERT-focused practice, previous year questions and mock tests.",
+    buttonText: "Explore NEET UG",
+    icon: HeartPulse,
+    gradient: "from-emerald-500 to-teal-600",
+    soft: "bg-emerald-50 text-emerald-600",
+    subjects: ["Biology", "Physics", "Chemistry"],
+    questions: "1,800+",
+  },
+  {
+    code: "JEE_MAIN",
+    name: "Prepare for JEE Main",
+    subtitle: "Engineering Entrance",
+    description:
+      "Build strong concepts in Physics, Chemistry and Mathematics with focused practice and exam-oriented preparation.",
+    buttonText: "Explore JEE Main",
+    icon: Atom,
+    gradient: "from-blue-500 to-indigo-600",
+    soft: "bg-blue-50 text-blue-600",
+    subjects: ["Physics", "Chemistry", "Mathematics"],
+    questions: "1,500+",
+  },
+  {
+    code: "JEE_ADVANCED",
+    name: "Prepare for JEE Advanced",
+    subtitle: "Advanced Engineering",
+    description:
+      "Develop advanced problem-solving skills and strengthen your preparation with challenging subject-wise practice.",
+    buttonText: "Explore JEE Advanced",
+    icon: Zap,
+    gradient: "from-violet-500 to-purple-600",
+    soft: "bg-violet-50 text-violet-600",
+    subjects: ["Physics", "Chemistry", "Mathematics"],
+    questions: "1,200+",
+  },
+  {
+    code: "UPSC_CSE",
+    name: "Prepare for UPSC CSE",
+    subtitle: "Civil Services Examination",
+    description:
+      "Prepare for UPSC Prelims and Mains with General Studies, CSAT, previous year questions and structured practice.",
+    buttonText: "Explore UPSC CSE",
+    icon: Landmark,
+    gradient: "from-amber-500 to-orange-600",
+    soft: "bg-amber-50 text-amber-600",
+    subjects: ["General Studies", "CSAT", "Prelims & Mains", "Answer Writing"],
+    questions: "2,000+",
+  },
+];
 
 const subjects = [
   {
@@ -84,9 +141,9 @@ const ecosystemItems = [
   },
   {
     icon: FileText,
-    title: "NEET PYQs",
+    title: "Previous Year Questions",
     description:
-      "Work through previous-year questions and understand the real NEET question pattern.",
+      "Work through previous-year questions and understand real examination patterns.",
   },
   {
     icon: Brain,
@@ -119,14 +176,14 @@ const steps = [
     number: "01",
     title: "Create your account",
     description:
-      "Sign up and build your NEET preparation profile in a few simple steps.",
+      "Sign up and build your examination preparation profile in a few simple steps.",
     icon: User,
   },
   {
     number: "02",
     title: "Choose your subject",
     description:
-      "Start with Biology, Chemistry or Physics according to your preparation plan.",
+      "Choose subjects according to your selected examination.",
     icon: Layers3,
   },
   {
@@ -190,10 +247,10 @@ const Home = () => {
 
   const [mobileMenu, setMobileMenu] = useState(false);
   const [userMenu, setUserMenu] = useState(false);
+  const isLoggedIn = Boolean(user);
+  const [selectedExplorerExam, setSelectedExplorerExam] = useState("NEET_UG");
   const [openFaq, setOpenFaq] = useState(null);
   const [contactSending, setContactSending] = useState(false);
-
-  const isLoggedIn = Boolean(user);
 
   const userName = useMemo(
     () => user?.fullName || user?.name || "Student",
@@ -248,6 +305,27 @@ const Home = () => {
     }
 
     navigate(destination);
+  };
+
+  // ====================================================
+  // START EXPLORING / PREPARING ACTION
+  // ====================================================
+
+  const handleStartExploring = () => {
+    setMobileMenu(false);
+    setUserMenu(false);
+
+    if (!isLoggedIn) {
+      navigate("/login", {
+        state: {
+          from: location.pathname,
+          intendedDestination: "/dashboard",
+        },
+      });
+      return;
+    }
+
+    navigate("/dashboard");
   };
 
   // ====================================================
@@ -369,11 +447,6 @@ const Home = () => {
               <NavLink
                 label="Features"
                 onClick={() => scrollToSection("features")}
-              />
-
-              <NavLink
-                label="Subjects"
-                onClick={() => scrollToSection("subjects")}
               />
 
               <NavLink
@@ -595,11 +668,6 @@ const Home = () => {
                 />
 
                 <MobileNavLink
-                  label="Subjects"
-                  onClick={() => scrollToSection("subjects")}
-                />
-
-                <MobileNavLink
                   label="How It Works"
                   onClick={() => scrollToSection("how-it-works")}
                 />
@@ -724,7 +792,7 @@ const Home = () => {
                 "
               >
                 <Sparkles size={14} />
-                The smarter way to prepare for NEET
+                Multi-Exam Preparation Platform
               </div>
 
               <h1
@@ -739,13 +807,13 @@ const Home = () => {
                   lg:text-7xl
                 "
               >
-                Prepare smarter.
+                One Platform.
                 <br />
                 <span className="bg-gradient-to-r from-emerald-300 via-teal-300 to-cyan-300 bg-clip-text text-transparent">
-                  Practice better.
+                  Multiple Examinations.
                 </span>
                 <br />
-                <span className="text-white">Reach your goal.</span>
+                <span className="text-white">Smarter Preparation.</span>
               </h1>
 
               <p
@@ -758,15 +826,24 @@ const Home = () => {
                   sm:text-lg
                 "
               >
-                NEETVault brings focused practice, previous-year questions and
-                structured preparation into one powerful student portal built
-                for serious NEET aspirants.
+                NEETVault unites rigorous practice, previous-year questions, mock tests and structured preparation across medical, engineering and civil services examinations.
               </p>
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <button
                   type="button"
-                  onClick={() => handleProtectedAction("/dashboard")}
+                  onClick={() => {
+                    if (!isLoggedIn) {
+                      navigate("/login", {
+                        state: {
+                          from: location.pathname,
+                          intendedDestination: "/dashboard",
+                        },
+                      });
+                    } else {
+                      navigate("/dashboard");
+                    }
+                  }}
                   className="
                     group
                     inline-flex
@@ -794,32 +871,6 @@ const Home = () => {
                     className="transition group-hover:translate-x-1"
                   />
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("subjects")}
-                  className="
-                    inline-flex
-                    items-center
-                    justify-center
-                    gap-2
-                    rounded-2xl
-                    border
-                    border-white/15
-                    bg-white/5
-                    px-6
-                    py-4
-                    text-sm
-                    font-black
-                    text-white
-                    backdrop-blur
-                    transition
-                    hover:bg-white/10
-                  "
-                >
-                  Explore Subjects
-                  <ChevronRight size={17} />
-                </button>
               </div>
 
               {/* TRUST */}
@@ -837,7 +888,7 @@ const Home = () => {
 
                 <div className="flex items-center gap-2">
                   <BookMarked size={16} className="text-emerald-400" />
-                  NEET-focused practice
+                  Examination-focused practice
                 </div>
               </div>
             </div>
@@ -1031,15 +1082,16 @@ const Home = () => {
 
         <section className="relative -mt-8 z-10 px-5">
           <div className="mx-auto grid max-w-6xl grid-cols-2 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 md:grid-cols-4">
-            <Stat value="1,800+" label="Practice Questions" />
+            <Stat value="5,000+" label="Practice Questions" />
 
-            <Stat value="3" label="NEET Subjects" />
+            <Stat value="4" label="Target Exams" />
 
             <Stat value="PYQs" label="Previous Years" />
 
             <Stat value="24/7" label="Study Access" />
           </div>
         </section>
+
 
         {/* ==================================================
             FEATURES
@@ -1112,27 +1164,27 @@ const Home = () => {
         </section>
 
         {/* ==================================================
-            SUBJECTS
+            EXAMINATIONS
         ================================================== */}
 
-        <section id="subjects" className="scroll-mt-28 bg-slate-950 px-5 py-28">
+        <section id="examinations" className="scroll-mt-28 bg-slate-950 px-5 py-28">
           <div className="mx-auto max-w-7xl">
             <SectionHeading
               dark
-              eyebrow="NEET SUBJECTS"
+              eyebrow="TARGET EXAMINATIONS"
               title="Choose your battlefield."
-              description="Start with the subject you want to strengthen and continue your preparation from your student dashboard."
+              description="NEETVault supports all major medical, engineering, and civil services entrance examinations with dedicated subject modules."
             />
 
-            <div className="mt-14 grid gap-6 lg:grid-cols-3">
-              {subjects.map((subject) => {
-                const Icon = subject.icon;
+            <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+              {examinations.map((exam) => {
+                const Icon = exam.icon;
 
                 return (
                   <button
                     type="button"
-                    key={subject.name}
-                    onClick={() => handleProtectedAction("/dashboard")}
+                    key={exam.code}
+                    onClick={() => navigate(`/exams/${exam.code}`)}
                     className="
                       group
                       overflow-hidden
@@ -1146,73 +1198,75 @@ const Home = () => {
                       hover:-translate-y-2
                       hover:border-emerald-400/30
                       hover:bg-white/[0.08]
+                      p-8
                     "
                   >
-                    <div
-                      className={`
-                        h-2
-                        bg-gradient-to-r
-                        ${subject.gradient}
-                      `}
-                    />
+                    <div className="flex items-start justify-between">
+                      <div
+                        className={`
+                          flex
+                          h-14
+                          w-14
+                          items-center
+                          justify-center
+                          rounded-2xl
+                          bg-gradient-to-br
+                          ${exam.gradient}
+                          text-white
+                          shadow-lg
+                        `}
+                      >
+                        <Icon size={25} />
+                      </div>
 
-                    <div className="p-7">
-                      <div className="flex items-start justify-between">
-                        <div
-                          className={`
-                            flex
-                            h-14
-                            w-14
-                            items-center
-                            justify-center
-                            rounded-2xl
-                            bg-gradient-to-br
-                            ${subject.gradient}
-                            text-white
-                            shadow-lg
-                          `}
-                        >
-                          <Icon size={25} />
-                        </div>
-
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-full bg-white/10 px-3 py-1 text-[10px] font-black tracking-wider text-slate-300 uppercase">
+                          {exam.subtitle}
+                        </span>
                         <ArrowRight
                           size={20}
                           className="
-                            text-slate-600
+                            text-slate-500
                             transition
                             group-hover:translate-x-1
                             group-hover:text-emerald-400
                           "
                         />
                       </div>
+                    </div>
 
-                      <p className="mt-7 text-xs font-bold uppercase tracking-[0.15em] text-emerald-400">
-                        {subject.subtitle}
-                      </p>
+                    <h3 className="mt-6 text-3xl font-black text-white">
+                      {exam.name}
+                    </h3>
 
-                      <h3 className="mt-2 text-2xl font-black text-white">
-                        {subject.name}
-                      </h3>
+                    <p className="mt-3 text-sm leading-7 text-slate-400">
+                      {exam.description}
+                    </p>
 
-                      <p className="mt-4 text-sm leading-7 text-slate-400">
-                        {subject.description}
-                      </p>
-
-                      <div className="mt-7 flex items-center justify-between border-t border-white/10 pt-5">
-                        <div>
-                          <p className="text-xl font-black text-white">
-                            {subject.questions}
-                          </p>
-
-                          <p className="text-xs text-slate-500">
-                            practice questions
-                          </p>
-                        </div>
-
-                        <span className="rounded-xl bg-white/5 px-4 py-2 text-xs font-black text-slate-300">
-                          Start Practice
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {exam.subjects.map((subj) => (
+                        <span
+                          key={subj}
+                          className="rounded-xl bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300 border border-white/5"
+                        >
+                          {subj}
                         </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
+                      <div>
+                        <p className="text-xl font-black text-white">
+                          {exam.questions}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          curated questions & PYQs
+                        </p>
                       </div>
+
+                      <span className="rounded-xl bg-emerald-500/20 px-4 py-2 text-xs font-black text-emerald-300 transition group-hover:bg-emerald-500 group-hover:text-white">
+                        Select Exam
+                      </span>
                     </div>
                   </button>
                 );
@@ -1288,7 +1342,7 @@ const Home = () => {
                 </div>
 
                 <h2 className="mt-5 max-w-3xl text-3xl font-black tracking-tight text-white sm:text-4xl">
-                  Your NEET preparation deserves a better system.
+                  Your examination preparation deserves a better system.
                 </h2>
 
                 <p className="mt-4 max-w-2xl text-sm leading-7 text-emerald-50/80 sm:text-base">
@@ -1299,7 +1353,7 @@ const Home = () => {
 
               <button
                 type="button"
-                onClick={() => handleProtectedAction("/dashboard")}
+                onClick={handleStartExploring}
                 className="
                   inline-flex
                   items-center
@@ -1609,8 +1663,8 @@ const Home = () => {
               </div>
 
               <p className="mt-5 max-w-md text-sm leading-7 text-slate-500">
-                A focused NEET preparation ecosystem built to help students
-                practice smarter, understand better and stay consistent.
+                A multi-examination learning ecosystem designed to help students
+                prepare smarter, practice better and achieve their academic goals.
               </p>
             </div>
 
@@ -1624,14 +1678,6 @@ const Home = () => {
                   className="block hover:text-emerald-400"
                 >
                   Features
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("subjects")}
-                  className="block hover:text-emerald-400"
-                >
-                  Subjects
                 </button>
 
                 <button
